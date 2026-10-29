@@ -40,6 +40,13 @@
     box-shadow 320ms ease;
 }
 
+.site-header--stuck .site-header__shell {
+  background: rgba(16, 16, 19, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: rgba(244, 242, 238, 0.12);
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
 .site-header--scrolled .site-header__shell {
   max-width: 660px;
   background: rgba(16, 16, 19, 0.72);
