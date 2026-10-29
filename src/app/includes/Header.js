@@ -8,7 +8,7 @@ import useMagnetic from "../hooks/useMagnetic";
 import { navLinks } from "../../data/home";
 
 export default function Header() {
-  const { scrolled, stuck, progress } = useScrollProgress();
+  const { scrolled, stuck, barRef } = useScrollProgress();
   const magnetic = useMagnetic();
   const pathname = usePathname();
   const [clock, setClock] = useState("--:--:--");
@@ -40,7 +40,7 @@ export default function Header() {
   return (
     <>
       <div className="site-header__progress">
-        <div className="site-header__progress-bar" style={{ width: `${progress.toFixed(2)}%` }} />
+        <div className="site-header__progress-bar" ref={barRef} />
       </div>
 
       <div className={`site-header${stuck ? " site-header--stuck" : ""}${scrolled ? " site-header--scrolled" : ""}`}>

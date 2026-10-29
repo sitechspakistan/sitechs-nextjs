@@ -3,12 +3,15 @@
 
 // Mobile layout is used for phones AND portrait tablets; keep in sync with the
 // `@media (max-width: 767px), (orientation: portrait)` blocks in hero-chaos.css.
+// Site container gutter (px) the mobile layout aligns to.
+export const MOBILE_PAD = 34;
+
 export const MOBILE_MQ = "(max-width: 767px), (orientation: portrait)";
 
 export const LAYOUTS = {
   desktop: {
     stageW: 1440,
-    stageH: 900,
+    stageH: 810,
     colX: [668, 924, 1180],
     rowY: [300, 392, 484],
     nodeW: 210,
@@ -20,12 +23,13 @@ export const LAYOUTS = {
     smooth: 0.12,
   },
   mobile: {
-    // 844 reference stage + 20px so content clears our fixed-height site header.
+    // 808px reference stage + 28px so content clears our fixed-height site header.
+    // colX / nodeW are recomputed from the viewport gutter (see heroController.js).
     stageW: 390,
-    stageH: 864,
-    colX: [24, 199],
-    rowY: [392, 472, 552],
-    nodeW: 167,
+    stageH: 836,
+    colX: [46, 199],
+    rowY: [400, 480, 560],
+    nodeW: 145,
     nodeH: 50,
     stagger: 0.04,
     span: 0.75,

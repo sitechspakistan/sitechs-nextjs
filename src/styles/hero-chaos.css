@@ -17,6 +17,17 @@
   --mf-ink: var(--c-light-fg);
   --mf-soft: #5c5a62;
 
+  /* Stage scale (unitless) and the stage-space x where copy starts. The copy is
+     pulled left to the site container's edge (1360px max, 34px gutter) so it
+     lines up with the header and every other section when the viewport is
+     shorter or narrower than the 1440x810 design, instead of floating inward. */
+  --ch-s: min(tan(atan2(100vw, 1440px)), tan(atan2(100svh, 810px)));
+  --ch-pad: 34px;
+  --ch-left: min(
+    80px,
+    calc((max(0px, (100vw - 1360px) / 2) + var(--ch-pad) - (100vw - 1440px * var(--ch-s)) / 2) / var(--ch-s))
+  );
+
   position: relative;
   height: 260vh;
   height: 260svh;
@@ -51,15 +62,16 @@
 .ch-stage {
   position: relative;
   width: 1440px;
-  height: 900px;
+  height: 810px;
   flex: none;
   transform-origin: top center;
-  transform: scale(min(tan(atan2(100vw, 1440px)), tan(atan2(100svh, 900px))));
+  transform: scale(var(--ch-s));
 }
 
 .ch-layer {
   position: absolute;
   inset: 0;
+  top: -24px; /* trims dead space under the header so laptops can scale the stage up */
 }
 
 .d-only {
@@ -73,7 +85,7 @@
 
 .ch-eyebrow {
   position: absolute;
-  left: 80px;
+  left: var(--ch-left);
   top: 150px;
   margin: 0;
   font-family: var(--font-mono);
@@ -85,7 +97,7 @@
 
 .ch-headbox {
   position: absolute;
-  left: 80px;
+  left: var(--ch-left);
   top: 192px;
   width: 560px;
   height: 260px;
@@ -103,7 +115,7 @@
 
 .ch-subbox {
   position: absolute;
-  left: 80px;
+  left: var(--ch-left);
   top: 476px;
   width: 480px;
   height: 96px;
@@ -143,7 +155,7 @@
 
 .ch-ctas {
   position: absolute;
-  left: 80px;
+  left: var(--ch-left);
   top: 598px;
   display: flex;
   gap: 12px;
@@ -152,7 +164,7 @@
 
 .ch-micro {
   position: absolute;
-  left: 82px;
+  left: calc(var(--ch-left) + 2px);
   top: 666px;
   margin: 0;
   font-family: var(--font-mono);
@@ -164,8 +176,8 @@
 
 .ch-scrub {
   position: absolute;
-  left: 80px;
-  top: 780px;
+  left: var(--ch-left);
+  top: 724px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -222,7 +234,7 @@
 .ch-chip {
   position: absolute;
   left: 980px;
-  top: 108px;
+  top: 132px;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -315,7 +327,7 @@
   width: 46px;
   height: 2px;
   background-image: repeating-linear-gradient(90deg, var(--c-accent) 0 6px, transparent 6px 12px);
-  animation: ch-flow 0.6s linear infinite;
+  animation: ch-flow 0.6s linear infinite paused;
   clip-path: inset(0 calc((1 - var(--f, 0)) * 100%) 0 0);
 }
 .ch-flow--0 { left: 878px; top: 333px; }
@@ -324,6 +336,12 @@
 .ch-flow--3 { left: 1134px; top: 425px; }
 .ch-flow--4 { left: 878px; top: 517px; }
 .ch-flow--5 { left: 1134px; top: 517px; }
+/* The dashes repaint on the main thread, so they only run once the connectors show. */
+.ch-hero[data-flow] .ch-flow,
+.ch-hero[data-flow] .ch-flowv {
+  animation-play-state: running;
+}
+
 @keyframes ch-flow {
   from { background-position: 0 0; }
   to { background-position: 24px 0; }
@@ -335,7 +353,7 @@
   width: 2px;
   height: 30px;
   background-image: repeating-linear-gradient(180deg, var(--c-accent) 0 4px, transparent 4px 8px);
-  animation: ch-flowv 0.5s linear infinite;
+  animation: ch-flowv 0.5s linear infinite paused;
   clip-path: inset(0 0 calc((1 - var(--f, 0)) * 100%) 0);
 }
 .ch-flowv--0 { top: 442px; }
@@ -356,6 +374,7 @@
   height: var(--dh);
   transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--dr));
   will-change: transform;
+  contain: layout style;
 }
 
 .ch-m {
@@ -733,10 +752,17 @@
 /* ---------- phones + portrait tablets ---------- */
 
 @media (max-width: 767px), (orientation: portrait) {
+  /* Same container alignment as desktop: copy, panel, metrics and CTA span the
+     site's 34px gutters (--ch-left / --ch-w in stage units). heroController.js
+     mirrors this maths to place the pipeline nodes inside the panel. */
+  .ch-hero {
+    --ch-s: min(tan(atan2(100vw, 390px)), tan(atan2(100svh, 836px)));
+    --ch-left: calc((var(--ch-pad) - (100vw - 390px * var(--ch-s)) / 2) / var(--ch-s));
+    --ch-w: calc(390px - 2 * var(--ch-left));
+  }
   .ch-stage {
     width: 390px;
-    height: 864px;
-    transform: scale(min(tan(atan2(100vw, 390px)), tan(atan2(100svh, 864px))));
+    height: 836px;
   }
   .ch-grid {
     background-size: 32px 32px;
@@ -744,9 +770,9 @@
   .ch-layer {
     inset: auto;
     left: 0;
-    top: 20px;
+    top: 28px;
     width: 390px;
-    height: 844px;
+    height: 808px;
   }
 
   .d-only {
@@ -757,44 +783,47 @@
   }
   .ch-item--desk,
   .ch-flow,
-  .ch-scrub__icon,
+  .ch-scrub,
   .ch-micro,
   .ch-cta2 {
     display: none;
   }
   .ch-flowv {
     display: block;
+    left: calc(var(--ch-left) + 15px + (var(--ch-w) - 32px) / 2);
   }
+  .ch-flowv--0 { top: 450px; }
+  .ch-flowv--1 { top: 530px; }
 
   .ch-eyebrow {
-    left: 16px;
+    left: var(--ch-left);
     top: 76px;
     font-size: 10px;
   }
   .ch-headbox {
-    left: 16px;
+    left: var(--ch-left);
     top: 98px;
-    width: 358px;
+    width: var(--ch-w);
     height: 140px;
   }
   .ch-h1 {
     font-size: 46px;
   }
   .ch-subbox {
-    left: 16px;
+    left: var(--ch-left);
     top: 244px;
-    width: 350px;
+    width: var(--ch-w);
     height: 70px;
   }
   .ch-sub {
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.5;
   }
 
   .ch-ctas {
-    left: 16px;
-    top: 780px;
-    width: 358px;
+    left: var(--ch-left);
+    top: 756px;
+    width: var(--ch-w);
   }
   .ch-ctas .btn {
     flex: 1;
@@ -826,8 +855,9 @@
   }
 
   .ch-chip {
-    left: 16px;
-    top: 694px;
+    left: 50%;
+    translate: -50% 0;
+    top: 700px;
     gap: 6px;
     padding: 6px 12px;
     font-size: 11px;
@@ -838,9 +868,9 @@
   }
 
   .ch-panel {
-    left: 16px;
-    top: 326px;
-    width: 358px;
+    left: var(--ch-left);
+    top: 334px;
+    width: var(--ch-w);
     height: 290px;
     border-radius: 18px;
   }
@@ -871,24 +901,24 @@
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
   }
   .ch-c {
-    gap: 8px;
-    padding: 0 10px;
+    gap: 6px;
+    padding: 0 8px;
     border-radius: 10px;
   }
   .ch-ic {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
   }
   .ch-ic svg {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
   }
   .ch-ct {
     gap: 2px;
   }
   .ch-ct b {
-    font-size: 12px;
+    font-size: 11.5px;
   }
   .ch-ct small {
     font-size: 10px;
@@ -932,13 +962,13 @@
   .mf__meta--extra { display: none; }
 
   .ch-metrics {
-    left: 16px;
-    top: 630px;
-    width: 358px;
+    left: var(--ch-left);
+    top: 638px;
+    width: var(--ch-w);
     gap: 8px;
   }
   .ch-metric {
-    padding: 12px 10px;
+    padding: 12px 8px;
     border-radius: 14px;
     gap: 4px;
   }
@@ -951,6 +981,27 @@
   }
   .ch-metric em {
     font-size: 10px;
+  }
+}
+
+/* Desktop: when the viewport is shorter or narrower than the design, nudge the
+   visuals right so their edge also meets the container's right gutter. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .ch-hero {
+    --ch-shift: max(
+      0px,
+      calc(
+        (100vw - max(0px, (100vw - 1360px) / 2) - var(--ch-pad) - (100vw - 1440px * var(--ch-s)) / 2 - 1418px * var(--ch-s)) /
+          var(--ch-s)
+      )
+    );
+  }
+  .ch-item,
+  .ch-panel,
+  .ch-flow,
+  .ch-metrics,
+  .ch-chip {
+    translate: var(--ch-shift) 0;
   }
 }
 

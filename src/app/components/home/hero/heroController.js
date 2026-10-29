@@ -1,4 +1,4 @@
-import { ITEMS, LAYOUTS, MOBILE_MQ } from "./heroData";
+import { ITEMS, LAYOUTS, MOBILE_MQ, MOBILE_PAD } from "./heroData";
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const smooth = (a, b, x) => {
@@ -37,17 +37,33 @@ export async function initHero(root) {
     c: el.querySelector(".ch-c"),
   }));
 
-  let V = mq.matches ? LAYOUTS.mobile : LAYOUTS.desktop;
-  let item = mq.matches ? "m" : "d";
+  let V = LAYOUTS.desktop;
+  let item = "d";
 
+  // Scales the stage to the viewport. On mobile the pipeline nodes also follow
+  // the site gutter (same maths as --ch-left / --ch-w in hero-chaos.css) so they
+  // sit inside the full-width panel at any phone size.
   const fit = () => {
-    const s = Math.min(window.innerWidth / V.stageW, sticky.clientHeight / V.stageH);
+    const mobile = mq.matches;
+    const base = mobile ? LAYOUTS.mobile : LAYOUTS.desktop;
+    const s = Math.min(window.innerWidth / base.stageW, sticky.clientHeight / base.stageH);
     stage.style.transform = `scale(${s})`;
+    item = mobile ? "m" : "d";
+    if (mobile) {
+      const left = (MOBILE_PAD - (window.innerWidth - base.stageW * s) / 2) / s;
+      const nodeW = (base.stageW - 2 * left - 32) / 2;
+      V = { ...base, colX: [left + 12, left + 12 + nodeW + 8], nodeW };
+    } else {
+      V = base;
+    }
+    lastP = -1;
   };
 
+  let lastP = -1;
   let aHidden = null;
   let bHidden = null;
   let lastHint = "";
+  let flowOn = null;
 
   function render(p, now) {
     const mobile = item === "m";
@@ -90,7 +106,12 @@ export async function initHero(root) {
     chip.style.opacity = 1 - smooth(0.08, 0.3, p);
     panel.style.opacity = smooth(0.55, 0.85, p);
     grid.style.opacity = 0.25 + 0.75 * smooth(0.5, 1, p);
-    layer.style.setProperty("--f", smooth(0.75, 0.95, p));
+    const f = smooth(0.75, 0.95, p);
+    layer.style.setProperty("--f", f);
+    if (flowOn !== f > 0) {
+      flowOn = f > 0;
+      root.toggleAttribute("data-flow", flowOn);
+    }
     const mo = smooth(0.78, 1, p);
     metrics.style.opacity = mo;
     metrics.style.transform = `translateY(${(mobile ? 14 : 20) * (1 - mo)}px)`;
@@ -109,8 +130,6 @@ export async function initHero(root) {
     render(1, 0);
     root.dataset.ready = "1";
     const onResize = () => {
-      V = mq.matches ? LAYOUTS.mobile : LAYOUTS.desktop;
-      item = mq.matches ? "m" : "d";
       fit();
       render(1, 0);
     };
@@ -123,10 +142,11 @@ export async function initHero(root) {
     import("gsap/ScrollTrigger"),
   ]);
   gsap.registerPlugin(ScrollTrigger);
+  // Phone URL bars resize the viewport mid-scroll; don't re-measure for that.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   let target = 0;
   let p = 0;
-  let lastP = -1;
   let visible = true;
 
   const st = ScrollTrigger.create({
@@ -167,9 +187,6 @@ export async function initHero(root) {
   scrub.addEventListener("click", onScrub);
 
   const onLayoutChange = () => {
-    V = mq.matches ? LAYOUTS.mobile : LAYOUTS.desktop;
-    item = mq.matches ? "m" : "d";
-    lastP = -1;
     fit();
     ScrollTrigger.refresh();
   };
