@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import caseStudies from "../../../data/caseStudies";
 import CaseStudyBody from "./CaseStudyBody";
 import CtaBand from "../../components/services/CtaBand";
+import JsonLd from "../../components/JsonLd";
+import { pageMeta, breadcrumbSchema } from "../../../data/seo";
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
@@ -14,15 +16,13 @@ export async function generateMetadata({ params }) {
   const cs = caseStudies.find((c) => c.slug === slug);
   if (!cs) return { title: "Case Study | Sitechs" };
 
-  return {
+  return pageMeta({
     title: cs.seo?.metaTitle || `${cs.title} | Sitechs`,
     description: cs.seo?.metaDescription,
-    openGraph: {
-      title: cs.seo?.metaTitle || cs.title,
-      description: cs.seo?.metaDescription,
-      images: [{ url: cs.image, width: 1200, height: 800, alt: cs.title }],
-    },
-  };
+    path: `/case-studies/${cs.slug}`,
+    image: { url: cs.image, alt: cs.title },
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({ params }) {
@@ -36,6 +36,7 @@ export default async function CaseStudyPage({ params }) {
 
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Case studies", "/case-studies"], [cs.title, `/case-studies/${cs.slug}`]])} />
       <section className="cs-hero">
         <div className="cs-hero__inner">
           <div className="cs-hero__copy">

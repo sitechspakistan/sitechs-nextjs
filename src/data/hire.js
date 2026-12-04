@@ -101,7 +101,7 @@ export const comparison = {
     },
     {
       label: "If they are stuck",
-      values: ["Your team helps", "They work it out alone", "They can ask the rest of our studio"],
+      values: ["Your team helps", "They work it out alone", "They can ask the rest of our team"],
     },
     {
       label: "What you commit to",

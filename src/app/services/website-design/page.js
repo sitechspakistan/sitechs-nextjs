@@ -19,16 +19,16 @@ import {
   faqData,
   nextUp,
 } from "../../../data/services/websiteDesign";
+import JsonLd from "../../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../../data/seo";
 
-export const metadata = {
-  title: "Website Design | Sitechs",
-  description:
-    "Conversion-led website design as a system — page architecture, visual direction and a component library your developers build from without guesswork.",
-};
+export const metadata = pageMeta(pages.websiteDesign);
 
 export default function WebsiteDesignPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Services", "/services"], ["Website Design", "/services/website-design"]])} />
+      <JsonLd data={serviceSchema("Website design", pages.websiteDesign)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

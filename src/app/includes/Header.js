@@ -11,23 +11,9 @@ export default function Header() {
   const { scrolled, stuck, barRef } = useScrollProgress();
   const magnetic = useMagnetic();
   const pathname = usePathname();
-  const [clock, setClock] = useState("--:--:--");
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isActive = (href) => href !== "#faq" && href !== "/" && pathname.startsWith(href);
-
-  useEffect(() => {
-    const tick = () =>
-      setClock(
-        new Date().toLocaleTimeString("en-GB", {
-          timeZone: "Asia/Karachi",
-          hour12: false,
-        })
-      );
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -63,11 +49,6 @@ export default function Header() {
             </nav>
 
             <div className="site-header__spacer" />
-
-            <div className="site-header__clock">
-              <span className="site-header__clock-dot" />
-              {clock} PKT
-            </div>
 
             <Link href="/start-a-project" className="site-header__call">
               Book a call

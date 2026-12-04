@@ -41,3 +41,23 @@ export function Field({ id, label, optional, error, multiline, ...inputProps }) 
     </div>
   );
 }
+
+// A field people never see. Bots fill it in, and the API then ignores them.
+export function Honeypot({ value, onChange }) {
+  return (
+    <input
+      type="text"
+      name="hp_check"
+      value={value}
+      onChange={onChange}
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden="true"
+      style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }}
+    />
+  );
+}
+
+// Used as a ref on the success panel: the form is much taller than the panel
+// that replaces it, so without this the message ends up off screen.
+export const revealOnMount = (el) => el?.scrollIntoView({ block: "center", behavior: "smooth" });

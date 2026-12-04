@@ -19,16 +19,16 @@ import {
   faqData,
   nextUp,
 } from "../../../data/services/aiAutomations";
+import JsonLd from "../../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../../data/seo";
 
-export const metadata = {
-  title: "AI Automations | Sitechs",
-  description:
-    "AI agents, chatbots and workflow automation that take the repeatable share of your team's work — built on your data, inside your tools.",
-};
+export const metadata = pageMeta(pages.aiAutomations);
 
 export default function AiAutomationsPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Services", "/services"], ["AI Automations", "/services/ai-automations"]])} />
+      <JsonLd data={serviceSchema("AI automation", pages.aiAutomations)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

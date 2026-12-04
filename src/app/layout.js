@@ -8,6 +8,8 @@ import "../styles/services.css";
 import "../styles/content-pages.css";
 import Header from "./includes/Header";
 import Footer from "./includes/Footer";
+import JsonLd from "./components/JsonLd";
+import { SITE_URL, SITE_NAME, pages, organizationSchema } from "../data/seo";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -28,43 +30,24 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+// Each page sets its own title, description and canonical with pageMeta().
 export const metadata = {
-  title: "AI Automation, SaaS Development & Web Design Agency | Sitechs",
-  description:
-    "Sitechs is a full-service digital agency helping startups and enterprises build AI automations, SaaS platforms, and high-performing websites. We also craft logos and branding that power business growth.",
-
-  alternates: {
-    canonical: "https://sitechs.co",
-  },
-
-  openGraph: {
-    title: "AI Automation, SaaS Development & Web Design Agency | Sitechs",
-    description:
-      "Sitechs helps startups & enterprises build AI automations, SaaS platforms, and high-performing websites.",
-    url: "https://sitechs.co",
-    siteName: "Sitechs",
-    images: [
-      {
-        url: "/assets/images/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Sitechs – AI Automation & SaaS Agency",
-      },
-    ],
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "AI Automation, SaaS Development & Web Design Agency | Sitechs",
-    description:
-      "AI automation, SaaS platforms & modern web solutions for growing businesses.",
-    images: ["/assets/images/logo.png"],
-  },
-
+  metadataBase: new URL(SITE_URL),
+  title: pages.home.title,
+  description: pages.home.description,
+  applicationName: SITE_NAME,
   icons: {
     icon: "/assets/images/favicon.png",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+};
+
+export const viewport = {
+  themeColor: "#0b0b0c",
 };
 
 export default function RootLayout({ children }) {
@@ -85,6 +68,7 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
+        <JsonLd data={organizationSchema} />
         <Header />
         {children}
         <Footer />

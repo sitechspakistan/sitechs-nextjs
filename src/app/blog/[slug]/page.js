@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import blogData from "../../../data/blogdata.json";
 import CtaBand from "../../components/services/CtaBand";
+import { pageMeta } from "../../../data/seo";
 
 export function generateStaticParams() {
   return blogData.map((post) => ({ slug: post.slug }));
@@ -12,16 +13,13 @@ export async function generateMetadata({ params }) {
   const post = blogData.find((p) => p.slug === slug);
   if (!post) return { title: "Blog | Sitechs" };
 
-  return {
+  return pageMeta({
     title: post.seo?.title || `${post.title} | Sitechs`,
     description: post.seo?.description || post.summary,
-    alternates: post.seo?.canonical ? { canonical: post.seo.canonical } : undefined,
-    openGraph: {
-      title: post.seo?.title || post.title,
-      description: post.seo?.description || post.summary,
-      images: [{ url: post.image, width: 1200, height: 630, alt: post.title }],
-    },
-  };
+    path: `/blog/${post.slug}`,
+    canonical: post.seo?.canonical,
+    type: "article",
+  });
 }
 
 function readTime(html) {
@@ -47,7 +45,7 @@ export default async function BlogPostPage({ params }) {
           <div className="blog-post-hero__meta">
             <span>{post.date}</span>
             <span>{readTime(post.content)}</span>
-            <span>By Sitechs Studio</span>
+            <span>By Sitechs</span>
           </div>
         </div>
       </section>

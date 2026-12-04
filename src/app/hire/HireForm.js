@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import useMagnetic from "../hooks/useMagnetic";
-import { Question, Field, isEmail } from "../components/FormParts";
+import { Question, Field, Honeypot, isEmail, revealOnMount } from "../components/FormParts";
 import { roles, hiringModels } from "../../data/hire";
 
-const emptyDetails = { model: "", name: "", email: "", company: "", brief: "" };
+const emptyDetails = { model: "", name: "", email: "", company: "", brief: "", hp_check: "" };
 const BRIEF_MIN = 12; // same minimum as the API route
 
 function validate(selected, details) {
@@ -101,7 +101,7 @@ export default function HireForm({ selected, setSelected }) {
 
   if (sent) {
     return (
-      <div className="sap-success" role="status">
+      <div className="sap-success" role="status" ref={revealOnMount}>
         <div className="sap-success__check">✓</div>
         <h2 className="sap-success__title">Request received.</h2>
         <p className="sap-success__body">
@@ -121,6 +121,7 @@ export default function HireForm({ selected, setSelected }) {
 
   return (
     <form className="sap-form" onSubmit={submit} noValidate>
+      <Honeypot value={details.hp_check} onChange={(e) => update("hp_check", e.target.value)} />
       <div className="eyebrow">Request talent</div>
       <h2 className="sap-form__title">Tell us who you need.</h2>
       <p className="sap-form__intro">You get a reply from a person within one working day.</p>

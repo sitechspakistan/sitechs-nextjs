@@ -19,16 +19,16 @@ import {
   faqData,
   nextUp,
 } from "../../../data/services/chromeExtensions";
+import JsonLd from "../../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../../data/seo";
 
-export const metadata = {
-  title: "Chrome Extensions | Sitechs",
-  description:
-    "Manifest V3 Chrome extensions that capture, enrich and file data where your team already works — private or published on the Web Store.",
-};
+export const metadata = pageMeta(pages.chromeExtensions);
 
 export default function ChromeExtensionsPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Services", "/services"], ["Chrome Extensions", "/services/chrome-extensions"]])} />
+      <JsonLd data={serviceSchema("Chrome extension development", pages.chromeExtensions)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

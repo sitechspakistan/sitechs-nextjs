@@ -1152,6 +1152,13 @@
   color: rgba(244, 242, 238, 0.6);
 }
 
+/* one column: a pinned heading would sit on top of the questions */
+@media (max-width: 717px) {
+  .svc-faq-intro {
+    position: static;
+  }
+}
+
 /* ---------- Next-service cards ---------- */
 
 .next-service-section {

@@ -8,16 +8,16 @@ import PackagesPricing from "../components/services/PackagesPricing";
 import FaqSection from "../components/services/FaqSection";
 import CtaBand from "../components/services/CtaBand";
 import { strip, packages, faqData } from "../../data/carePlans";
+import JsonLd from "../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../data/seo";
 
-export const metadata = {
-  title: "Website Care Plans | Sitechs",
-  description:
-    "Ongoing WordPress, Shopify and custom development support, so your site stays fast, secure and optimised for conversions every month.",
-};
+export const metadata = pageMeta(pages.carePlans);
 
 export default function WebsiteCarePlansPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Care Plans", "/website-care-plans"]])} />
+      <JsonLd data={serviceSchema("Website maintenance", pages.carePlans)} />
       <Hero />
       <Marquee items={strip} />
       <DecaySection />

@@ -1,0 +1,36 @@
+# Sitechs
+
+> Sitechs is an AI automation and development agency. It builds AI automations, websites, web applications and Chrome extensions for businesses in the United States, United Kingdom, Canada, Australia, Europe and the United Arab Emirates. It also provides staff augmentation.
+
+- Work is scoped and priced in writing, with weekly working demos.
+- Contact: info@sitechs.co
+- To enquire about a project: https://www.sitechs.co/start-a-project
+
+## Services
+
+- [AI automations](https://www.sitechs.co/services/ai-automations): AI agents, chatbots, workflow and CRM automation, document processing and reporting. Tools include OpenAI, LangChain, n8n, Make, Zapier, Pinecone and Python.
+- [Website design](https://www.sitechs.co/services/website-design): page architecture, visual direction, full page design for desktop and mobile, component libraries and developer handoff.
+- [Website development](https://www.sitechs.co/services/website-development): Next.js and TypeScript builds with CMS, CRM, payment and booking integrations, performance and SEO work.
+- [Chrome extensions](https://www.sitechs.co/services/chrome-extensions): Manifest V3 extensions for lead capture, data enrichment and form filling, for private or Web Store release.
+- [Website care plans](https://www.sitechs.co/website-care-plans): monthly maintenance for WordPress, Shopify and custom sites.
+
+## Hiring
+
+- [Hire Talent (staff augmentation)](https://www.sitechs.co/hire): AI automation engineers, Next.js developers, UI/UX designers and Chrome extension developers who join the client's team.
+
+## Work
+
+- [All case studies](https://www.sitechs.co/case-studies)
+- [AI calling agent](https://www.sitechs.co/case-studies/ai-calling-agent-service-agency): calls leads from a spreadsheet, answers questions and books the service.
+- [AI email automation](https://www.sitechs.co/case-studies/ai-email-automation): automated customer follow-ups from Google Sheets.
+- [WhatsApp CRM bot](https://www.sitechs.co/case-studies/whatsapp-crm-bot): an AI agent on WhatsApp connected to a CRM.
+- [Creative Triplet](https://www.sitechs.co/case-studies/creative-triplet): migration from Elementor to a custom Next.js website.
+- [Inizio Solutions](https://www.sitechs.co/case-studies/inizio-solutions): Next.js website built for search visibility.
+- [Hiller Media Group](https://www.sitechs.co/case-studies/hiller-media-group): WordPress website redesign.
+- [Vezyon dashboard](https://www.sitechs.co/case-studies/vezyon-dashboard): HR and attendance portal.
+- [Upfeeds](https://www.sitechs.co/case-studies/upfeeds): real-time Upwork job alert portal.
+
+## Optional
+
+- [Upwork agency profile](https://www.upwork.com/agencies/sitechs/)
+- [LinkedIn](https://www.linkedin.com/company/sitechspakistan)

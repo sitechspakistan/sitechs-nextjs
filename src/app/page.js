@@ -13,10 +13,16 @@ import EngagementPlans from "./components/home/EngagementPlans";
 import Testimonials from "./components/home/Testimonials";
 import Faq from "./components/home/Faq";
 import ClosingCta from "./components/home/ClosingCta";
+import JsonLd from "./components/JsonLd";
+import { pageMeta, pages, faqSchema } from "../data/seo";
+import { faqData } from "../data/home";
+
+export const metadata = pageMeta(pages.home);
 
 export default function Home() {
   return (
     <main className="home">
+      <JsonLd data={faqSchema(faqData)} />
       {/* <Hero /> */}
       <HeroChaosToSystem />
       <KineticStrip />

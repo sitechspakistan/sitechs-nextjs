@@ -1,11 +1,10 @@
 import Link from "next/link";
 import blogData from "../../data/blogdata.json";
 import CtaBand from "../components/services/CtaBand";
+import JsonLd from "../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema } from "../../data/seo";
 
-export const metadata = {
-  title: "Blog | Sitechs",
-  description: "What we learn shipping automations and websites — written for the person paying for them, not for search engines.",
-};
+export const metadata = pageMeta(pages.blog);
 
 function readTime(html) {
   const words = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
@@ -17,6 +16,7 @@ export default function BlogIndexPage() {
 
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Blog", "/blog"]])} />
       <section className="svc-index-hero">
         <div className="svc-index-hero__inner">
           <div className="svc-index-hero__eyebrow">

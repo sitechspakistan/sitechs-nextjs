@@ -5,15 +5,15 @@ import ArchiveSection from "./ArchiveSection";
 import Marquee from "../components/services/Marquee";
 import CtaBand from "../components/services/CtaBand";
 import { strip } from "../../data/work";
+import JsonLd from "../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema } from "../../data/seo";
 
-export const metadata = {
-  title: "Work | Sitechs",
-  description: "Automations in production, sites rebuilt, brands put to work — every project shipped, with the number it moved.",
-};
+export const metadata = pageMeta(pages.caseStudies);
 
 export default function WorkPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Case studies", "/case-studies"]])} />
       <Hero />
       <Marquee items={strip} />
       <FeaturedCase />

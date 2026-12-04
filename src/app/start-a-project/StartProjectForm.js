@@ -3,7 +3,7 @@
 import { useState } from "react";
 import useMagnetic from "../hooks/useMagnetic";
 import { serviceList, budgetList } from "../../data/startProject";
-import { Question, Field, isEmail } from "../components/FormParts";
+import { Question, Field, Honeypot, isEmail, revealOnMount } from "../components/FormParts";
 
 const emptyForm = {
   services: [],
@@ -13,6 +13,7 @@ const emptyForm = {
   company: "",
   website: "",
   brief: "",
+  hp_check: "",
 };
 
 const BRIEF_MIN = 12;
@@ -103,7 +104,7 @@ export default function StartProjectForm() {
 
   if (sent) {
     return (
-      <div className="sap-success" role="status">
+      <div className="sap-success" role="status" ref={revealOnMount}>
         <div className="sap-success__check">✓</div>
         <h2 className="sap-success__title">Brief received.</h2>
         <p className="sap-success__body">
@@ -125,6 +126,7 @@ export default function StartProjectForm() {
 
   return (
     <form className="sap-form" onSubmit={submit} noValidate>
+      <Honeypot value={form.hp_check} onChange={(e) => update("hp_check", e.target.value)} />
       <div className="eyebrow">The brief</div>
       <h2 className="sap-form__title">Three questions.</h2>
       <p className="sap-form__intro">The more specific the last one, the better the first reply.</p>

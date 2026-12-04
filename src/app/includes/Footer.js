@@ -34,12 +34,12 @@ export default function Footer() {
         <div>
           <img src="/assets/images/logo/sitechs-logo-light.svg" alt="Sitechs" className="site-footer__logo" />
           <p className="site-footer__tagline">
-            AI automation and digital product studio. Karachi, working globally.
+            AI automation and development agency, working worldwide.
           </p>
         </div>
 
         <div>
-          <div className="site-footer__heading">Studio</div>
+          <div className="site-footer__heading">Company</div>
           <div className="site-footer__links">
             <Link href="/case-studies">Work</Link>
             <Link href="/services">Services</Link>

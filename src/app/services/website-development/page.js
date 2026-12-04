@@ -21,16 +21,16 @@ import {
   faqData,
   nextUp,
 } from "../../../data/services/websiteDevelopment";
+import JsonLd from "../../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../../data/seo";
 
-export const metadata = {
-  title: "Website Development | Sitechs",
-  description:
-    "Next.js builds that are typed, tested and measurable — wired into your CMS, your CRM and the automation layer behind them.",
-};
+export const metadata = pageMeta(pages.websiteDevelopment);
 
 export default function WebsiteDevelopmentPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Services", "/services"], ["Website Development", "/services/website-development"]])} />
+      <JsonLd data={serviceSchema("Website development", pages.websiteDevelopment)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

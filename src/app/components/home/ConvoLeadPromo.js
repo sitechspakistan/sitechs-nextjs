@@ -43,7 +43,7 @@ export default function ConvoLeadPromo() {
                 Start free trial
               </a>
             </div>
-            <div className="convolead-tag">convolead.ai — separate product, same studio</div>
+            <div className="convolead-tag">convolead.ai — separate product, same team</div>
           </div>
 
           <div className="convolead-media">

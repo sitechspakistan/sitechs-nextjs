@@ -5,16 +5,15 @@ import ProcessTimeline from "../components/services/ProcessTimeline";
 import FaqSection from "../components/services/FaqSection";
 import CtaBand from "../components/services/CtaBand";
 import { strip, steps, faqData } from "../../data/services/index";
+import JsonLd from "../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema } from "../../data/seo";
 
-export const metadata = {
-  title: "Services | Sitechs",
-  description:
-    "Four services, one operating system: AI automations, website design, website development and Chrome extensions.",
-};
+export const metadata = pageMeta(pages.services);
 
 export default function ServicesPage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Services", "/services"]])} />
       <Hero />
       <Marquee items={strip} />
       <ServiceBands />

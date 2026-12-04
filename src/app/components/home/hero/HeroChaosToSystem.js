@@ -16,8 +16,8 @@ export default function HeroChaosToSystem() {
         <div className="ch-stage">
           <div className="ch-layer">
             <p className="ch-eyebrow">
-              <span className="d-only">AI automation &amp; digital product studio — since 2022</span>
-              <span className="m-only">AI automation studio — since 2022</span>
+              <span className="d-only">AI automation &amp; development agency — since 2022</span>
+              <span className="m-only">AI automation agency — since 2022</span>
             </p>
 
             <div className="ch-headbox">

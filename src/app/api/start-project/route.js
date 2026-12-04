@@ -1,62 +1,65 @@
-import nodemailer from "nodemailer";
-
-const escapeHtml = (value) =>
-  String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Handles the "Start a project" form and, with type "hire", the Hire Talent form
+// (roles arrive in `services`, the hiring model in `budget`).
+import { sendFormEmails } from "../../../lib/mail/send";
+import { tooManyRequests, line, block, validEmail, greetingName, fail } from "../../../lib/formGuard";
+import { serviceList, budgetList, nextSteps } from "../../../data/startProject";
+import { roles, hiringModels, hireSteps } from "../../../data/hire";
 
 export async function POST(req) {
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") return fail("Something went wrong. Please try again.");
+
+  // Hidden field that only bots fill in: pretend it worked and send nothing.
+  if (body.hp_check) return Response.json({ success: true });
+
+  const hiring = body.type === "hire";
+  const options = hiring ? roles.map((role) => role.title) : serviceList;
+  const models = hiring ? hiringModels : budgetList;
+
+  const services = Array.isArray(body.services) ? options.filter((option) => body.services.includes(option)) : [];
+  const budget = models.includes(body.budget) ? body.budget : "";
+  const name = line(body.name, 100);
+  const email = line(body.email, 200);
+  const company = line(body.company);
+  const website = line(body.website, 200);
+  const brief = block(body.brief);
+
+  if (!services.length) return fail(hiring ? "Pick at least one role." : "Pick at least one service first.");
+  if (!name) return fail("We need a name to reply to.");
+  if (!validEmail(email)) return fail("That email does not look right.");
+  if (brief.length < 12) return fail(hiring ? "Tell us a little more about the work." : "Tell us a little more about the problem.");
+  if (tooManyRequests(req)) return fail("Too many messages in a short time. Please try again in a few minutes.", 429);
+
   try {
-    const { type, services, budget, name, email, company, website, brief } = await req.json();
-    // The Hire Talent form posts here too, with roles in `services` and the hiring model in `budget`.
-    const hiring = type === "hire";
-
-    if (!Array.isArray(services) || services.length === 0) {
-      return Response.json({ success: false, error: "Pick at least one service first." }, { status: 400 });
-    }
-    if (!name?.trim()) {
-      return Response.json({ success: false, error: "We need a name to reply to." }, { status: 400 });
-    }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email?.trim() || "")) {
-      return Response.json({ success: false, error: "That email does not look right." }, { status: 400 });
-    }
-    if (!brief || brief.trim().length < 12) {
-      return Response.json({ success: false, error: "Tell us a little more about the problem." }, { status: 400 });
-    }
-
-    const transporter = nodemailer.createTransport({
-      host: process.env.host,
-      port: 465,
-      secure: true,
-      auth: {
-        user: process.env.user,
-        pass: process.env.pass,
+    await sendFormEmails({
+      sender: { name, email },
+      internal: {
+        kind: hiring ? "New hiring enquiry" : "New project brief",
+        name,
+        email,
+        fields: [
+          ["Company", company || "Not provided"],
+          ...(hiring ? [] : [["Website", website || "Not provided"]]),
+          [hiring ? "Roles" : "Services", services.join(", ")],
+          [hiring ? "Hiring model" : "Budget", budget || "Not specified"],
+        ],
+        messageLabel: hiring ? "What they will work on" : "Brief",
+        message: brief,
+      },
+      reply: {
+        greeting: greetingName(name),
+        subject: hiring
+          ? "Thanks for contacting Sitechs: we have your hiring request"
+          : "Thanks for contacting Sitechs: we have your project brief",
+        received: hiring ? "your hiring request" : "your project brief",
+        summary: services.join(", "),
+        steps: (hiring ? hireSteps : nextSteps).slice(0, 3),
+        link: hiring ? { href: "/hire", label: "See the roles" } : { href: "/case-studies", label: "See our work" },
       },
     });
-
-    await transporter.sendMail({
-      from: '"Sitechs" <noreply@sitechs.co>',
-      to: "info@sitechs.co",
-      replyTo: email,
-      subject: `${hiring ? "New hiring enquiry" : "New project brief"}: ${name.trim()}`,
-      html: `
-<html>
-  <body>
-    <div style="font-size:16px; font-weight:500;">
-      <p><strong>Name:</strong> ${escapeHtml(name.trim())}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
-      <p><strong>Company:</strong> ${escapeHtml(company?.trim() || "Not provided")}</p>
-      <p><strong>Website:</strong> ${escapeHtml(website?.trim() || "Not provided")}</p>
-      <p><strong>${hiring ? "Roles" : "Services"}:</strong> ${escapeHtml(services.join(", "))}</p>
-      <p><strong>${hiring ? "Hiring model" : "Budget"}:</strong> ${escapeHtml(budget?.trim() || "Not specified")}</p>
-      <p><strong>Brief:</strong><br/>${escapeHtml(brief.trim()).replace(/\n/g, "<br/>")}</p>
-    </div>
-  </body>
-</html>
-`,
-    });
-
     return Response.json({ success: true });
   } catch (error) {
-    console.error("Start a project email error:", error);
-    return Response.json({ success: false, error: "Could not send your brief. Please try again." }, { status: 500 });
+    console.error("Form email failed:", error.message);
+    return fail("Could not send your message. Please try again, or email info@sitechs.co.", 500);
   }
 }

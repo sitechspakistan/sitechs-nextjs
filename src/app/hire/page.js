@@ -6,21 +6,16 @@ import FaqSection from "../components/services/FaqSection";
 import Testimonials from "../components/home/Testimonials";
 import { hireSteps, faqData } from "../../data/hire";
 import "../../styles/hire.css";
+import JsonLd from "../components/JsonLd";
+import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../data/seo";
 
-const title = "Hire Dedicated Developers & AI Engineers | Sitechs";
-const description =
-  "Staff augmentation from Sitechs: add AI automation engineers, Next.js developers, UI/UX designers and Chrome extension developers to your team.";
-
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical: "https://sitechs.co/hire" },
-  openGraph: { title, description, url: "https://sitechs.co/hire", siteName: "Sitechs", type: "website" },
-};
+export const metadata = pageMeta(pages.hire);
 
 export default function HirePage() {
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Hire Talent", "/hire"]])} />
+      <JsonLd data={serviceSchema("Staff augmentation", pages.hire)} />
       <Hero />
       <HireExperience>
         <EngagementModels />
