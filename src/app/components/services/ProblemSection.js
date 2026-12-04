@@ -19,7 +19,6 @@ function Row({ row, index }) {
 }
 
 export default function ProblemSection({
-  eyebrowNum,
   eyebrowLabel,
   title,
   accentSubhead,
@@ -36,7 +35,7 @@ export default function ProblemSection({
       <div className="problem-section__inner">
         <div ref={headRef} className={`reveal reveal--up${headRevealed ? " is-visible" : ""}`}>
           <div className="eyebrow">
-            {eyebrowNum} — {eyebrowLabel}
+            {eyebrowLabel}
           </div>
           <h2 className="problem-title">{title}</h2>
           <p className="problem-accent accent-italic">{accentSubhead}</p>

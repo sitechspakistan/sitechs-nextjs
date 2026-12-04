@@ -16,8 +16,8 @@ export default function HeroChaosToSystem() {
         <div className="ch-stage">
           <div className="ch-layer">
             <p className="ch-eyebrow">
-              <span className="d-only">AI automation &amp; digital product studio — since 2014</span>
-              <span className="m-only">AI automation studio — since 2014</span>
+              <span className="d-only">AI automation &amp; digital product studio — since 2022</span>
+              <span className="m-only">AI automation studio — since 2022</span>
             </p>
 
             <div className="ch-headbox">
@@ -70,19 +70,6 @@ export default function HeroChaosToSystem() {
               </Link>
             </div>
             <p className="ch-micro">30 minutes · no deck · no obligation</p>
-
-            <button className="ch-scrub" id="ch-scrub" type="button">
-              <svg className="ch-scrub__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <rect x="5" y="1.5" width="8" height="15" rx="4" />
-                <path d="M9 5v3" />
-              </svg>
-              <span className="ch-scrub__end" aria-hidden="true">CHAOS</span>
-              <span className="ch-track" aria-hidden="true">
-                <span id="ch-bar" />
-              </span>
-              <span className="ch-scrub__end" aria-hidden="true">SYSTEM</span>
-              <span className="ch-hint" id="ch-hint">Scroll to sort it out</span>
-            </button>
 
             <div className="ch-chip" id="ch-chip" aria-hidden="true">
               <span className="ch-dot ch-dot--warn" />

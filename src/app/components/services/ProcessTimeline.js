@@ -40,7 +40,7 @@ function Step({ step, index, setStepRef }) {
   );
 }
 
-export default function ProcessTimeline({ eyebrowNum, eyebrowLabel, title, accent, intro, steps }) {
+export default function ProcessTimeline({ eyebrowLabel, title, accent, intro, steps }) {
   const stepRefs = useRef([]);
   const [active, setActive] = useState(0);
 
@@ -86,7 +86,7 @@ export default function ProcessTimeline({ eyebrowNum, eyebrowLabel, title, accen
         <div className="svc-process__grid">
           <div className="svc-process__intro">
             <div className="eyebrow">
-              {eyebrowNum} — {eyebrowLabel}
+              {eyebrowLabel}
             </div>
             <h2 className="svc-process__title">
               {title} <span className="accent-italic">{accent}</span>

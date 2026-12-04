@@ -22,7 +22,7 @@ function UseCase({ item, index }) {
 export default function UseCasesSection() {
   return (
     <section id="uses" className="use-cases-section">
-      <div className="eyebrow">03 — What teams build</div>
+      <div className="eyebrow">What teams build</div>
       <h2 className="use-cases-title">Four shapes, over and over.</h2>
       <p className="use-cases-intro">Most briefs land in one of these. If yours does not, the discovery call is free either way.</p>
       <div className="use-cases-grid">

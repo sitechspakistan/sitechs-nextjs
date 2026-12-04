@@ -9,7 +9,7 @@ export default function Process() {
   return (
     <section className="process-section">
       <div ref={headRef} className={`reveal reveal--up${headRevealed ? " is-visible" : ""}`}>
-        <div className="eyebrow">03 — How we work</div>
+        <div className="eyebrow">How we work</div>
         <h2 className="process-title">
           Four weeks, audit to <span className="accent-italic">running system.</span>
         </h2>

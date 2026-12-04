@@ -55,7 +55,7 @@ export default function Work() {
       <div className="work-section__inner">
         <div ref={headRef} className={`work-header reveal${headRevealed ? " is-visible" : ""}`}>
           <div>
-            <div className="eyebrow">01 — Selected work</div>
+            <div className="eyebrow">Selected work</div>
             <h2 className="work-title">
               Featured
               <br />

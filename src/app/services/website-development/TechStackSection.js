@@ -26,7 +26,7 @@ function StackCell({ cell, index }) {
 export default function TechStackSection() {
   return (
     <section id="stack" className="stack-section">
-      <div className="eyebrow">03 — The stack</div>
+      <div className="eyebrow">The stack</div>
       <h2 className="stack-title">Boring tools, chosen on purpose.</h2>
       <p className="stack-intro">
         Everything here is widely known, well documented and hireable for — so you are never locked to us.

@@ -47,6 +47,30 @@
   color: var(--c-accent);
 }
 
+.site-footer__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.site-footer__socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 242, 238, 0.14);
+  color: rgba(244, 242, 238, 0.72);
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.site-footer__socials a:hover {
+  color: #0b0b0c;
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+}
+
 .site-footer__office {
   font-size: 14px;
   line-height: 1.72;
@@ -70,6 +94,3 @@
   color: rgba(244, 242, 238, 0.64);
 }
 
-.site-footer__bottom-tag {
-  font-family: var(--font-mono);
-}

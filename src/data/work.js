@@ -1,10 +1,3 @@
-export const facts = [
-  { label: "Projects shipped", value: "235 and counting" },
-  { label: "Automations live", value: "60+ in production" },
-  { label: "Studio age", value: "5 years" },
-  { label: "Where", value: "Karachi, global clients" },
-];
-
 export const strip = [...Array(2)].flatMap(() => [
   "AI automation",
   "Website development",
@@ -30,6 +23,13 @@ export const featured = {
 export const beforeAfter = {
   caption: "Creative Triplet — website redesign",
   meta: "Design + build, 2025",
+  href: "/case-studies/creative-triplet",
+  // What visibly differs between the two screenshots.
+  changes: [
+    { title: "The headline", before: "A general promise about explainer videos", after: "Leads with the funding its videos helped raise" },
+    { title: "The first screen", before: "A flat illustration", after: "The showreel, front and centre" },
+    { title: "The proof", before: "No client logos on the first screen", after: "Investor logos backing its clients" },
+  ],
 };
 
 export const filterNames = ["All", "AI Automation", "Website Development", "Branding"];

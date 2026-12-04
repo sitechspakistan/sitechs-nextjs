@@ -39,7 +39,7 @@ export default function EngagementPlans() {
       <div className="plans-section__inner">
         <div ref={headRef} className={`plans-header reveal reveal--up${headRevealed ? " is-visible" : ""}`}>
           <div>
-            <div className="eyebrow">04 — Care &amp; growth plans</div>
+            <div className="eyebrow">Care &amp; growth plans</div>
             <h2 className="plans-title">Website care &amp; growth plans</h2>
           </div>
           <p className="plans-desc">

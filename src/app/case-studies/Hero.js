@@ -1,8 +1,7 @@
 "use client";
 
 import { useParallax } from "../hooks/useParallax";
-import HeroFacts from "../components/services/HeroFacts";
-import { facts } from "../../data/work";
+import jumpToAnchor from "../components/jumpToAnchor";
 
 export default function Hero() {
   const glowRef = useParallax(0.12);
@@ -29,7 +28,11 @@ export default function Hero() {
           </p>
         </div>
 
-        <HeroFacts facts={facts} />
+        <div className="svc-hero__actions">
+          <a href="#all" className="btn btn--primary" onClick={jumpToAnchor}>
+            Browse all case studies ↓
+          </a>
+        </div>
       </div>
     </section>
   );

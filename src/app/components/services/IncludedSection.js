@@ -17,13 +17,13 @@ function Card({ item, index }) {
   );
 }
 
-export default function IncludedSection({ eyebrowNum, eyebrowLabel, title, intro, items, id }) {
+export default function IncludedSection({ eyebrowLabel, title, intro, items, id }) {
   return (
     <section className="included-section" id={id}>
       <div className="included-header">
         <div>
           <div className="eyebrow">
-            {eyebrowNum} — {eyebrowLabel}
+            {eyebrowLabel}
           </div>
           <h2 className="included-title">{title}</h2>
         </div>

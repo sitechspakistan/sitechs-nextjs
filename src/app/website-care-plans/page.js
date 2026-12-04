@@ -23,7 +23,6 @@ export default function WebsiteCarePlansPage() {
       <DecaySection />
       <ShiftSection />
       <PackagesPricing
-        eyebrowNum="03"
         eyebrowLabel="Care & growth plans"
         title="Three plans, one direction."
         intro="Flexible monthly plans designed to keep your website secure, fast and growing. Move up or down as the work changes."
@@ -33,7 +32,6 @@ export default function WebsiteCarePlansPage() {
       <FitSection />
       <HowItWorksSection />
       <FaqSection
-        eyebrowNum="05"
         eyebrowLabel="FAQ"
         title="Care plan questions."
         intro="Anything not covered here, ask on the call — we answer scope and commitment questions directly."

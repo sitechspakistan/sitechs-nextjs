@@ -8,7 +8,8 @@ import Services from "./components/home/Services";
 import Stats from "./components/home/Stats";
 import Process from "./components/home/Process";
 import EngagementPlans from "./components/home/EngagementPlans";
-import ConvoLeadPromo from "./components/home/ConvoLeadPromo";
+// ConvoLead section is hidden for now.
+// import ConvoLeadPromo from "./components/home/ConvoLeadPromo";
 import Testimonials from "./components/home/Testimonials";
 import Faq from "./components/home/Faq";
 import ClosingCta from "./components/home/ClosingCta";
@@ -25,7 +26,7 @@ export default function Home() {
       <Stats />
       <Process />
       <EngagementPlans />
-      <ConvoLeadPromo />
+      {/* <ConvoLeadPromo /> */}
       <Testimonials />
       <Faq />
       <ClosingCta />

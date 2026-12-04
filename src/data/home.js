@@ -2,7 +2,9 @@ export const navLinks = [
   { href: "/case-studies", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/website-care-plans", label: "Care Plans" },
-  { href: "/blog", label: "Blog" },
+  { href: "/hire", label: "Hire Talent" },
+  // Blog hidden for now — uncomment to bring it back (also Footer.js and sitemap.xml).
+  // { href: "/blog", label: "Blog" },
 ];
 
 export const industryPlaceholders = [
@@ -171,9 +173,7 @@ export const servicesData = [
 
 export const statsData = [
   { to: 235, suffix: "+", label: "Products shipped" },
-  { to: 12, suffix: "+", label: "Years in business" },
-  { to: 140, suffix: "+", label: "Clients worldwide" },
-  { to: 14, suffix: "", label: "Countries served" },
+  { to: 4, suffix: "+", label: "Years in business" },
 ];
 
 export const stepsData = [
@@ -195,10 +195,27 @@ export const convoStats = [
   { value: "24/7", label: "Never off, never rude" },
 ];
 
-export const quotesData = [
-  { text: "Response time went from two days to eleven minutes. Nobody on my team touches it.", name: "Creative Triplet", role: "Chief Executive Officer", initials: "CT" },
-  { text: "They automated our reporting, then designed the dashboard around it. Two roles went back to real work.", name: "Relentless Triggers", role: "Founder", initials: "RT" },
-  { text: "The extension they shipped saves each agent an hour a day. Twelve years of experience shows in the details.", name: "EventsHub", role: "Head of Operations", initials: "EH" },
+// Real feedback copied from Asif R.'s public Upwork profile (read December 2026).
+// Keep quotes word for word; "…" marks where Upwork's public preview cuts off.
+export const upworkProfile = {
+  href: "https://www.upwork.com/freelancers/~01c4d67933f14eb5d8",
+  owner: "Asif R. — Agentic AI Engineer, Sitechs",
+  rating: "5.0",
+  ratings: 45,
+  facts: [
+    { label: "Job Success", value: "100%" },
+    { label: "Upwork badge", value: "Top Rated" },
+    { label: "Total jobs", value: "58" },
+  ],
+};
+
+export const upworkReviews = [
+  {
+    text: "Asif and his team were excellent! They helped us with a small POC using N8N and several AI Technologies connected together! They were very available and always friendly! …",
+    project: "AI Bot — Real Endpoint Integration & Intent addition",
+    date: "July 2025",
+  },
+  { text: "They did a good job thank you guys", project: "Web Developer", date: "June 2025" },
 ];
 
 export const faqData = [
@@ -214,7 +231,7 @@ export const stripItems = [...Array(2)].flatMap(() => [
   "Website design",
   "Website development",
   "Chrome extensions",
-  "12 years shipping",
+  "4 years shipping",
   "235 products",
 ]);
 

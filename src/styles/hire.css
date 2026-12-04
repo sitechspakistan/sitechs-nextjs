@@ -1,0 +1,364 @@
+/* ---------- Hire Talent (/hire) ---------- */
+
+.hire-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 34px 72px;
+}
+
+.hire-hero__inner {
+  position: relative;
+  max-width: 1292px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 56px;
+  align-items: center;
+}
+
+.hire-hero__title {
+  margin: 22px 0 0;
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hire-hero__title .accent-italic {
+  display: block;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.hire-hero__body {
+  margin: 24px 0 0;
+  max-width: 50ch;
+  font-size: 17px;
+  line-height: 1.62;
+  color: rgba(244, 242, 238, 0.72);
+}
+
+.hire-hero__rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 30px;
+  font-size: 14px;
+  color: rgba(244, 242, 238, 0.7);
+}
+
+.hire-hero__rating span {
+  color: #e0b15a;
+  letter-spacing: 0.12em;
+}
+
+.team-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.team-art__join {
+  animation: teamJoin 800ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+.team-art__join--late {
+  animation-delay: 850ms;
+}
+
+.team-art__bob {
+  animation: teamBob 4s ease-in-out infinite;
+}
+
+.team-art__ticket {
+  animation: teamTicket 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes teamJoin {
+  from {
+    opacity: 0;
+    transform: translateX(46px);
+  }
+}
+
+@keyframes teamBob {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes teamTicket {
+  0%,
+  30% {
+    transform: translateX(0);
+  }
+  50%,
+  90% {
+    transform: translateX(140px);
+  }
+  100% {
+    transform: translateX(140px);
+    opacity: 0;
+  }
+}
+
+/* ----- shared section frame ----- */
+
+.hire-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 76px 34px;
+  scroll-margin-top: 30px;
+}
+
+.hire-title {
+  margin: 18px 0 0;
+  font-size: clamp(30px, 4.2vw, 58px);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ----- roles ----- */
+
+.hire-roles {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 22px;
+}
+
+.hire-role {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(244, 242, 238, 0.12);
+  background: var(--c-surface);
+  transition: border-color 240ms ease;
+}
+
+.hire-role:hover {
+  border-color: rgba(163, 156, 224, 0.55);
+}
+
+.hire-role__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px 12px;
+}
+
+.hire-role h3 {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 27px);
+  letter-spacing: -0.03em;
+}
+
+.hire-role p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(244, 242, 238, 0.7);
+}
+
+.hire-role ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.hire-role li {
+  position: relative;
+  padding: 9px 0 9px 26px;
+  border-top: 1px solid rgba(244, 242, 238, 0.1);
+  font-size: 14.5px;
+}
+
+.hire-role li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  color: var(--c-accent);
+}
+
+.hire-role__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+
+.hire-role__stack span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 242, 238, 0.16);
+  font-size: 12.5px;
+}
+
+.hire-role__cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-accent);
+  color: #0b0b0c;
+  font: 600 14.5px var(--font-display);
+  cursor: pointer;
+  transition: transform 220ms ease;
+}
+
+.hire-role__cta:hover {
+  transform: translateY(-2px);
+}
+
+/* ----- ways to hire ----- */
+
+.hire-models {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 22px;
+}
+
+.hire-model {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(244, 242, 238, 0.12);
+}
+
+.hire-model__name {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(163, 156, 224, 0.16);
+  color: var(--c-accent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hire-model h3 {
+  margin: 22px 0 0;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+
+.hire-model p {
+  margin: 10px 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(244, 242, 238, 0.7);
+}
+
+.hire-model__best {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 242, 238, 0.12);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ----- comparison ----- */
+
+.hire-table {
+  width: 100%;
+  margin-top: 36px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hire-table th,
+.hire-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(244, 242, 238, 0.12);
+  vertical-align: top;
+  text-align: left;
+}
+
+.hire-table td {
+  color: rgba(244, 242, 238, 0.66);
+}
+
+/* the Sitechs column */
+.hire-table tr > :last-child {
+  background: rgba(163, 156, 224, 0.12);
+  color: var(--c-fg);
+  font-weight: 600;
+}
+
+.hire-table thead th:last-child {
+  color: var(--c-accent);
+  border-radius: 14px 14px 0 0;
+}
+
+/* ----- request form ----- */
+
+.hire-request {
+  margin-top: 0;
+}
+
+.hire-request__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 78px 34px 84px;
+}
+
+@media (max-width: 760px) {
+  .hire-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  /* each row becomes a card */
+  .hire-table,
+  .hire-table tbody,
+  .hire-table tr,
+  .hire-table th,
+  .hire-table td {
+    display: block;
+  }
+  .hire-table thead {
+    display: none;
+  }
+  .hire-table tr {
+    margin-bottom: 16px;
+    border: 1px solid rgba(244, 242, 238, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hire-table th,
+  .hire-table td {
+    padding: 13px 16px;
+  }
+  .hire-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+  }
+  .hire-table td:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-art * {
+    animation: none !important;
+  }
+}

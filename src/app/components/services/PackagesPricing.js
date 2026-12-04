@@ -36,13 +36,13 @@ function Card({ pkg, index, ctaHref }) {
   );
 }
 
-export default function PackagesPricing({ eyebrowNum, eyebrowLabel, title, intro, packages, addon, ctaHref = "#contact" }) {
+export default function PackagesPricing({ eyebrowLabel, title, intro, packages, addon, ctaHref = "#contact" }) {
   return (
     <section id="plans" className="pricing-section">
       <div className="pricing-header">
         <div>
           <div className="eyebrow">
-            {eyebrowNum} — {eyebrowLabel}
+            {eyebrowLabel}
           </div>
           <h2 className="pricing-title">{title}</h2>
         </div>

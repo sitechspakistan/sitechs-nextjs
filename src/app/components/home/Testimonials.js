@@ -1,83 +1,75 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
-import { quotesData } from "../../../data/home";
+import { upworkProfile, upworkReviews } from "../../../data/home";
+
+function Stars() {
+  return (
+    <span className="tm-stars" role="img" aria-label="Rated 5.0 out of 5">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <svg key={i} aria-hidden="true" viewBox="0 0 20 20" style={{ "--star": i }}>
+          <path d="M10 1.6l2.5 5.3 5.7.7-4.2 4 1.1 5.7-5.1-2.8-5.1 2.8L6 11.6l-4.2-4 5.7-.7z" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+// Feeds the cursor position to the card's CSS spotlight.
+const onSpotlight = (e) => {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--spot-x", `${e.clientX - box.left}px`);
+  e.currentTarget.style.setProperty("--spot-y", `${e.clientY - box.top}px`);
+};
 
 export default function Testimonials() {
-  const [q, setQ] = useState(0);
-  const autoRef = useRef(null);
   const [headRef, headRevealed] = useRevealOnScroll();
   const [gridRef, gridRevealed] = useRevealOnScroll();
-
-  useEffect(() => {
-    autoRef.current = setInterval(() => {
-      setQ((v) => (v + 1) % quotesData.length);
-    }, 7000);
-    return () => clearInterval(autoRef.current);
-  }, []);
-
-  const goTo = (i) => {
-    clearInterval(autoRef.current);
-    setQ(i);
-  };
-
-  const prev = () => goTo((q + quotesData.length - 1) % quotesData.length);
-  const next = () => goTo((q + 1) % quotesData.length);
-
-  const quote = quotesData[q];
 
   return (
     <section className="testimonials-section theme-light">
       <div className="testimonials-section__inner">
         <div ref={headRef} className={`testimonials-header reveal${headRevealed ? " is-visible" : ""}`}>
-          <div className="eyebrow">05 — Client voices</div>
-          <div className="testimonials-nav">
-            <span className="testimonials-index">
-              {q + 1} / {quotesData.length}
-            </span>
-            <button type="button" className="testimonials-arrow" aria-label="Previous testimonial" onClick={prev}>
-              ←
-            </button>
-            <button type="button" className="testimonials-arrow" aria-label="Next testimonial" onClick={next}>
-              →
-            </button>
+          <div>
+            <div className="eyebrow">Client voices</div>
+            <h2 className="testimonials-title">
+              Don&rsquo;t take <span className="accent-italic">our&nbsp;word</span> for it.
+            </h2>
           </div>
+          <a className="testimonials-link" href={upworkProfile.href} target="_blank" rel="noopener noreferrer">
+            Read the reviews on Upwork <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
-        <div ref={gridRef} className={`testimonials-grid reveal${gridRevealed ? " is-visible" : ""}`}>
-          <div className="testimonial-quote">
-            <div className="testimonial-mark">&ldquo;</div>
-            <blockquote className="testimonial-text">{quote.text}</blockquote>
-            <div className="testimonial-author">
-              <div className="testimonial-avatar">{quote.initials}</div>
-              <div>
-                <div className="testimonial-name">{quote.name}</div>
-                <div className="testimonial-role">{quote.role}</div>
-              </div>
-            </div>
+        <div ref={gridRef} className={`tm-grid${gridRevealed ? " is-visible" : ""}`}>
+          <div className="tm-card tm-score" onPointerMove={onSpotlight}>
+            <div className="tm-score__value">{upworkProfile.rating}</div>
+            <Stars />
+            <p className="tm-score__caption">Average across {upworkProfile.ratings} client ratings on Upwork</p>
+            <dl className="tm-facts">
+              {upworkProfile.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="tm-score__source">{upworkProfile.owner}</p>
           </div>
 
-          <div className="testimonials-list">
-            {quotesData.map((item, i) => (
-              <button
-                type="button"
-                key={item.name}
-                onClick={() => goTo(i)}
-                className={`testimonial-item${i === q ? " testimonial-item--active" : ""}`}
-              >
-                <span className="testimonial-item__n">{String(i + 1).padStart(2, "0")}</span>
-                <span className="testimonial-item__body">
-                  <span className="testimonial-item__name">{item.name}</span>
-                  <span className="testimonial-item__snippet">{item.role}</span>
-                </span>
-              </button>
-            ))}
-            <div className="testimonials-footnote">
-              <span className="testimonials-footnote-line" />
-              140+ clients, 14 countries
-            </div>
-          </div>
+          {upworkReviews.map((review) => (
+            <figure className="tm-card tm-review" key={review.project} onPointerMove={onSpotlight}>
+              <div className="tm-review__top">
+                <Stars />
+                <span className="tm-review__badge">via Upwork</span>
+              </div>
+              <blockquote>&ldquo;{review.text}&rdquo;</blockquote>
+              <figcaption>
+                <span className="tm-review__project">{review.project}</span>
+                <span className="tm-review__date">{review.date}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

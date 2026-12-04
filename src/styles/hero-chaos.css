@@ -172,61 +172,9 @@
   color: var(--ch-dim);
 }
 
-/* ---------- scrub control ---------- */
-
-.ch-scrub {
-  position: absolute;
-  left: var(--ch-left);
-  top: 724px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 52px;
-  padding: 0 18px 0 14px;
-  border-radius: 14px;
-  border: 1px solid var(--ch-line);
-  background: rgba(19, 19, 23, 0.9);
-  color: var(--c-fg);
-  font: 14px var(--font-display);
-  cursor: pointer;
-  transition: border-color 200ms ease;
-}
-
-.ch-scrub:hover {
-  border-color: rgba(163, 156, 224, 0.5);
-}
-
-.ch-scrub:focus-visible,
 .ch-hero a:focus-visible {
   outline: 2px solid var(--c-accent);
   outline-offset: 3px;
-}
-
-.ch-scrub__end {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ch-dim);
-}
-
-.ch-track {
-  position: relative;
-  width: 140px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--ch-line);
-  overflow: hidden;
-}
-
-.ch-track span {
-  position: absolute;
-  inset: 0;
-  background: var(--c-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.ch-hint {
-  color: var(--ch-muted);
 }
 
 /* ---------- chip, panel, connectors ---------- */
@@ -783,7 +731,6 @@
   }
   .ch-item--desk,
   .ch-flow,
-  .ch-scrub,
   .ch-micro,
   .ch-cta2 {
     display: none;
@@ -830,28 +777,6 @@
     min-height: 52px;
     padding: 0 20px;
     font-size: 16px;
-  }
-
-  .ch-scrub {
-    left: 16px;
-    top: 728px;
-    width: 358px;
-    height: 44px;
-    gap: 10px;
-    padding: 0 14px;
-    border-radius: 12px;
-    color: var(--ch-muted);
-    font-size: 13px;
-  }
-  .ch-scrub__end {
-    display: none;
-  }
-  .ch-track {
-    flex: 1;
-    width: auto;
-  }
-  .ch-hint {
-    white-space: nowrap;
   }
 
   .ch-chip {
@@ -1013,9 +938,6 @@
   }
   .ch-sticky {
     position: relative;
-  }
-  .ch-scrub {
-    display: none;
   }
   .ch-dot,
   .ch-flow,

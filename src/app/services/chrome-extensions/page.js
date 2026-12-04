@@ -32,7 +32,6 @@ export default function ChromeExtensionsPage() {
       <Hero />
       <Marquee items={strip} />
       <ProblemSection
-        eyebrowNum="01"
         eyebrowLabel="Why an extension"
         title="Nobody opens the tool you bought."
         accentSubhead="So put the workflow where their cursor already is."
@@ -43,7 +42,6 @@ export default function ChromeExtensionsPage() {
         rows={problems}
       />
       <IncludedSection
-        eyebrowNum="02"
         eyebrowLabel="What's included"
         title="Built, reviewed, and rolled out."
         intro="Including the parts teams forget: permissions, review submission and how it reaches every laptop."
@@ -51,7 +49,6 @@ export default function ChromeExtensionsPage() {
       />
       <UseCasesSection />
       <ProcessTimeline
-        eyebrowNum="04"
         eyebrowLabel="How the build runs"
         title="Five phases, three"
         accent="weeks."
@@ -59,7 +56,6 @@ export default function ChromeExtensionsPage() {
         steps={phases}
       />
       <PackagesPricing
-        eyebrowNum="05"
         eyebrowLabel="Ways in"
         title="Fixed price before we start."
         intro="Scope agreed in writing, source in your repository, Web Store listing under your developer account."
@@ -67,7 +63,6 @@ export default function ChromeExtensionsPage() {
         addon={addon}
       />
       <FaqSection
-        eyebrowNum="06"
         eyebrowLabel="FAQ"
         title="Extension questions."
         intro="Anything not covered here, ask on the call — permissions and review questions especially."

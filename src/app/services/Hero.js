@@ -2,7 +2,9 @@
 
 import { useParallax } from "../hooks/useParallax";
 import useMagnetic from "../hooks/useMagnetic";
-import { heroNotes } from "../../data/services/index";
+import jumpToAnchor from "../components/jumpToAnchor";
+import { ServiceIcon } from "../components/ServiceArt";
+import { heroNotes, bandData } from "../../data/services/index";
 
 export default function Hero() {
   const glowRef = useParallax(0.12);
@@ -35,7 +37,7 @@ export default function Hero() {
           >
             Book a free audit
           </a>
-          <a href="#s1" className="btn btn--outline">
+          <a href="#s1" className="btn btn--outline" onClick={jumpToAnchor}>
             See what we build
           </a>
         </div>
@@ -45,6 +47,23 @@ export default function Hero() {
           ))}
         </div>
       </div>
+
+      <nav className="svc-picker" aria-label="Find the service for your problem">
+        <p className="svc-picker__lead">What is slowing you down?</p>
+        <div className="svc-picker__grid">
+          {bandData.map((band) => (
+            <a href={`#${band.id}`} className="svc-picker__card" onClick={jumpToAnchor} key={band.id}>
+              <span className="svc-picker__icon">
+                <ServiceIcon name={band.art} />
+              </span>
+              <span className="svc-picker__problem">{band.problem}</span>
+              <span className="svc-picker__service">
+                {band.title} <span aria-hidden="true">↓</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </nav>
     </section>
   );
 }

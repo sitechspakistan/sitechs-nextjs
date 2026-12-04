@@ -19,7 +19,6 @@ export default function ServicesPage() {
       <Marquee items={strip} />
       <ServiceBands />
       <ProcessTimeline
-        eyebrowNum="05"
         eyebrowLabel="Our process"
         title="Audit to running"
         accent="system."
@@ -27,7 +26,6 @@ export default function ServicesPage() {
         steps={steps}
       />
       <FaqSection
-        eyebrowNum="08"
         eyebrowLabel="FAQ"
         title="Before you ask."
         intro="Not sure which service you need? Describe the problem on a call — we will tell you which one it is, or that you do not need us."

@@ -5,7 +5,12 @@ import { useEffect, useRef, useState } from "react";
 // Tracks whether the page has scrolled past the nav threshold, plus overall
 // scroll progress for a top progress bar (via barRef). On pages with a pinned
 // landing section (#hero) the header only shrinks once that section is done.
-// It shrinks while scrolling down and returns to full size on any scroll up.
+// It shrinks while scrolling down and returns to full size on scrolling back up.
+// Travel needed in one direction before the header changes size, so trackpad
+// jitter and small corrections don't flip it back and forth.
+const SHRINK_AFTER = 48;
+const EXPAND_AFTER = 24;
+
 export default function useScrollProgress(threshold = 20) {
   const [scrolled, setScrolled] = useState(false);
   const [stuck, setStuck] = useState(false);
@@ -13,25 +18,32 @@ export default function useScrollProgress(threshold = 20) {
 
   useEffect(() => {
     let ticking = false;
-    let lastY = window.scrollY;
+    let turnY = window.scrollY; // furthest point reached against the next change
     let compact = false;
 
     const update = () => {
       ticking = false;
-      const y = window.scrollY;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      // Clamped so the iOS rubber-band bounce doesn't count as scrolling back.
+      const y = Math.min(max, Math.max(0, window.scrollY));
       const hero = document.getElementById("hero");
       // The pinned panel is sized in svh, so unlike innerHeight it doesn't change with the phone URL bar.
       const limit = hero ? hero.getBoundingClientRect().bottom + y - hero.firstElementChild.offsetHeight : threshold;
       const past = y > Math.max(threshold, limit);
-      if (!past) compact = false;
-      else if (y > lastY + 4) compact = true;
-      else if (y < lastY - 4) compact = false;
-      if (Math.abs(y - lastY) > 4) lastY = y;
+      if (!past) {
+        compact = false;
+        turnY = y;
+      } else {
+        turnY = compact ? Math.max(turnY, y) : Math.min(turnY, y);
+        if (compact ? turnY - y > EXPAND_AFTER : y - turnY > SHRINK_AFTER) {
+          compact = !compact;
+          turnY = y;
+        }
+      }
       setScrolled(compact);
       setStuck(past);
       // Written straight to the DOM so scrolling never re-renders the header.
-      if (barRef.current) barRef.current.style.width = `${Math.min(100, (y / max) * 100).toFixed(2)}%`;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${(y / max).toFixed(4)})`;
     };
 
     const onScroll = () => {

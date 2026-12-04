@@ -26,7 +26,7 @@ export default function HowItWorksSection() {
       <div className="how-section__inner">
         <div ref={headRef} className={`how-header reveal${headRevealed ? " is-visible" : ""}`}>
           <div>
-            <div className="eyebrow">04 — How it works</div>
+            <div className="eyebrow">How it works</div>
             <h2 className="how-title">Three steps, then it just runs.</h2>
           </div>
           <p className="how-intro">

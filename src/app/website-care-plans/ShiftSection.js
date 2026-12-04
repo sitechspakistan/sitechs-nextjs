@@ -27,7 +27,7 @@ export default function ShiftSection() {
     <section className="shift-section">
       <div ref={headRef} className={`shift-header reveal${headRevealed ? " is-visible" : ""}`}>
         <div>
-          <div className="eyebrow">02 — The shift</div>
+          <div className="eyebrow">The shift</div>
           <h2 className="shift-title">We are not a maintenance company.</h2>
         </div>
         <p className="shift-intro">

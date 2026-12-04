@@ -11,7 +11,7 @@ export default function Faq() {
     <section id="faq" className="faq-section">
       <div ref={ref} className={`faq-grid reveal${revealed ? " is-visible" : ""}`}>
         <div className="faq-intro">
-          <div className="eyebrow">06 — FAQ</div>
+          <div className="eyebrow">FAQ</div>
           <h2 className="faq-title">Before you ask.</h2>
           <p className="faq-desc">
             Still unsure where automation fits? Ask on the call — we will tell you if it does not.

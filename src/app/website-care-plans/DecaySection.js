@@ -26,7 +26,7 @@ export default function DecaySection() {
     <section className="problem-section theme-light">
       <div className="problem-section__inner">
         <div ref={headRef} className={`reveal reveal--up${headRevealed ? " is-visible" : ""}`}>
-          <div className="eyebrow">01 — Why sites stop performing</div>
+          <div className="eyebrow">Why sites stop performing</div>
           <div className="cp-decay__head">
             <h2 className="problem-title">Launch day is the high point.</h2>
             <p className="problem-accent accent-italic">Then, quietly, everything starts sliding backwards.</p>

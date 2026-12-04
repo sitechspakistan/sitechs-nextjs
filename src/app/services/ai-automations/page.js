@@ -32,7 +32,6 @@ export default function AiAutomationsPage() {
       <Hero />
       <Marquee items={strip} />
       <ProblemSection
-        eyebrowNum="01"
         eyebrowLabel="Why automate"
         title="Your team is the bottleneck by design."
         accentSubhead="Not because they are slow — because they are the only ones who can act."
@@ -43,7 +42,6 @@ export default function AiAutomationsPage() {
         rows={problems}
       />
       <IncludedSection
-        eyebrowNum="02"
         eyebrowLabel="What we build"
         title="Six systems, built to your business."
         intro="Purpose-built automation, not a template workflow with your logo on it."
@@ -51,7 +49,6 @@ export default function AiAutomationsPage() {
       />
       <FeaturedCase />
       <ProcessTimeline
-        eyebrowNum="04"
         eyebrowLabel="How it works"
         title="Six steps, pilot live in"
         accent="weeks."
@@ -60,14 +57,12 @@ export default function AiAutomationsPage() {
       />
       <SavingsCalculator />
       <PackagesPricing
-        eyebrowNum="06"
         eyebrowLabel="Investment"
         title="Pricing that scales with you."
         intro="A ballpark before we talk. Every project gets a custom quote after the free audit."
         packages={packages}
       />
       <FaqSection
-        eyebrowNum="07"
         eyebrowLabel="FAQ"
         title="Automation questions."
         intro="Anything not covered here, ask on the audit call — data and security questions especially."

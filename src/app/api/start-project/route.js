@@ -1,8 +1,13 @@
 import nodemailer from "nodemailer";
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 export async function POST(req) {
   try {
-    const { services, budget, name, email, company, website, brief } = await req.json();
+    const { type, services, budget, name, email, company, website, brief } = await req.json();
+    // The Hire Talent form posts here too, with roles in `services` and the hiring model in `budget`.
+    const hiring = type === "hire";
 
     if (!Array.isArray(services) || services.length === 0) {
       return Response.json({ success: false, error: "Pick at least one service first." }, { status: 400 });
@@ -31,18 +36,18 @@ export async function POST(req) {
       from: '"Sitechs" <noreply@sitechs.co>',
       to: "info@sitechs.co",
       replyTo: email,
-      subject: `New project brief: ${name.trim()}`,
+      subject: `${hiring ? "New hiring enquiry" : "New project brief"}: ${name.trim()}`,
       html: `
 <html>
   <body>
     <div style="font-size:16px; font-weight:500;">
-      <p><strong>Name:</strong> ${name.trim()}</p>
-      <p><strong>Email:</strong> ${email.trim()}</p>
-      <p><strong>Company:</strong> ${company?.trim() || "Not provided"}</p>
-      <p><strong>Website:</strong> ${website?.trim() || "Not provided"}</p>
-      <p><strong>Services:</strong> ${services.join(", ")}</p>
-      <p><strong>Budget:</strong> ${budget?.trim() || "Not specified"}</p>
-      <p><strong>Brief:</strong><br/>${brief.trim()}</p>
+      <p><strong>Name:</strong> ${escapeHtml(name.trim())}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
+      <p><strong>Company:</strong> ${escapeHtml(company?.trim() || "Not provided")}</p>
+      <p><strong>Website:</strong> ${escapeHtml(website?.trim() || "Not provided")}</p>
+      <p><strong>${hiring ? "Roles" : "Services"}:</strong> ${escapeHtml(services.join(", "))}</p>
+      <p><strong>${hiring ? "Hiring model" : "Budget"}:</strong> ${escapeHtml(budget?.trim() || "Not specified")}</p>
+      <p><strong>Brief:</strong><br/>${escapeHtml(brief.trim()).replace(/\n/g, "<br/>")}</p>
     </div>
   </body>
 </html>

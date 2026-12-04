@@ -14,7 +14,7 @@ export default function FeaturedCase() {
         className={`featured-case__card reveal reveal--up${revealed ? " is-visible" : ""}`}
       >
         <div className="eyebrow" style={{ color: "var(--c-accent)" }}>
-          {featuredCase.eyebrowNum} — {featuredCase.eyebrow}
+          {featuredCase.eyebrow}
         </div>
         <h2 className="featured-case__title">{featuredCase.title}</h2>
         <div className="featured-case__panels">

@@ -59,7 +59,6 @@ export const builds = [
 ];
 
 export const featuredCase = {
-  eyebrowNum: "03",
   eyebrow: "Featured automation",
   title: "WhatsApp CRM bot: from manual logins to one-line commands.",
   before:

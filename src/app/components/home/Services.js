@@ -33,7 +33,7 @@ export default function Services() {
     <section id="services" className="services-section">
       <div className="services-grid">
         <div className="services-intro">
-          <div className="eyebrow">02 — What we do</div>
+          <div className="eyebrow">What we do</div>
           <h2 className="services-title">
             Four services. <span className="accent-italic">One flagship.</span>
           </h2>

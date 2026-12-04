@@ -3,6 +3,7 @@
 import { useState } from "react";
 import useMagnetic from "../hooks/useMagnetic";
 import { serviceList, budgetList } from "../../data/startProject";
+import { Question, Field, isEmail } from "../components/FormParts";
 
 const emptyForm = {
   services: [],
@@ -14,37 +15,65 @@ const emptyForm = {
   brief: "",
 };
 
+const BRIEF_MIN = 12;
+
+// Same rules as the API route. Key order is the order the fields appear in.
+function validate(form) {
+  const errors = {};
+  if (!form.services.length) errors.services = "Pick at least one service.";
+  if (!form.name.trim()) errors.name = "We need a name to reply to.";
+  if (!isEmail(form.email)) errors.email = "Enter an email like john.doe@acme.com.";
+  if (form.brief.trim().length < BRIEF_MIN) errors.brief = "Tell us a little more about the problem.";
+  return errors;
+}
+
 export default function StartProjectForm() {
   const [form, setForm] = useState(emptyForm);
+  const [errors, setErrors] = useState({});
+  const [sendError, setSendError] = useState("");
   const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const magnetic = useMagnetic();
 
+  // Changing a field clears its own message.
+  const update = (key, value) => {
+    setSendError("");
+    setErrors((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+    setForm((f) => ({ ...f, [key]: value }));
+  };
+
   const toggleService = (label) => {
-    setError("");
-    setForm((f) => ({
-      ...f,
-      services: f.services.includes(label) ? f.services.filter((s) => s !== label) : [...f.services, label],
-    }));
+    const { services } = form;
+    update("services", services.includes(label) ? services.filter((s) => s !== label) : [...services, label]);
   };
 
-  const pickBudget = (label) => {
-    setForm((f) => ({ ...f, budget: f.budget === label ? "" : label }));
-  };
+  const fieldProps = (key) => ({
+    id: `sap-${key}`,
+    name: key,
+    value: form[key],
+    error: errors[key],
+    onChange: (e) => update(key, e.target.value),
+  });
 
-  const setField = (key) => (e) => {
-    setError("");
-    setForm((f) => ({ ...f, [key]: e.target.value }));
-  };
+  const submit = async (e) => {
+    e.preventDefault();
+    if (submitting) return;
 
-  const submit = async () => {
-    if (!form.services.length) return setError("Pick at least one service first.");
-    if (!form.name.trim()) return setError("We need a name to reply to.");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim())) return setError("That email does not look right.");
-    if (form.brief.trim().length < 12) return setError("Tell us a little more about the problem.");
+    const found = validate(form);
+    setErrors(found);
+    const [first] = Object.keys(found);
+    if (first) {
+      const el = document.getElementById(`sap-${first}`);
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
 
-    setError("");
+    setSendError("");
     setSubmitting(true);
     try {
       const res = await fetch("/api/start-project", {
@@ -54,12 +83,12 @@ export default function StartProjectForm() {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || "Something went wrong. Please try again.");
+        setSendError(data.error || "Something went wrong. Please try again.");
         return;
       }
       setSent(true);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setSendError("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -67,18 +96,20 @@ export default function StartProjectForm() {
 
   const reset = () => {
     setForm(emptyForm);
+    setErrors({});
+    setSendError("");
     setSent(false);
-    setError("");
   };
 
   if (sent) {
     return (
-      <div className="sap-success">
+      <div className="sap-success" role="status">
         <div className="sap-success__check">✓</div>
         <h2 className="sap-success__title">Brief received.</h2>
         <p className="sap-success__body">
-          We read every one properly. You will hear back within one working day, from a person, with an actual
-          opinion on your project.
+          Thanks, {form.name.trim().split(/\s+/)[0]}. We read every one properly. You will hear back at{" "}
+          <strong>{form.email.trim()}</strong> within one working day, from a person, with an actual opinion on your
+          project.
         </p>
         <button type="button" className="sap-success__reset" onClick={reset}>
           Send another brief
@@ -87,101 +118,117 @@ export default function StartProjectForm() {
     );
   }
 
-  const statusText = error || (form.services.length ? `${form.services.length} service${form.services.length > 1 ? "s" : ""} selected` : "Pick at least one service");
+  const count = form.services.length;
+  const hasErrors = Object.keys(errors).length > 0;
+  const problem = sendError || (hasErrors ? "Check the highlighted fields." : "");
+  const status = problem || (count ? `${count} service${count > 1 ? "s" : ""} selected` : "Takes about two minutes");
 
   return (
-    <div className="sap-form">
+    <form className="sap-form" onSubmit={submit} noValidate>
       <div className="eyebrow">The brief</div>
       <h2 className="sap-form__title">Three questions.</h2>
       <p className="sap-form__intro">The more specific the last one, the better the first reply.</p>
 
-      <div className="sap-question">
-        <span className="sap-question__n">01</span>
-        <div className="sap-question__body">
-          <div className="sap-question__label">What do you need?</div>
-          <div className="sap-question__hint">Pick everything that applies.</div>
-          <div className="sap-chips">
-            {serviceList.map((label) => {
-              const active = form.services.includes(label);
-              return (
-                <button
-                  type="button"
-                  key={label}
-                  onClick={() => toggleService(label)}
-                  className={`sap-chip${active ? " sap-chip--active" : ""}`}
-                >
-                  <span className={`sap-chip__dot${active ? " sap-chip__dot--active" : ""}`} />
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <div className="sap-rule" />
-
-      <div className="sap-question">
-        <span className="sap-question__n">02</span>
-        <div className="sap-question__body">
-          <div className="sap-question__label">Budget range</div>
-          <div className="sap-question__hint">A rough band is enough — it shapes what we propose.</div>
-          <div className="sap-chips">
-            {budgetList.map((label) => (
+      <Question n="01" done={count > 0} id="sap-q-services" title="What do you need?" hint="Pick everything that applies.">
+        <div className="sap-chips">
+          {serviceList.map((label, i) => {
+            const active = form.services.includes(label);
+            return (
               <button
                 type="button"
                 key={label}
-                onClick={() => pickBudget(label)}
-                className={`sap-chip sap-chip--budget${form.budget === label ? " sap-chip--active" : ""}`}
+                id={i === 0 ? "sap-services" : undefined}
+                aria-pressed={active}
+                onClick={() => toggleService(label)}
+                className={`sap-chip${active ? " sap-chip--active" : ""}`}
               >
+                <span className={`sap-chip__dot${active ? " sap-chip__dot--active" : ""}`} />
                 {label}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      </div>
+        {errors.services && (
+          <p className="sap-field__error" role="alert">
+            {errors.services}
+          </p>
+        )}
+      </Question>
 
       <div className="sap-rule" />
 
-      <div className="sap-question">
-        <span className="sap-question__n">03</span>
-        <div className="sap-question__body">
-          <div className="sap-question__label">About you</div>
-          <div className="sap-fields">
-            <label className="sap-field">
-              <span>Your name</span>
-              <input type="text" value={form.name} onChange={setField("name")} placeholder="Ayesha Khan" />
-            </label>
-            <label className="sap-field">
-              <span>Work email</span>
-              <input type="email" value={form.email} onChange={setField("email")} placeholder="you@company.com" />
-            </label>
-            <label className="sap-field">
-              <span>Company</span>
-              <input type="text" value={form.company} onChange={setField("company")} placeholder="Optional" />
-            </label>
-            <label className="sap-field">
-              <span>Website</span>
-              <input type="text" value={form.website} onChange={setField("website")} placeholder="Optional" />
-            </label>
-          </div>
-          <label className="sap-field sap-field--textarea">
-            <span>What is the problem, in your words?</span>
-            <textarea
-              rows={4}
-              value={form.brief}
-              onChange={setField("brief")}
-              placeholder="The site is slow and the form barely converts. We also re-key every lead into the CRM by hand."
-            />
-          </label>
+      <Question
+        n="02"
+        done={Boolean(form.budget)}
+        id="sap-q-budget"
+        title="Budget range"
+        hint="Optional. A rough band is enough, it shapes what we propose."
+      >
+        <div className="sap-chips">
+          {budgetList.map((label) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={form.budget === label}
+              onClick={() => update("budget", form.budget === label ? "" : label)}
+              className={`sap-chip sap-chip--budget${form.budget === label ? " sap-chip--active" : ""}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      </div>
+      </Question>
+
+      <div className="sap-rule" />
+
+      <Question
+        n="03"
+        done={Boolean(form.name.trim()) && isEmail(form.email) && form.brief.trim().length >= BRIEF_MIN}
+        id="sap-q-about"
+        title="About you"
+        hint="So we know who to reply to."
+      >
+        <div className="sap-fields">
+          <Field {...fieldProps("name")} label="Your name" type="text" autoComplete="name" placeholder="John Doe" />
+          <Field
+            {...fieldProps("email")}
+            label="Work email"
+            type="email"
+            autoComplete="email"
+            placeholder="john.doe@acme.com"
+          />
+          <Field
+            {...fieldProps("company")}
+            label="Company"
+            optional
+            type="text"
+            autoComplete="organization"
+            placeholder="Acme Inc."
+          />
+          <Field
+            {...fieldProps("website")}
+            label="Website"
+            optional
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            placeholder="www.acme.com"
+          />
+        </div>
+        <Field
+          {...fieldProps("brief")}
+          label="What is the problem, in your words?"
+          multiline
+          rows={5}
+          placeholder="Example: Our website is slow and the contact form barely converts. We also copy every new lead into our CRM by hand."
+        />
+      </Question>
 
       <div className="sap-submit-row">
         <button
-          type="button"
+          type="submit"
           className="sap-submit"
-          onClick={submit}
           onMouseMove={magnetic.onMouseMove}
           onMouseLeave={magnetic.onMouseLeave}
           disabled={submitting}
@@ -189,8 +236,10 @@ export default function StartProjectForm() {
           {submitting ? "Sending…" : "Send the brief"}
           <span className="sap-submit__icon">↗</span>
         </button>
-        <span className={`sap-status${error ? " sap-status--error" : ""}`}>{statusText}</span>
+        <span className={`sap-status${problem ? " sap-status--error" : ""}`} aria-live="polite">
+          {status}
+        </span>
       </div>
-    </div>
+    </form>
   );
 }

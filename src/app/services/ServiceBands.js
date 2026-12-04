@@ -1,15 +1,38 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import useCountUp from "../hooks/useCountUp";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
-import { useParallax } from "../hooks/useParallax";
+import ServiceArt from "../components/ServiceArt";
 import { bandData } from "../../data/services/index";
+
+// The illustration, the promise and real projects for one service.
+function Showcase({ band, order }) {
+  return (
+    <div className="service-showcase" style={{ order }}>
+      <ServiceArt name={band.art} />
+      <p className="service-band__promise accent-italic">{band.promise}</p>
+      {band.work.length > 0 && (
+        <div className="service-showcase__work">
+          {band.work.map((item) => (
+            <Link href={`/case-studies/${item.slug}`} className="service-showcase__case" key={item.slug}>
+              <Image src={item.image} alt="" width={72} height={52} />
+              <span>
+                <small>Case study</small>
+                {item.title} ↗
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Band({ band, index }) {
   const [countRef, count] = useCountUp(band.count);
   const [revealRef, revealed] = useRevealOnScroll();
-  const floatRef = useParallax(index % 2 ? -0.03 : 0.03);
   const flip = index % 2 === 1;
 
   return (
@@ -32,26 +55,27 @@ function Band({ band, index }) {
             </div>
             <div className="service-band__count-label">{band.countLabel}</div>
             <p className="service-band__body">{band.body}</p>
+            <ul className="service-band__gets">
+              {band.gets.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             <div className="service-band__stack">
               {band.stack.map((s) => (
                 <span className="service-band__stack-item" key={s}>
-                  <span className="service-band__stack-dot" />
                   {s}
                 </span>
               ))}
             </div>
             <div className="service-band__footer">
               <span className="service-band__foot">{band.foot}</span>
-              <Link href={band.href} className="service-band__arrow-link" aria-label={`View ${band.title}`}>
-                ↗
+              <Link href={band.href} className="service-band__cta">
+                Explore {band.title} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
 
-          <div className="service-band__image" style={{ order: flip ? 1 : 2 }} ref={floatRef}>
-            <span className="service-band__slot">{band.slot}</span>
-            <span className="service-band__promise accent-italic">{band.promise}</span>
-          </div>
+          <Showcase band={band} order={flip ? 1 : 2} />
         </div>
       </div>
     </section>

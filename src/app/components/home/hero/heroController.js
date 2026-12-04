@@ -25,9 +25,6 @@ export async function initHero(root) {
   const chip = q("#ch-chip");
   const panel = q("#ch-panel");
   const metrics = q("#ch-metrics");
-  const bar = q("#ch-bar");
-  const hint = q("#ch-hint");
-  const scrub = q("#ch-scrub");
   const outA = qa(".fa");
   const outB = qa(".fb");
   const items = qa(".ch-item").map((el) => ({
@@ -62,7 +59,6 @@ export async function initHero(root) {
   let lastP = -1;
   let aHidden = null;
   let bHidden = null;
-  let lastHint = "";
   let flowOn = null;
 
   function render(p, now) {
@@ -115,13 +111,6 @@ export async function initHero(root) {
     const mo = smooth(0.78, 1, p);
     metrics.style.opacity = mo;
     metrics.style.transform = `translateY(${(mobile ? 14 : 20) * (1 - mo)}px)`;
-    bar.style.transform = `scaleX(${p})`;
-
-    const text = p > 0.5 ? (mobile ? "Back to the chaos" : "Scroll back to the chaos") : "Scroll to sort it out";
-    if (text !== lastHint) {
-      hint.textContent = text;
-      lastHint = text;
-    }
   }
 
   // Reduced motion: no pinning (CSS) and no motion — show the finished system.
@@ -181,11 +170,6 @@ export async function initHero(root) {
   });
   io.observe(root);
 
-  const onScrub = () => {
-    window.scrollTo({ top: p > 0.5 ? st.start : st.end, behavior: "smooth" });
-  };
-  scrub.addEventListener("click", onScrub);
-
   const onLayoutChange = () => {
     fit();
     ScrollTrigger.refresh();
@@ -201,7 +185,6 @@ export async function initHero(root) {
     gsap.ticker.remove(tick);
     st.kill();
     io.disconnect();
-    scrub.removeEventListener("click", onScrub);
     mq.removeEventListener("change", onLayoutChange);
     window.removeEventListener("resize", fit);
   };

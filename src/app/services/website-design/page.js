@@ -32,7 +32,6 @@ export default function WebsiteDesignPage() {
       <Hero />
       <Marquee items={strip} />
       <ProblemSection
-        eyebrowNum="01"
         eyebrowLabel="Why redesign"
         title="You do not need a prettier site."
         accentSubhead="You need one that answers the objection before it is spoken."
@@ -43,30 +42,26 @@ export default function WebsiteDesignPage() {
         rows={problems}
       />
       <IncludedSection
-        eyebrowNum="02"
         eyebrowLabel="What's included"
         title="Everything a developer needs, nothing they have to guess."
         intro="One engagement covers strategy, design and the system that keeps it consistent after we leave."
         items={included}
       />
       <ProcessTimeline
-        eyebrowNum="03"
         eyebrowLabel="How the design runs"
         title="Five phases, three"
         accent="weeks."
         intro="You approve direction before we build pages, and pages before we build the system — so nothing large is ever a surprise."
         steps={phases}
       />
-      <WorkSection eyebrowNum="04" eyebrowLabel="Recent design work" title="Designed, then built." items={work} />
+      <WorkSection eyebrowLabel="Recent design work" title="Designed, then built." items={work} />
       <PackagesPricing
-        eyebrowNum="05"
         eyebrowLabel="Ways in"
         title="Fixed price before we start."
         intro="Scope agreed in writing. If it grows we quote the change — never a surprise invoice."
         packages={packages}
       />
       <FaqSection
-        eyebrowNum="06"
         eyebrowLabel="FAQ"
         title="Design questions."
         intro="Anything not covered here, ask on the call — we answer scope and price questions directly."

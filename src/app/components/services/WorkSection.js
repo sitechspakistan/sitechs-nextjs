@@ -31,13 +31,13 @@ function WorkCard({ item }) {
   );
 }
 
-export default function WorkSection({ eyebrowNum, eyebrowLabel, title, items }) {
+export default function WorkSection({ eyebrowLabel, title, items }) {
   return (
     <section id="work" className="svc-work-section">
       <div className="svc-work-header">
         <div>
           <div className="eyebrow">
-            {eyebrowNum} — {eyebrowLabel}
+            {eyebrowLabel}
           </div>
           <h2 className="svc-work-title">{title}</h2>
         </div>

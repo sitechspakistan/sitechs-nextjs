@@ -34,7 +34,6 @@ export default function WebsiteDevelopmentPage() {
       <Hero />
       <Marquee items={strip} />
       <ProblemSection
-        eyebrowNum="01"
         eyebrowLabel="Why the build matters"
         title="A design is a promise."
         accentSubhead="The build is whether you keep it."
@@ -45,7 +44,6 @@ export default function WebsiteDevelopmentPage() {
         rows={problems}
       />
       <IncludedSection
-        eyebrowNum="02"
         eyebrowLabel="What's included"
         title="Shipped, measured, and yours to keep."
         intro="One engagement covers the build, the CMS, the integrations and the month after launch."
@@ -53,16 +51,14 @@ export default function WebsiteDevelopmentPage() {
       />
       <TechStackSection />
       <ProcessTimeline
-        eyebrowNum="04"
         eyebrowLabel="How the build runs"
         title="Five phases, four"
         accent="weeks."
         intro="You get a staging URL in week one and it never goes dark — every merge is visible the day it lands."
         steps={phases}
       />
-      <WorkSection eyebrowNum="05" eyebrowLabel="Recent builds" title="Live, and still fast." items={work} />
+      <WorkSection eyebrowLabel="Recent builds" title="Live, and still fast." items={work} />
       <PackagesPricing
-        eyebrowNum="06"
         eyebrowLabel="Ways in"
         title="Fixed price before we start."
         intro="Scope agreed in writing, repository yours from day one. New scope is quoted, never invoiced quietly."
@@ -70,7 +66,6 @@ export default function WebsiteDevelopmentPage() {
         addon={addon}
       />
       <FaqSection
-        eyebrowNum="07"
         eyebrowLabel="FAQ"
         title="Build questions."
         intro="Anything not covered here, ask on the call — we answer stack and hosting questions directly."

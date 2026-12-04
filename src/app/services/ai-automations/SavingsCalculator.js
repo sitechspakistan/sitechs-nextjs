@@ -17,7 +17,7 @@ export default function SavingsCalculator() {
   return (
     <section id="savings" className="savings-section">
       <div className="savings-header">
-        <div className="eyebrow">05 — Do the math</div>
+        <div className="eyebrow">Do the math</div>
         <h2 className="savings-title">What the manual version costs you.</h2>
         <p className="savings-intro">Move the sliders. These are your numbers, not an industry average.</p>
       </div>

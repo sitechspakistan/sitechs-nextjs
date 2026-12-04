@@ -110,7 +110,7 @@ export default function Hero() {
       <div className="hero__inner">
         <div className="hero__eyebrow">
           <span className="hero__eyebrow-line" />
-          AI automation &amp; digital product studio — since 2014
+          AI automation &amp; digital product studio — since 2022
         </div>
 
         <h1 className="hero__title">
