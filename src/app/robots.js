@@ -9,7 +9,7 @@ export default function robots() {
       disallow: [
         "/api/",
         // leftovers from the old WordPress site
-        // (/shopdetail/ stays crawlable so Google sees the 410 from middleware.js)
+        // (shopdetail addresses stay crawlable so Google sees the 410 from middleware.js)
         "/wp-admin/",
         "/wp-content/",
         "/wp-includes/",
@@ -20,7 +20,6 @@ export default function robots() {
         "/xmlrpc.php",
         "/?s=",
         "/old/",
-        "/*?shopdetail",
       ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
