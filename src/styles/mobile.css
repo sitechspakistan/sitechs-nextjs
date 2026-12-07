@@ -1,0 +1,531 @@
+/* Phone layout. Every rule sits inside a max-width query, so desktop is untouched.
+   Selectors start with `body` so they win over the page stylesheets whatever order
+   those load in. The home hero keeps its own phone rules in hero-chaos.css. */
+
+@media (max-width: 767px) {
+  /* ---------- touch feel ---------- */
+
+  body a,
+  body button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body .btn:active,
+  body .svc-cta__btn:active,
+  body .svc-cta__copy:active,
+  body .closing-cta__btn:active,
+  body .closing-cta__copy:active,
+  body .sap-chip:active,
+  body .sap-submit:active,
+  body .plan-card__cta:active,
+  body .pricing-card__cta:active {
+    transform: scale(0.97);
+  }
+
+  /* ---------- header: shorter, and no live blur while scrolling ---------- */
+
+  body .site-header {
+    padding: 8px 12px;
+  }
+  body .site-header__inner {
+    padding: 7px 8px 7px 16px;
+  }
+  body .site-header__logo img {
+    height: 28px;
+  }
+  body .site-header--stuck .site-header__shell,
+  body .site-header--scrolled .site-header__shell {
+    background: rgba(16, 16, 19, 0.96);
+    backdrop-filter: none;
+    transform: none;
+  }
+  body .ch-hero {
+    --ch-header-h: 72px;
+  }
+
+  /* ---------- side gutters ---------- */
+
+  body .container,
+  body .client-logos,
+  body .work-section__inner,
+  body .services-section,
+  body .stats-section,
+  body .process-section,
+  body .plans-section__inner,
+  body .testimonials-section__inner,
+  body .faq-section,
+  body .closing-cta__inner,
+  body .svc-hero,
+  body .svc-index-hero,
+  body .problem-section__inner,
+  body .included-section,
+  body .use-cases-section,
+  body .stack-section,
+  body .svc-process__inner,
+  body .svc-work-section,
+  body .pricing-section,
+  body .svc-faq-section,
+  body .next-service-section,
+  body .svc-cta__inner,
+  body .featured-case,
+  body .savings-section,
+  body .service-band__inner,
+  body .cp-hero,
+  body .shift-section,
+  body .fit-section,
+  body .how-section__inner,
+  body .cs-hero,
+  body .cs-deliverables,
+  body .cs-content__inner,
+  body .cs-foot-nav,
+  body .work-featured,
+  body .work-ba-section__inner,
+  body .work-archive,
+  body .blog-index-section,
+  body .blog-article__inner,
+  body .blog-related,
+  body .sap-form-section__inner,
+  body .hire-hero,
+  body .hire-section,
+  body .hire-request__inner,
+  body .site-footer__grid,
+  body .site-footer__bottom-wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* ---------- vertical rhythm ---------- */
+
+  body .svc-hero,
+  body .svc-index-hero,
+  body .cp-hero,
+  body .cs-hero,
+  body .hire-hero {
+    padding-top: 22px;
+  }
+  body .hire-hero {
+    padding-bottom: 40px;
+  }
+
+  body .services-section,
+  body .process-section,
+  body .faq-section,
+  body .included-section,
+  body .use-cases-section,
+  body .stack-section,
+  body .svc-work-section,
+  body .pricing-section,
+  body .svc-faq-section,
+  body .next-service-section,
+  body .featured-case,
+  body .savings-section,
+  body .shift-section,
+  body .fit-section,
+  body .work-featured,
+  body .cs-deliverables,
+  body .blog-related {
+    padding-top: 48px;
+  }
+
+  body .work-section__inner,
+  body .plans-section__inner,
+  body .testimonials-section__inner,
+  body .problem-section__inner,
+  body .svc-process__inner,
+  body .svc-cta__inner,
+  body .closing-cta__inner,
+  body .how-section__inner,
+  body .cs-content__inner,
+  body .work-ba-section__inner,
+  body .sap-form-section__inner,
+  body .hire-request__inner,
+  body .blog-article__inner {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  body .hire-section,
+  body .service-band__inner {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  body .work-archive {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  body .client-logos {
+    padding-top: 32px;
+  }
+
+  body .work-section,
+  body .svc-process,
+  body .svc-cta,
+  body .closing-cta,
+  body .plans-section,
+  body .how-section,
+  body .cs-content,
+  body .work-ba-section,
+  body .stats-section,
+  body .cp-hero + .sap-form-section {
+    margin-top: 48px;
+  }
+
+  body .work-header,
+  body .plans-header,
+  body .testimonials-header,
+  body .pricing-header {
+    gap: 14px;
+  }
+  body .work-grid,
+  body .plans-grid,
+  body .pricing-grid,
+  body .tm-grid,
+  body .process-grid,
+  body .included-grid,
+  body .use-cases-grid,
+  body .stack-grid,
+  body .svc-work-grid,
+  body .savings-grid {
+    margin-top: 22px;
+  }
+
+  /* ---------- headings that were pinned: one column, so let them scroll ---------- */
+
+  body .services-intro,
+  body .faq-intro,
+  body .svc-process__intro,
+  body .svc-faq-intro {
+    position: static;
+    padding-bottom: 0;
+  }
+  body .services-grid,
+  body .faq-grid,
+  body .svc-process__grid,
+  body .svc-faq-grid {
+    gap: 28px;
+  }
+  /* the "01 of 04" counter only means something while it stays on screen */
+  body .svc-process__counter-row {
+    display: none;
+  }
+
+  /* ---------- card lists become swipe rows ---------- */
+
+  body .work-grid,
+  body .tm-grid,
+  body .plans-grid,
+  body .pricing-grid,
+  body .svc-work-grid,
+  body .next-service-grid,
+  body .hire-roles {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 4px 20px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  body .work-grid > *,
+  body .tm-grid > *,
+  body .plans-grid > *,
+  body .pricing-grid > *,
+  body .svc-work-grid > *,
+  body .next-service-grid > *,
+  body .hire-roles > * {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  /* fade only: a vertical slide would be clipped inside the row */
+  body .work-grid .reveal,
+  body .plans-grid .reveal,
+  body .pricing-grid .reveal,
+  body .svc-work-grid .reveal,
+  body .next-service-grid .reveal,
+  body .tm-grid .tm-card {
+    transform: none;
+  }
+  body .work-card__drift {
+    transform: none !important;
+  }
+  body .work-card__media {
+    aspect-ratio: 4 / 3;
+  }
+  body .plan-card,
+  body .pricing-card {
+    padding: 22px;
+  }
+
+  /* ---------- tighter cards and numbers ---------- */
+
+  body .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 28px 0;
+  }
+  body .process-grid,
+  body .included-grid {
+    gap: 12px;
+  }
+  body .process-card,
+  body .included-card {
+    padding: 20px;
+  }
+
+  /* number sits beside its title instead of on its own line */
+  body .included-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    align-content: start;
+    column-gap: 12px;
+    padding: 18px;
+  }
+  body .included-card__title {
+    margin-top: 0;
+  }
+  body .included-card__body {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- service hero: facts as a 2 x 2 grid ---------- */
+
+  body .svc-hero__inner {
+    padding-bottom: 28px;
+  }
+  body .svc-hero__chips {
+    margin-top: 22px;
+  }
+  body .svc-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 24px;
+  }
+  body .svc-facts__cell {
+    padding: 14px 4px 14px 14px;
+  }
+  body .svc-facts__cell:nth-child(odd) {
+    padding-left: 2px;
+    border-left: 0;
+  }
+  body .svc-facts__cell:nth-child(n + 3) {
+    border-top: 1px solid rgba(244, 242, 238, 0.14);
+  }
+
+  /* ---------- case studies: picture first, archive as a two-up gallery ---------- */
+
+  body .work-featured__media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-left: 0;
+  }
+  body .work-featured__copy {
+    padding: 22px 20px 24px;
+  }
+  body .work-featured__footer {
+    gap: 18px 36px;
+    margin-top: 22px;
+  }
+  body .work-featured__link {
+    flex: 1 0 100%;
+    text-align: center;
+  }
+
+  body .work-archive__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  body .work-archive-card {
+    border-radius: 12px;
+  }
+  body .work-archive-card__media {
+    aspect-ratio: 4 / 3;
+  }
+  body .work-archive-card__media--branding img {
+    padding: 14px;
+  }
+  /* the filters above already name the category */
+  body .work-archive-card__tag,
+  body .work-archive-card__desc,
+  body .work-archive-card__view {
+    display: none;
+  }
+  body .work-archive-card__body {
+    padding: 12px;
+  }
+  body .work-archive-card__title {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  body .work-archive-card__footer {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  body .work-archive-card__metric {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- care plans and problem sections ---------- */
+
+  body .problem-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  body .cp-decay__intro {
+    margin-top: 22px;
+    gap: 22px;
+    padding-bottom: 22px;
+  }
+  body .cp-hero__notes {
+    margin-top: 22px;
+  }
+  /* old and new stack in one column here, so the two column titles mean nothing */
+  body .shift-table__head {
+    display: none;
+  }
+  body .shift-table {
+    margin-top: 22px;
+  }
+  body .shift-row__old {
+    padding-bottom: 4px;
+    font-size: 14px;
+  }
+  body .shift-row__new {
+    padding-top: 4px;
+  }
+  body .shift-row {
+    gap: 0;
+  }
+
+  /* ---------- paired buttons share one row ---------- */
+
+  body .svc-hero__actions,
+  body .svc-cta__actions,
+  body .closing-cta__actions {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  body .svc-hero__actions > *,
+  body .svc-cta__actions > *,
+  body .closing-cta__actions > * {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 52px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  body .cta-copy-hint {
+    display: none;
+  }
+
+  body .cs-foot-nav {
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-top: 36px;
+  }
+  body .cs-foot-nav > * {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  body .cs-foot-nav > :last-child {
+    padding-left: 18px;
+    padding-right: 14px;
+  }
+
+  body .work-archive__filters {
+    flex-wrap: nowrap;
+    max-width: calc(100% + 40px);
+    margin: 0 -20px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  body .work-archive__filters > * {
+    flex: none;
+  }
+
+  /* ---------- forms: number beside the question, tighter spacing ---------- */
+
+  body .sap-question {
+    position: relative;
+    display: block;
+  }
+  body .sap-form > .sap-question:first-of-type,
+  body .sap-question,
+  body .sap-rule,
+  body .sap-submit-row {
+    margin-top: 28px;
+  }
+  body .sap-question__n {
+    position: absolute;
+    left: 0;
+    top: -4px;
+  }
+  body .sap-question__label,
+  body .sap-question__hint {
+    padding-left: 46px;
+  }
+
+  /* ---------- form choices: two even buttons per row ---------- */
+
+  body .sap-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body .sap-chip__dot {
+    display: none;
+  }
+  body .sap-chip {
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  /* an odd one out takes the whole row */
+  body .sap-chip:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- footer: two link columns ---------- */
+
+  body .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-top: 36px;
+  }
+  body .site-footer__grid > :first-child {
+    grid-column: 1 / -1;
+  }
+  body .site-footer__grid > :nth-child(3) {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+  body .site-footer__links {
+    gap: 2px;
+  }
+  body .site-footer__links a {
+    padding: 6px 0;
+  }
+  body .site-footer__bottom-wrap {
+    padding-top: 24px;
+  }
+}

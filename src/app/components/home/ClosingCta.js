@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import useMagnetic from "../../hooks/useMagnetic";
 import { ctaStripItems } from "../../../data/home";
@@ -33,14 +34,14 @@ export default function ClosingCta() {
             Tell us where the time goes and we will come back with the three processes worth automating first.
           </p>
           <div className="closing-cta__actions">
-            <a
+            <Link
               href="/start-a-project"
               className="closing-cta__btn"
               onMouseMove={magnetic.onMouseMove}
               onMouseLeave={magnetic.onMouseLeave}
             >
               Book a free automation audit
-            </a>
+            </Link>
             <button type="button" className="closing-cta__copy" onClick={copyEmail}>
               {copied ? "copied" : "info@sitechs.co"}
             </button>

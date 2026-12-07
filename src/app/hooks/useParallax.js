@@ -2,13 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
+// Scroll-linked movement lags a step behind the finger on phones and reads as
+// shaking, so both hooks stay off there.
+const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
+
 // Moves an element by scrollY * speed (simple background parallax).
 export function useParallax(speed) {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || isPhone()) return;
     let ticking = false;
 
     const update = () => {
@@ -38,7 +42,7 @@ export function useDrift(factor) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || isPhone()) return;
     let ticking = false;
 
     const update = () => {

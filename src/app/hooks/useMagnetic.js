@@ -3,6 +3,8 @@
 // Mouse-follow "magnetic" transform for CTA buttons.
 export default function useMagnetic() {
   const onMouseMove = (e) => {
+    // A tap fires a mouse event too, which would leave the button knocked off centre.
+    if (!window.matchMedia("(hover: hover)").matches) return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;

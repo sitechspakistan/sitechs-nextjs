@@ -4,8 +4,9 @@ import ChaosItem from "./ChaosItem";
 import HeroScroll from "./HeroScroll";
 import { ITEMS, METRICS } from "./heroData";
 
-// "Chaos to system" hero. Scroll progress 0→1 through this pinned section
-// (see heroScroll.js) flies the messy items into the pipeline.
+// "Chaos to system" hero. On desktop, scroll progress 0→1 through this pinned
+// section flies the messy items into the pipeline; on phones the same move
+// plays once by itself, with no pinning (see heroController.js).
 // The previous hero is kept in ../Hero.js for rollback (not rendered).
 export default function HeroChaosToSystem() {
   return (
@@ -60,7 +61,8 @@ export default function HeroChaosToSystem() {
 
             <div className="ch-ctas">
               <Link href="/start-a-project" className="btn btn--primary">
-                Book a free automation audit
+                <span className="d-only">Book a free automation audit</span>
+                <span className="m-only">Book free audit</span>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
@@ -71,37 +73,42 @@ export default function HeroChaosToSystem() {
             </div>
             <p className="ch-micro">30 minutes · no deck · no obligation</p>
 
-            <div className="ch-chip" id="ch-chip" aria-hidden="true">
-              <span className="ch-dot ch-dot--warn" />
-              ~20 hrs/week lost to this
-            </div>
+            {/* Transparent wrappers on desktop; on phones they scale the animation as one block. */}
+            <div className="ch-visual">
+              <div className="ch-visual__inner">
+                <div className="ch-chip" id="ch-chip" aria-hidden="true">
+                  <span className="ch-dot ch-dot--warn" />
+                  ~20 hrs/week lost to this
+                </div>
 
-            <div className="ch-panel" id="ch-panel" aria-hidden="true">
-              <div className="ch-panel__head">
-                <span>Your week, as a system</span>
-                <span className="ch-panel__live">
-                  <span className="ch-dot" />
-                  <span className="d-only">Running · 0 manual steps</span>
-                  <span className="m-only">Running</span>
-                </span>
+                <div className="ch-panel" id="ch-panel" aria-hidden="true">
+                  <div className="ch-panel__head">
+                    <span>Your week, as a system</span>
+                    <span className="ch-panel__live">
+                      <span className="ch-dot" />
+                      <span className="d-only">Running · 0 manual steps</span>
+                      <span className="m-only">Running</span>
+                    </span>
+                  </div>
+                  <span className="ch-collabel ch-collabel--1">01 — CAPTURED</span>
+                  <span className="ch-collabel ch-collabel--2">02 — HANDLED</span>
+                  <span className="ch-collabel ch-collabel--3">03 — LOGGED &amp; REPORTED</span>
+                </div>
+
+                <div aria-hidden="true">
+                  {[0, 1, 2, 3, 4, 5].map((n) => (
+                    <span key={n} className={`ch-flow ch-flow--${n}`} />
+                  ))}
+                  <span className="ch-flowv ch-flowv--0" />
+                  <span className="ch-flowv ch-flowv--1" />
+                </div>
+
+                <div className="ch-items" aria-hidden="true">
+                  {ITEMS.map((item, i) => (
+                    <ChaosItem key={item.key} index={i} />
+                  ))}
+                </div>
               </div>
-              <span className="ch-collabel ch-collabel--1">01 — CAPTURED</span>
-              <span className="ch-collabel ch-collabel--2">02 — HANDLED</span>
-              <span className="ch-collabel ch-collabel--3">03 — LOGGED &amp; REPORTED</span>
-            </div>
-
-            <div aria-hidden="true">
-              {[0, 1, 2, 3, 4, 5].map((n) => (
-                <span key={n} className={`ch-flow ch-flow--${n}`} />
-              ))}
-              <span className="ch-flowv ch-flowv--0" />
-              <span className="ch-flowv ch-flowv--1" />
-            </div>
-
-            <div className="ch-items" aria-hidden="true">
-              {ITEMS.map((item, i) => (
-                <ChaosItem key={item.key} index={i} />
-              ))}
             </div>
 
             <div className="ch-metrics" id="ch-metrics">

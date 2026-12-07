@@ -6,9 +6,11 @@ import "../styles/footer.css";
 import "../styles/home.css";
 import "../styles/services.css";
 import "../styles/content-pages.css";
+import "../styles/mobile.css";
 import Header from "./includes/Header";
 import Footer from "./includes/Footer";
 import JsonLd from "./components/JsonLd";
+import PageTransition from "./components/PageTransition";
 import { SITE_URL, SITE_NAME, pages, organizationSchema } from "../data/seo";
 
 const bricolage = Bricolage_Grotesque({
@@ -70,7 +72,7 @@ export default function RootLayout({ children }) {
 
         <JsonLd data={organizationSchema} />
         <Header />
-        {children}
+        <PageTransition>{children}</PageTransition>
         <Footer />
       </body>
     </html>

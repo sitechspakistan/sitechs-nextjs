@@ -8,12 +8,16 @@ const smooth = (a, b, x) => {
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-// Loaded lazily from HeroScroll.js. Drives the whole hero from one number,
-// `p` (0 = chaos, 1 = system), derived from scroll progress through the pinned
-// section. Pinning itself is CSS `position: sticky` — no scroll-jacking.
+// Loaded lazily from HeroScroll.js. Draws the whole hero from one number, `p`
+// (0 = chaos, 1 = system). Desktop derives `p` from scroll progress through the
+// pinned section (CSS `position: sticky`, no scroll-jacking). Phones play it once
+// on a timer instead, because scroll-linked animation shakes there.
+const HOLD_MS = 1100; // time to read the mess before it sorts itself
+const RUN_MS = 2200;
+
 export async function initHero(root) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mq = window.matchMedia(MOBILE_MQ);
+  const mobile = window.matchMedia(MOBILE_MQ).matches;
 
   const q = (sel) => root.querySelector(sel);
   const qa = (sel) => [...root.querySelectorAll(sel)];
@@ -34,26 +38,41 @@ export async function initHero(root) {
     c: el.querySelector(".ch-c"),
   }));
 
-  let V = LAYOUTS.desktop;
-  let item = "d";
+  let V = mobile ? LAYOUTS.mobile : LAYOUTS.desktop;
+  const item = mobile ? "m" : "d";
 
-  // Scales the stage to the viewport. On mobile the pipeline nodes also follow
-  // the site gutter (same maths as --ch-left / --ch-w in hero-chaos.css) so they
-  // sit inside the full-width panel at any phone size.
+  // Desktop scales the whole stage to the viewport. On phones CSS scales the
+  // animation block, and the pipeline nodes follow the page gutter (same maths as
+  // --ch-left / --ch-w in hero-chaos.css) so they sit inside the panel.
   const fit = () => {
-    const mobile = mq.matches;
-    const base = mobile ? LAYOUTS.mobile : LAYOUTS.desktop;
-    const s = Math.min(window.innerWidth / base.stageW, sticky.clientHeight / base.stageH);
-    stage.style.transform = `scale(${s})`;
-    item = mobile ? "m" : "d";
     if (mobile) {
-      const left = (MOBILE_PAD - (window.innerWidth - base.stageW * s) / 2) / s;
+      const base = LAYOUTS.mobile;
+      const left = MOBILE_PAD / (stage.clientWidth / base.stageW);
       const nodeW = (base.stageW - 2 * left - 32) / 2;
       V = { ...base, colX: [left + 12, left + 12 + nodeW + 8], nodeW };
     } else {
-      V = base;
+      const base = LAYOUTS.desktop;
+      const s = Math.min(window.innerWidth / base.stageW, sticky.clientHeight / base.stageH);
+      stage.style.transform = `scale(${s})`;
     }
     lastP = -1;
+  };
+
+  // Removes everything written to the DOM, so the other layout starts clean.
+  const reset = () => {
+    const written = [stage, grid, chip, panel, metrics, ...outA, ...outB, ...items.flatMap((it) => [it.m, it.c])];
+    written.forEach((n) => {
+      n.style.transform = "";
+      n.style.opacity = "";
+    });
+    items.forEach(({ el }) => {
+      el.style.transform = "";
+      el.style.width = "";
+      el.style.height = "";
+    });
+    layer.style.removeProperty("--f");
+    root.removeAttribute("data-flow");
+    delete root.dataset.ready;
   };
 
   let lastP = -1;
@@ -62,8 +81,6 @@ export async function initHero(root) {
   let flowOn = null;
 
   function render(p, now) {
-    const mobile = item === "m";
-
     for (const { el, i, m, c } of items) {
       const cfg = ITEMS[i][item];
       if (!cfg) continue;
@@ -108,9 +125,12 @@ export async function initHero(root) {
       flowOn = f > 0;
       root.toggleAttribute("data-flow", flowOn);
     }
-    const mo = smooth(0.78, 1, p);
-    metrics.style.opacity = mo;
-    metrics.style.transform = `translateY(${(mobile ? 14 : 20) * (1 - mo)}px)`;
+    // On phones the results sit below the animation and are simply always there.
+    if (!mobile) {
+      const mo = smooth(0.78, 1, p);
+      metrics.style.opacity = mo;
+      metrics.style.transform = `translateY(${20 * (1 - mo)}px)`;
+    }
   }
 
   // Reduced motion: no pinning (CSS) and no motion — show the finished system.
@@ -123,7 +143,51 @@ export async function initHero(root) {
       render(1, 0);
     };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      reset();
+    };
+  }
+
+  // Phones: play once, starting when the animation is on screen.
+  if (mobile) {
+    let progress = 0;
+    let frame = 0;
+    let started = 0;
+    const step = (now) => {
+      started ||= now;
+      progress = clamp((now - started - HOLD_MS) / RUN_MS);
+      render(progress, now);
+      frame = progress < 1 ? requestAnimationFrame(step) : 0;
+    };
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        frame = requestAnimationFrame(step);
+      },
+      { threshold: 0.35 }
+    );
+    // Only a width change matters; the sliding URL bar also fires resize.
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      fit();
+      render(progress, performance.now());
+    };
+
+    fit();
+    render(0, 0);
+    root.dataset.ready = "1";
+    seen.observe(q(".ch-visual"));
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      seen.disconnect();
+      window.removeEventListener("resize", onResize);
+      reset();
+    };
   }
 
   const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
@@ -131,8 +195,6 @@ export async function initHero(root) {
     import("gsap/ScrollTrigger"),
   ]);
   gsap.registerPlugin(ScrollTrigger);
-  // Phone URL bars resize the viewport mid-scroll; don't re-measure for that.
-  ScrollTrigger.config({ ignoreMobileResize: true });
 
   let target = 0;
   let p = 0;
@@ -170,11 +232,6 @@ export async function initHero(root) {
   });
   io.observe(root);
 
-  const onLayoutChange = () => {
-    fit();
-    ScrollTrigger.refresh();
-  };
-  mq.addEventListener("change", onLayoutChange);
   window.addEventListener("resize", fit);
 
   fit();
@@ -185,7 +242,7 @@ export async function initHero(root) {
     gsap.ticker.remove(tick);
     st.kill();
     io.disconnect();
-    mq.removeEventListener("change", onLayoutChange);
     window.removeEventListener("resize", fit);
+    reset();
   };
 }
