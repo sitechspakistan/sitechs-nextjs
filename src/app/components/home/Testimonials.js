@@ -2,6 +2,7 @@
 
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import { upworkProfile, upworkReviews } from "../../../data/home";
+import Arrow from "../Arrow";
 
 function Stars() {
   return (
@@ -37,7 +38,7 @@ export default function Testimonials() {
             </h2>
           </div>
           <a className="testimonials-link" href={upworkProfile.href} target="_blank" rel="noopener noreferrer">
-            Read the reviews on Upwork <span aria-hidden="true">↗</span>
+            Read the reviews on Upwork <Arrow />
           </a>
         </div>
 

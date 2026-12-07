@@ -48,7 +48,8 @@
   color: rgba(244, 242, 238, 0.7);
 }
 
-.hire-hero__rating span {
+/* the stars only */
+.hire-hero__rating span[aria-hidden] {
   color: #e0b15a;
   letter-spacing: 0.12em;
 }

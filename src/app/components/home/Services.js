@@ -3,6 +3,7 @@
 import Link from "next/link";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import { servicesData } from "../../../data/home";
+import Arrow from "../Arrow";
 
 function ServiceItem({ svc }) {
   const [ref, revealed] = useRevealOnScroll();
@@ -22,7 +23,7 @@ function ServiceItem({ svc }) {
         ))}
       </div>
       <Link href={svc.href} className="service-item__link">
-        Learn more ↗
+        Learn more&nbsp;<Arrow />
       </Link>
     </div>
   );
@@ -41,7 +42,8 @@ export default function Services() {
             AI automation leads every engagement. Design, development and extensions are how it reaches your team.
           </p>
           <a href="#contact" className="services-link">
-            Scope a project ↗
+            Scope a project
+            <Arrow />
           </a>
         </div>
         <div>

@@ -3,6 +3,7 @@ import blogData from "../../data/blogdata.json";
 import CtaBand from "../components/services/CtaBand";
 import JsonLd from "../components/JsonLd";
 import { pageMeta, pages, breadcrumbSchema } from "../../data/seo";
+import Arrow from "../components/Arrow";
 
 export const metadata = pageMeta(pages.blog);
 
@@ -49,7 +50,7 @@ export default function BlogIndexPage() {
               <p className="blog-card__summary">{post.summary}</p>
               <div className="blog-card__footer">
                 <span className="blog-card__read">{readTime(post.content)}</span>
-                <span className="blog-card__cta">Read ↗</span>
+                <span className="blog-card__cta">Read&nbsp;<Arrow /></span>
               </div>
             </Link>
           ))}

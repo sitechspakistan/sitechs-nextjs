@@ -4,6 +4,7 @@ import { useState } from "react";
 import useMagnetic from "../hooks/useMagnetic";
 import { Question, Field, Honeypot, isEmail, revealOnMount } from "../components/FormParts";
 import { roles, hiringModels } from "../../data/hire";
+import Arrow from "../components/Arrow";
 
 const emptyDetails = { model: "", name: "", email: "", company: "", brief: "", hp_check: "" };
 const BRIEF_MIN = 12; // same minimum as the API route
@@ -215,7 +216,9 @@ export default function HireForm({ selected, setSelected }) {
           disabled={submitting}
         >
           {submitting ? "Sending…" : "Send request"}
-          <span className="sap-submit__icon">↗</span>
+          <span className="sap-submit__icon">
+            <Arrow />
+          </span>
         </button>
         <span className={`sap-status${problem ? " sap-status--error" : ""}`} aria-live="polite">
           {status}

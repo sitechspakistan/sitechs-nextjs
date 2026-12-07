@@ -6,6 +6,7 @@ import CaseStudyBody from "./CaseStudyBody";
 import CtaBand from "../../components/services/CtaBand";
 import JsonLd from "../../components/JsonLd";
 import { pageMeta, breadcrumbSchema } from "../../../data/seo";
+import Arrow from "../../components/Arrow";
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
@@ -91,7 +92,7 @@ export default async function CaseStudyPage({ params }) {
           ← All case studies
         </Link>
         <Link href="/start-a-project" className="btn btn--outline">
-          Start a project ↗
+          Start a project&nbsp;<Arrow />
         </Link>
       </div>
 

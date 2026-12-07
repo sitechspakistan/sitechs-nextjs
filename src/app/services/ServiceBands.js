@@ -6,6 +6,7 @@ import useCountUp from "../hooks/useCountUp";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import ServiceArt from "../components/ServiceArt";
 import { bandData } from "../../data/services/index";
+import Arrow from "../components/Arrow";
 
 // The illustration, the promise and real projects for one service.
 function Showcase({ band, order }) {
@@ -20,7 +21,7 @@ function Showcase({ band, order }) {
               <Image src={item.image} alt="" width={72} height={52} />
               <span>
                 <small>Case study</small>
-                {item.title} ↗
+                {item.title}&nbsp;<Arrow />
               </span>
             </Link>
           ))}
@@ -51,7 +52,9 @@ function Band({ band, index }) {
               <span ref={countRef} className="service-band__count">
                 {count}+
               </span>
-              <span className="service-band__count-arrow">↗</span>
+              <span className="service-band__count-arrow">
+                <Arrow />
+              </span>
             </div>
             <div className="service-band__count-label">{band.countLabel}</div>
             <p className="service-band__body">{band.body}</p>

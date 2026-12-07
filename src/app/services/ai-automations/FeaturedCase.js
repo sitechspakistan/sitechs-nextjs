@@ -3,6 +3,7 @@
 import Link from "next/link";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import { featuredCase } from "../../../data/services/aiAutomations";
+import Arrow from "../../components/Arrow";
 
 export default function FeaturedCase() {
   const [ref, revealed] = useRevealOnScroll();
@@ -37,7 +38,7 @@ export default function FeaturedCase() {
             ))}
           </div>
           <Link href={featuredCase.href} className="featured-case__link">
-            View full case study ↗
+            View full case study&nbsp;<Arrow />
           </Link>
         </div>
       </div>

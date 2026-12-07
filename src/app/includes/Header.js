@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import useScrollProgress from "../hooks/useScrollProgress";
 import useMagnetic from "../hooks/useMagnetic";
 import { navLinks } from "../../data/home";
+import Arrow from "../components/Arrow";
 
 export default function Header() {
   const { scrolled, stuck, barRef } = useScrollProgress();
@@ -61,7 +62,9 @@ export default function Header() {
               onMouseLeave={magnetic.onMouseLeave}
             >
               <span>Start a project</span>
-              <span className="site-header__cta-icon">↗</span>
+              <span className="site-header__cta-icon">
+                <Arrow />
+              </span>
             </Link>
 
             <button

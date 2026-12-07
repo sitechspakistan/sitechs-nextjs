@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import caseStudies from "../../data/caseStudies";
 import { filterNames, cards as cardCopy } from "../../data/work";
+import Arrow from "../components/Arrow";
 
 function useMergedCards() {
   return useMemo(
@@ -73,7 +74,7 @@ export default function ArchiveSection() {
                 <p className="work-archive-card__desc">{c.body}</p>
                 <div className="work-archive-card__footer">
                   <span className="work-archive-card__metric">{c.metric}</span>
-                  <span className="work-archive-card__view">View ↗</span>
+                  <span className="work-archive-card__view">View&nbsp;<Arrow /></span>
                 </div>
               </div>
             </Link>

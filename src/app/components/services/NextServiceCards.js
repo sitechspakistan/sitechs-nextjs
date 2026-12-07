@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
+import Arrow from "../Arrow";
 
 function Card({ item, index }) {
   const [ref, revealed] = useRevealOnScroll();
@@ -15,7 +16,7 @@ function Card({ item, index }) {
       <span className="next-service-card__n">{item.n}</span>
       <h3 className="next-service-card__title">{item.title}</h3>
       <p className="next-service-card__tag">{item.tag}</p>
-      <span className="next-service-card__link">View service ↗</span>
+      <span className="next-service-card__link">View service&nbsp;<Arrow /></span>
     </Link>
   );
 }

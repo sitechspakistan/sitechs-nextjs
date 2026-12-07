@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useDrift } from "../../hooks/useParallax";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import { workData } from "../../../data/home";
+import Arrow from "../Arrow";
 
 function WorkCard({ w }) {
   const driftRef = useDrift(w.drift);
@@ -40,7 +41,7 @@ function WorkCard({ w }) {
           <span className="work-card__year">{w.year}</span>
         </div>
         <Link href={w.href} className="work-card__link">
-          Read the case study <span>↗</span>
+          Read the case study <Arrow />
         </Link>
       </div>
     </div>
@@ -63,7 +64,7 @@ export default function Work() {
             </h2>
           </div>
           <Link href="/case-studies" className="work-all-link">
-            All case studies ↗
+            All case studies&nbsp;<Arrow />
           </Link>
         </div>
 

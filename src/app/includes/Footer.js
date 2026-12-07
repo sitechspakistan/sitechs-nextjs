@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Arrow from "../components/Arrow";
 
 const UPWORK_URL = "https://www.upwork.com/agencies/sitechs/";
 
@@ -66,7 +67,7 @@ export default function Footer() {
           <div className="site-footer__heading">Elsewhere</div>
           <div className="site-footer__links">
             <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer">
-              Hire us on Upwork ↗
+              Hire us on Upwork&nbsp;<Arrow />
             </a>
           </div>
           <div className="site-footer__socials">

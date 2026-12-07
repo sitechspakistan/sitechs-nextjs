@@ -5,6 +5,7 @@ import Image from "next/image";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import caseStudies from "../../data/caseStudies";
 import { featured } from "../../data/work";
+import Arrow from "../components/Arrow";
 
 export default function FeaturedCase() {
   const [ref, revealed] = useRevealOnScroll();
@@ -36,7 +37,7 @@ export default function FeaturedCase() {
               </div>
             ))}
             <Link href={`/case-studies/${featured.slug}`} className="work-featured__link">
-              View case study ↗
+              View case study&nbsp;<Arrow />
             </Link>
           </div>
         </div>

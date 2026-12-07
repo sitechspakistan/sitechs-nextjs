@@ -4,6 +4,7 @@ import Link from "next/link";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import BeforeAfterCompare from "./BeforeAfterCompare";
 import { beforeAfter } from "../../data/work";
+import Arrow from "../components/Arrow";
 
 export default function BeforeAfterSection() {
   const [headRef, headRevealed] = useRevealOnScroll();
@@ -48,7 +49,7 @@ export default function BeforeAfterSection() {
           <span>{beforeAfter.caption}</span>
           <span className="work-ba__caption-meta">{beforeAfter.meta}</span>
           <Link href={beforeAfter.href} className="work-ba__link">
-            Read the case study ↗
+            Read the case study&nbsp;<Arrow />
           </Link>
         </div>
       </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDrift } from "../../hooks/useParallax";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
+import Arrow from "../Arrow";
 
 function WorkCard({ item }) {
   const driftRef = useDrift(item.float);
@@ -42,7 +43,7 @@ export default function WorkSection({ eyebrowLabel, title, items }) {
           <h2 className="svc-work-title">{title}</h2>
         </div>
         <Link href="/case-studies" className="svc-work-link">
-          All case studies ↗
+          All case studies&nbsp;<Arrow />
         </Link>
       </div>
       <div className="svc-work-grid">

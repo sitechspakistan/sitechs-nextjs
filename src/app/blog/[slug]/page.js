@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import blogData from "../../../data/blogdata.json";
 import CtaBand from "../../components/services/CtaBand";
 import { pageMeta } from "../../../data/seo";
+import Arrow from "../../components/Arrow";
 
 export function generateStaticParams() {
   return blogData.map((post) => ({ slug: post.slug }));
@@ -71,7 +72,7 @@ export default async function BlogPostPage({ params }) {
           <div className="blog-related__header">
             <h2 className="blog-related__title">Keep reading</h2>
             <Link href="/blog" className="svc-work-link">
-              All articles ↗
+              All articles&nbsp;<Arrow />
             </Link>
           </div>
           <div className="next-service-grid">
@@ -80,7 +81,7 @@ export default async function BlogPostPage({ params }) {
                 <span className="next-service-card__n">Insights</span>
                 <span className="next-service-card__title">{p.title}</span>
                 <span className="next-service-card__tag">{p.summary}</span>
-                <span className="next-service-card__link">Read ↗</span>
+                <span className="next-service-card__link">Read&nbsp;<Arrow /></span>
               </Link>
             ))}
           </div>

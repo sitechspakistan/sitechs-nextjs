@@ -5,6 +5,7 @@ import useMagnetic from "../hooks/useMagnetic";
 import jumpToAnchor from "../components/jumpToAnchor";
 import TeamIllustration from "./TeamIllustration";
 import { upworkProfile } from "../../data/home";
+import Arrow from "../components/Arrow";
 
 export default function Hero() {
   const glowRef = useParallax(0.12);
@@ -39,7 +40,9 @@ export default function Hero() {
           </div>
           <a className="hire-hero__rating" href={upworkProfile.href} target="_blank" rel="noopener noreferrer">
             <span aria-hidden="true">★★★★★</span>
-            {upworkProfile.rating} on Upwork from {upworkProfile.ratings} client ratings ↗
+            <span>
+              {upworkProfile.rating} on Upwork from {upworkProfile.ratings} client ratings&nbsp;<Arrow />
+            </span>
           </a>
         </div>
 

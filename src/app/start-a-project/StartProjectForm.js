@@ -4,6 +4,7 @@ import { useState } from "react";
 import useMagnetic from "../hooks/useMagnetic";
 import { serviceList, budgetList } from "../../data/startProject";
 import { Question, Field, Honeypot, isEmail, revealOnMount } from "../components/FormParts";
+import Arrow from "../components/Arrow";
 
 const emptyForm = {
   services: [],
@@ -236,7 +237,9 @@ export default function StartProjectForm() {
           disabled={submitting}
         >
           {submitting ? "Sending…" : "Send the brief"}
-          <span className="sap-submit__icon">↗</span>
+          <span className="sap-submit__icon">
+            <Arrow />
+          </span>
         </button>
         <span className={`sap-status${problem ? " sap-status--error" : ""}`} aria-live="polite">
           {status}
