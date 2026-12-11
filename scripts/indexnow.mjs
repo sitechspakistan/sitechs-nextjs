@@ -4,7 +4,7 @@
 
 const SITE = "https://www.sitechs.co";
 // Not a secret: public/<key>.txt proves the request comes from the site owner.
-const KEY = "c618c3d3f36cb8a5c35009ca30b4ceeb";
+const KEY = "184e64ab17df43cc8d3e5294eb39ae1d";
 const keyLocation = `${SITE}/${KEY}.txt`;
 
 if (!(await fetch(keyLocation)).ok) {
