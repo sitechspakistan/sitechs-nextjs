@@ -8,14 +8,22 @@ export default function ClientLogos() {
       <div className="eyebrow client-logos__eyebrow">Trusted by teams that ship</div>
       <div className="client-logos__mask">
         <div className="client-logos__track">
-          {doubled.map((logo, i) => (
-            <div
-              key={`${logo.name}-${i}`}
-              className="client-logos__item"
-              title={logo.name}
-              style={{ backgroundImage: `url("${logo.src}")` }}
-            />
-          ))}
+          {doubled.map((logo, i) => {
+            // The second set only keeps the marquee seamless, so it is not announced twice.
+            const copy = i >= clientLogos.length;
+            return (
+              <img
+                key={`${logo.name}-${i}`}
+                className="client-logos__item"
+                src={logo.src}
+                alt={copy ? "" : `${logo.name} logo`}
+                aria-hidden={copy || undefined}
+                title={logo.name}
+                width={168}
+                height={46}
+              />
+            );
+          })}
         </div>
       </div>
     </div>

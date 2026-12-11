@@ -178,6 +178,14 @@ export const faqData = [
     q: "What happens if something breaks at 2am?",
     a: "Care-plan clients get an emergency channel and we roll back to the previous deployment in minutes — every deploy is immutable and reversible.",
   },
+  {
+    q: "How much does a Next.js website cost?",
+    a: `A one-page build is a fixed ${packages[0].price}. A marketing site of five to eight pages with a CMS starts at ${packages[1].price}, and web apps with logins and payments start at ${packages[2].price}.`,
+  },
+  {
+    q: "How long does it take to build a website?",
+    a: "A full design and build usually runs six to ten weeks, depending on scope and how ready your content is. You see working software every week.",
+  },
 ];
 
 export const nextUp = [

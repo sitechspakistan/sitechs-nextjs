@@ -34,7 +34,7 @@ export default function Header() {
         <div className="site-header__shell">
           <div className="site-header__inner">
             <Link href="/#top" className="site-header__logo">
-              <img src="/assets/images/logo/sitechs-logo-light.svg" alt="Sitechs" />
+              <img src="/assets/images/logo/sitechs-logo-light.svg" alt="Sitechs AI automation and development agency" />
             </Link>
 
             <nav className="site-header__nav">

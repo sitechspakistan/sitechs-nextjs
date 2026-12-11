@@ -67,14 +67,14 @@ export default function BeforeAfterSlider() {
       >
         <img
           src="/assets/images/before-after/ct-after.png"
-          alt="Creative Triplet website — after redesign"
+          alt="Creative Triplet animation video agency homepage after the website redesign by Sitechs"
           className="ba-slider__after"
           draggable={false}
         />
         <div className="ba-slider__before-wrap" style={{ width: cmpPct }}>
           <img
             src="/assets/images/before-after/ct-before.png"
-            alt="Creative Triplet website — before redesign"
+            alt="Creative Triplet explainer video website homepage before the redesign"
             className="ba-slider__before"
             style={{ width: cmpInner }}
             draggable={false}

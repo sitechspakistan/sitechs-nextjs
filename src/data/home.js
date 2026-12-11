@@ -1,3 +1,7 @@
+import { packages as aiPackages } from "./services/aiAutomations";
+import { packages as buildPackages } from "./services/websiteDevelopment";
+import { packages as carePackages } from "./carePlans";
+
 export const navLinks = [
   { href: "/case-studies", label: "Work" },
   { href: "/services", label: "Services" },
@@ -224,6 +228,9 @@ export const faqData = [
   { q: "Do you work with startups or established companies?", a: "Both. Roughly half our work is founder-led teams under twenty people; the rest are established companies replacing manual back-office processes." },
   { q: "Can you take over an existing site or system?", a: "Yes. We audit what exists, keep what earns its place, and rebuild the rest — usually in Next.js, with your content migrated." },
   { q: "What happens after launch?", a: "Automations get monitoring, guardrails and a monthly tuning window. Sites get a support retainer or a clean documented handoff, whichever you prefer." },
+  { q: "What does Sitechs do?", a: "Sitechs is an AI automation and development agency. We build AI automations, websites, web apps and Chrome extensions, and place engineers and designers inside client teams." },
+  { q: "How much does an AI automation or website project cost?", a: `A single AI automation is ${aiPackages[0].price}, a one-page website build is ${buildPackages[0].price} and website care plans start at ${carePackages[0].price} a month. You get the scope and price in writing before work starts.` },
+  { q: "Which countries do you work with?", a: "We work with businesses in the United States, the United Kingdom, Canada, Australia, Europe and the United Arab Emirates." },
 ];
 
 export const stripItems = [...Array(2)].flatMap(() => [

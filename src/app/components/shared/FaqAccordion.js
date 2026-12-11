@@ -19,7 +19,10 @@ export default function FaqAccordion({ items, defaultOpenIndex = -1 }) {
             <span className="faq-q-text">{f.q}</span>
             <span className="faq-sign">{open === i ? "−" : "+"}</span>
           </button>
-          {open === i && <p className="faq-answer">{f.a}</p>}
+          {/* Always in the HTML so search and AI crawlers can read it; only hidden when closed. */}
+          <p className="faq-answer" hidden={open !== i}>
+            {f.a}
+          </p>
         </div>
       ))}
     </div>

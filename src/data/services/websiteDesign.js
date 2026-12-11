@@ -153,6 +153,10 @@ export const faqData = [
     q: "How long until we see something?",
     a: "Direction concepts land in week one. Full page designs by the end of week two. Component system and handoff in week three, on a typical marketing site.",
   },
+  {
+    q: "How much does website design cost?",
+    a: `A landing page is a fixed ${packages[0].price}. A marketing site of five to eight pages starts at ${packages[1].price}, and product or app interface design starts at ${packages[2].price}.`,
+  },
 ];
 
 export const nextUp = [

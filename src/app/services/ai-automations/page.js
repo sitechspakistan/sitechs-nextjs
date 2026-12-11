@@ -28,7 +28,7 @@ export default function AiAutomationsPage() {
   return (
     <main className="svc-page">
       <JsonLd data={breadcrumbSchema([["Services", "/services"], ["AI Automations", "/services/ai-automations"]])} />
-      <JsonLd data={serviceSchema("AI automation", pages.aiAutomations)} />
+      <JsonLd data={serviceSchema("AI automation", pages.aiAutomations, packages)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

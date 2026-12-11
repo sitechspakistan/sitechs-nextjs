@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useDrift } from "../../hooks/useParallax";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import Arrow from "../Arrow";
+import { altFor } from "../../../data/imageAlt";
 
 function WorkCard({ item }) {
   const driftRef = useDrift(item.float);
@@ -16,7 +17,7 @@ function WorkCard({ item }) {
         <div className="svc-work-card__media">
           <Image
             src={item.img}
-            alt={item.title}
+            alt={altFor(item.img, item.title)}
             fill
             sizes="(max-width: 720px) 100vw, 50vw"
             className="svc-work-card__image"

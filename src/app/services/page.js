@@ -4,9 +4,9 @@ import Marquee from "../components/services/Marquee";
 import ProcessTimeline from "../components/services/ProcessTimeline";
 import FaqSection from "../components/services/FaqSection";
 import CtaBand from "../components/services/CtaBand";
-import { strip, steps, faqData } from "../../data/services/index";
+import { strip, steps, faqData, bandData } from "../../data/services/index";
 import JsonLd from "../components/JsonLd";
-import { pageMeta, pages, breadcrumbSchema } from "../../data/seo";
+import { pageMeta, pages, breadcrumbSchema, collectionSchema } from "../../data/seo";
 
 export const metadata = pageMeta(pages.services);
 
@@ -14,6 +14,7 @@ export default function ServicesPage() {
   return (
     <main className="svc-page">
       <JsonLd data={breadcrumbSchema([["Services", "/services"]])} />
+      <JsonLd data={collectionSchema(pages.services, bandData.map((b) => [b.title, b.href]))} />
       <Hero />
       <Marquee items={strip} />
       <ServiceBands />

@@ -100,4 +100,8 @@ export const faqData = [
     q: "Which platforms do you support?",
     a: "WordPress, Shopify and custom builds in Next.js or similar. If your stack is something else, ask — we will tell you honestly whether we are the right team for it.",
   },
+  {
+    q: "How much does website maintenance cost?",
+    a: `The Starter Care Plan is ${packages[0].price} a month and the Growth Optimization Plan is ${packages[1].price} a month. The Agency Partner Plan starts at ${packages[2].price.split(" ")[0]} a month.`,
+  },
 ];

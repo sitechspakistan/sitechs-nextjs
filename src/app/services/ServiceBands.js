@@ -6,6 +6,7 @@ import useCountUp from "../hooks/useCountUp";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import ServiceArt from "../components/ServiceArt";
 import { bandData } from "../../data/services/index";
+import { altFor } from "../../data/imageAlt";
 import Arrow from "../components/Arrow";
 
 // The illustration, the promise and real projects for one service.
@@ -18,7 +19,7 @@ function Showcase({ band, order }) {
         <div className="service-showcase__work">
           {band.work.map((item) => (
             <Link href={`/case-studies/${item.slug}`} className="service-showcase__case" key={item.slug}>
-              <Image src={item.image} alt="" width={72} height={52} />
+              <Image src={item.image} alt={altFor(item.image)} width={72} height={52} />
               <span>
                 <small>Case study</small>
                 {item.title}&nbsp;<Arrow />

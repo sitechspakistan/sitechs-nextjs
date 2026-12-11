@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import blogData from "../../../data/blogdata.json";
 import CtaBand from "../../components/services/CtaBand";
-import { pageMeta } from "../../../data/seo";
+import JsonLd from "../../components/JsonLd";
+import { pageMeta, articleSchema, breadcrumbSchema } from "../../../data/seo";
 import Arrow from "../../components/Arrow";
 
 export function generateStaticParams() {
@@ -28,6 +29,12 @@ function readTime(html) {
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
+// "March 18, 2026" -> "2026-03-18"
+function isoDate(text) {
+  const d = new Date(text);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = blogData.find((p) => p.slug === slug);
@@ -37,6 +44,16 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbSchema([["Blog", "/blog"], [post.title, `/blog/${post.slug}`]])} />
+      <JsonLd
+        data={articleSchema({
+          type: "BlogPosting",
+          path: `/blog/${post.slug}`,
+          headline: post.title,
+          description: post.summary,
+          datePublished: isoDate(post.date),
+        })}
+      />
       <section className="cs-hero blog-post-hero">
         <div className="blog-post-hero__inner">
           <div className="svc-breadcrumb" style={{ justifyContent: "center" }}>

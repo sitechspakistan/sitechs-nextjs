@@ -157,6 +157,10 @@ export const faqData = [
     q: "Can it talk to our internal systems?",
     a: "That is the common case. The extension talks to a small backend we host or you host, so API keys never sit in the browser and access is logged per user.",
   },
+  {
+    q: "How much does it cost to build a Chrome extension?",
+    a: `A single-task extension is a fixed ${packages[0].price}. A team extension with up to three workflows and sign-in starts at ${packages[1].price}, and a public Web Store product starts at ${packages[2].price}.`,
+  },
 ];
 
 export const nextUp = [

@@ -28,7 +28,7 @@ export default function ChromeExtensionsPage() {
   return (
     <main className="svc-page">
       <JsonLd data={breadcrumbSchema([["Services", "/services"], ["Chrome Extensions", "/services/chrome-extensions"]])} />
-      <JsonLd data={serviceSchema("Chrome extension development", pages.chromeExtensions)} />
+      <JsonLd data={serviceSchema("Chrome extension development", pages.chromeExtensions, packages)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

@@ -739,9 +739,7 @@
   width: 168px;
   height: 46px;
   margin: 0 26px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  object-fit: contain;
   filter: grayscale(1) brightness(0) invert(1);
   opacity: 0.5;
   transition: filter 260ms ease, opacity 260ms ease;

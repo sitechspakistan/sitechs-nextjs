@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import caseStudies from "../../data/caseStudies";
+import { altFor } from "../../data/imageAlt";
 import { featured } from "../../data/work";
 import Arrow from "../components/Arrow";
 
@@ -42,7 +43,7 @@ export default function FeaturedCase() {
           </div>
         </div>
         <div className="work-featured__media">
-          {cs && <Image src={cs.image} alt={featured.title} fill sizes="(max-width: 720px) 100vw, 50vw" />}
+          {cs && <Image src={cs.image} alt={altFor(cs.image, featured.title)} fill sizes="(max-width: 720px) 100vw, 50vw" />}
         </div>
       </div>
     </section>

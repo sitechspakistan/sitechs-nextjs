@@ -23,6 +23,16 @@ const moved = {
 };
 
 const nextConfig = {
+  // Google crawls the font files and lists them as "not indexed". This tells it
+  // they are not pages. Browsers still load them as usual.
+  async headers() {
+    return [
+      {
+        source: "/_next/static/media/:file(.*\\.woff2)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
   async redirects() {
     return Object.entries(moved).flatMap(([destination, sources]) =>
       sources.map((source) => ({ source, destination, permanent: true }))

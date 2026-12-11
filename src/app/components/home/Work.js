@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useDrift } from "../../hooks/useParallax";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import { workData } from "../../../data/home";
+import { altFor } from "../../../data/imageAlt";
 import Arrow from "../Arrow";
 
 function WorkCard({ w }) {
@@ -20,7 +21,7 @@ function WorkCard({ w }) {
         <div className="work-card__media">
           <Image
             src={w.img}
-            alt={w.title}
+            alt={altFor(w.img, w.title)}
             fill
             sizes="(max-width: 720px) 100vw, 50vw"
             className="work-card__image"

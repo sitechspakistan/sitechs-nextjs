@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import caseStudies from "../../data/caseStudies";
+import { altFor } from "../../data/imageAlt";
 import { filterNames, cards as cardCopy } from "../../data/work";
 import Arrow from "../components/Arrow";
 
@@ -61,7 +62,7 @@ export default function ArchiveSection() {
                 {c.image && (
                   <Image
                     src={c.image}
-                    alt={c.title}
+                    alt={altFor(c.image, c.title)}
                     fill
                     sizes="(max-width: 720px) 100vw, 33vw"
                     style={{ objectFit: isBranding ? "contain" : "cover" }}

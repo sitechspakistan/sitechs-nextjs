@@ -4,6 +4,7 @@
 export const SITE_URL = "https://www.sitechs.co";
 export const SITE_NAME = "Sitechs";
 export const CONTACT_EMAIL = "info@sitechs.co";
+const ORG_ID = `${SITE_URL}/#organization`;
 
 export const SOCIAL_LINKS = [
   "https://www.facebook.com/Sitechsofficial",
@@ -110,34 +111,40 @@ export const pages = {
   },
 };
 
-const SERVICE_TYPES = [
+const TOPICS = [
   "AI automation",
+  "AI agents and chatbots",
+  "Workflow and CRM automation",
   "Website design",
-  "Website development",
+  "Next.js web development",
   "Chrome extension development",
   "Website maintenance",
   "Staff augmentation",
 ];
 
+// "Organization", not a LocalBusiness type: those require a street address.
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}/#organization`,
+      "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/assets/images/logo.png`,
+      // Google asks for at least 112 x 112 px.
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/images/logo/sitechs-logo-square.png`, width: 320, height: 320 },
       image: `${SITE_URL}/opengraph-image`,
       description: pages.home.description,
+      foundingDate: "2022",
       email: CONTACT_EMAIL,
       sameAs: SOCIAL_LINKS,
       areaServed: AREAS_SERVED,
-      knowsAbout: SERVICE_TYPES,
+      knowsAbout: TOPICS,
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
         email: CONTACT_EMAIL,
+        url: `${SITE_URL}/start-a-project`,
         availableLanguage: "English",
       },
     },
@@ -147,10 +154,12 @@ export const organizationSchema = {
       name: SITE_NAME,
       url: SITE_URL,
       inLanguage: "en",
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": ORG_ID },
     },
   ],
 };
+
+const organizationRef = { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL };
 
 export const breadcrumbSchema = (trail) => ({
   "@context": "https://schema.org",
@@ -163,15 +172,77 @@ export const breadcrumbSchema = (trail) => ({
   })),
 });
 
-export const serviceSchema = (name, page) => ({
+// "$2.4k" -> 2400, "$1,500 - $3,000" -> [1500, 3000], "Custom quote" -> []
+const amounts = (price) =>
+  (price.match(/\d[\d.,]*k?/gi) || []).map((n) => parseFloat(n.replace(/,/g, "")) * (/k$/i.test(n) ? 1000 : 1));
+
+// One pricing card, as the page shows it.
+function offer(pkg, url) {
+  const [low, high] = amounts(pkg.price);
+  const openEnded = pkg.unit === "from" || pkg.price.endsWith("+");
+  const monthly = pkg.unit.startsWith("/ month");
+  const priceSpecification = low && {
+    "@type": monthly ? "UnitPriceSpecification" : "PriceSpecification",
+    priceCurrency: "USD",
+    ...(openEnded ? { minPrice: low } : high ? { minPrice: low, maxPrice: high } : { price: low }),
+    ...(monthly && { unitCode: "MON" }),
+  };
+  return { "@type": "Offer", name: pkg.name, description: pkg.for, url, ...(priceSpecification && { priceSpecification }) };
+}
+
+export const serviceSchema = (name, page, packages) => {
+  const url = absoluteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    serviceType: name,
+    description: page.description,
+    url,
+    provider: organizationRef,
+    areaServed: AREAS_SERVED,
+    ...(packages && {
+      hasOfferCatalog: { "@type": "OfferCatalog", name: `${name} pricing`, itemListElement: packages.map((p) => offer(p, url)) },
+    }),
+  };
+};
+
+// A listing page: `items` is [[name, path], ...] in the order shown.
+export const collectionSchema = (page, items) => ({
   "@context": "https://schema.org",
-  "@type": "Service",
-  name,
-  serviceType: name,
+  "@type": "CollectionPage",
+  name: page.title,
   description: page.description,
   url: absoluteUrl(page.path),
-  provider: { "@id": `${SITE_URL}/#organization` },
-  areaServed: AREAS_SERVED,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, url: absoluteUrl(path) })),
+  },
+});
+
+export const articleSchema = ({ type = "Article", path, headline, description, image, section, datePublished }) => ({
+  "@context": "https://schema.org",
+  "@type": type,
+  headline,
+  description,
+  ...(image && { image: absoluteUrl(image) }),
+  ...(section && { articleSection: section }),
+  ...(datePublished && { datePublished }),
+  url: absoluteUrl(path),
+  mainEntityOfPage: absoluteUrl(path),
+  inLanguage: "en",
+  author: organizationRef,
+  publisher: organizationRef,
+});
+
+export const contactPageSchema = (page) => ({
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: page.title,
+  description: page.description,
+  url: absoluteUrl(page.path),
+  about: organizationRef,
 });
 
 export const faqSchema = (items) => ({

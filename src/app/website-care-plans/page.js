@@ -17,7 +17,7 @@ export default function WebsiteCarePlansPage() {
   return (
     <main className="svc-page">
       <JsonLd data={breadcrumbSchema([["Care Plans", "/website-care-plans"]])} />
-      <JsonLd data={serviceSchema("Website maintenance", pages.carePlans)} />
+      <JsonLd data={serviceSchema("Website maintenance", pages.carePlans, packages)} />
       <Hero />
       <Marquee items={strip} />
       <DecaySection />

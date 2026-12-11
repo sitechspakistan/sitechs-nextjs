@@ -2,10 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import caseStudies from "../../../data/caseStudies";
+import { altFor } from "../../../data/imageAlt";
 import CaseStudyBody from "./CaseStudyBody";
 import CtaBand from "../../components/services/CtaBand";
 import JsonLd from "../../components/JsonLd";
-import { pageMeta, breadcrumbSchema } from "../../../data/seo";
+import { pageMeta, breadcrumbSchema, articleSchema } from "../../../data/seo";
 import Arrow from "../../components/Arrow";
 
 export function generateStaticParams() {
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
     title: cs.seo?.metaTitle || `${cs.title} | Sitechs`,
     description: cs.seo?.metaDescription,
     path: `/case-studies/${cs.slug}`,
-    image: { url: cs.image, alt: cs.title },
+    image: { url: cs.image, alt: altFor(cs.image, cs.title) },
     type: "article",
   });
 }
@@ -38,6 +39,15 @@ export default async function CaseStudyPage({ params }) {
   return (
     <main className="svc-page">
       <JsonLd data={breadcrumbSchema([["Case studies", "/case-studies"], [cs.title, `/case-studies/${cs.slug}`]])} />
+      <JsonLd
+        data={articleSchema({
+          path: `/case-studies/${cs.slug}`,
+          headline: cs.title,
+          description: cs.seo?.metaDescription || description,
+          image: cs.image,
+          section: "Case study",
+        })}
+      />
       <section className="cs-hero">
         <div className="cs-hero__inner">
           <div className="cs-hero__copy">
@@ -62,7 +72,7 @@ export default async function CaseStudyPage({ params }) {
             </div>
           </div>
           <div className="cs-hero__media">
-            <Image src={cs.image} alt={cs.title} fill sizes="(max-width: 720px) 100vw, 50vw" />
+            <Image src={cs.image} alt={altFor(cs.image, cs.title)} fill sizes="(max-width: 720px) 100vw, 50vw" />
           </div>
         </div>
       </section>

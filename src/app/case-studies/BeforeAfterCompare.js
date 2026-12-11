@@ -118,7 +118,7 @@ export default function BeforeAfterCompare() {
       >
         <img
           src="/assets/images/before-after/ct-after.jpg"
-          alt="Creative Triplet website after the redesign"
+          alt="Creative Triplet animation video agency homepage after the website redesign by Sitechs"
           width="2000"
           height="1057"
           loading="lazy"
@@ -127,7 +127,7 @@ export default function BeforeAfterCompare() {
         />
         <img
           src="/assets/images/before-after/ct-before.png"
-          alt="Creative Triplet website before the redesign"
+          alt="Creative Triplet explainer video website homepage before the redesign"
           width="1430"
           height="742"
           loading="lazy"

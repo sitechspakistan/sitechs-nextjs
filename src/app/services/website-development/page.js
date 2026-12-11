@@ -30,7 +30,7 @@ export default function WebsiteDevelopmentPage() {
   return (
     <main className="svc-page">
       <JsonLd data={breadcrumbSchema([["Services", "/services"], ["Website Development", "/services/website-development"]])} />
-      <JsonLd data={serviceSchema("Website development", pages.websiteDevelopment)} />
+      <JsonLd data={serviceSchema("Website development", pages.websiteDevelopment, packages)} />
       <Hero />
       <Marquee items={strip} />
       <ProblemSection

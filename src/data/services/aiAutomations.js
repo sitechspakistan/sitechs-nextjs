@@ -189,6 +189,18 @@ export const faqData = [
     q: "Who maintains it after launch?",
     a: "You can, and we document it so that is realistic. Most clients keep us on the Growth care plan for monitoring, model updates and monthly optimisation instead.",
   },
+  {
+    q: "What is AI automation?",
+    a: "AI automation uses AI models connected to your own tools to carry out repetitive work that used to need a person to read, decide and type: qualifying leads, answering routine messages, processing documents and building reports.",
+  },
+  {
+    q: "How much does AI automation cost?",
+    a: `A single workflow is ${packages[0].price}, one-time. A connected set of three to five automations is ${packages[1].price}, with monthly monitoring on top. Company-wide rollouts are quoted after an audit.`,
+  },
+  {
+    q: "What can an AI agent do for a small business?",
+    a: "In projects we have shipped, agents call leads from a spreadsheet and book the service, send customer follow-ups from Google Sheets, and let customers raise invoices by messaging a CRM on WhatsApp. Each one is written up in our case studies.",
+  },
 ];
 
 export const nextUp = [
