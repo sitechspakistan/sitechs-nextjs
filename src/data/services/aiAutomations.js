@@ -17,10 +17,10 @@ export const miniStats = [
   { value: "60+", label: "Automations live" },
 ];
 
-export const heroChips = ["Your data, your tenancy", "Human in the loop", "Pilot in 2–4 weeks"];
+export const heroChips = ["Your data, your tenancy", "Human in the loop", "Pilot in 1–2 weeks"];
 
 export const facts = [
-  { label: "First workflow", value: "Live in 2–4 weeks" },
+  { label: "First workflow", value: "Live in 1–2 weeks" },
   { label: "From", value: "$1,500 fixed" },
   { label: "Deliverable", value: "Running system + docs" },
   { label: "Support", value: "30 days included" },
@@ -179,7 +179,7 @@ export const faqData = [
   },
   {
     q: "How quickly do we see something working?",
-    a: "The first workflow is usually live in two to four weeks. We deliberately start with one painful, well-bounded task so you can judge the result before committing to more.",
+    a: "The first workflow is usually live in one to two weeks. We deliberately start with one painful, well-bounded task so you can judge the result before committing to more.",
   },
   {
     q: "What does it cost to run?",

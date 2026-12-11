@@ -49,11 +49,11 @@ export default function HeroChaosToSystem() {
                 <span className="fb" aria-hidden="true">
                   <span className="d-only">
                     We find the hours your team loses to manual work, then build the agents and pipelines that take
-                    them back. Most go live in 2–4 weeks.
+                    them back. Most go live in 1–2 weeks.
                   </span>
                   <span className="m-only">
                     We find the hours your team loses to manual work and build the agents that take them back. Live in
-                    2–4 weeks.
+                    1–2 weeks.
                   </span>
                 </span>
               </p>

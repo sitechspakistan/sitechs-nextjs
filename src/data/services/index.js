@@ -1,4 +1,4 @@
-export const heroNotes = ["Fixed scope, fixed price", "Weekly working demos", "Live in 2–4 weeks"];
+export const heroNotes = ["Fixed scope, fixed price", "Weekly working demos", "Live in 1–2 weeks"];
 
 export const strip = [...Array(2)].flatMap(() => [
   "AI automations",
@@ -31,7 +31,7 @@ export const bandData = [
     countLabel: "Automations in production",
     body: "We find the decisions your team repeats — qualifying, chasing, filing, reporting — and hand them to agents that run day and night. Built on your data, inside your tools, with guardrails and a human in the loop wherever it matters.",
     stack: ["OpenAI", "LangChain", "n8n", "Make", "Zapier", "Pinecone", "Python"],
-    foot: "Pilot live in 2–4 weeks",
+    foot: "Pilot live in 1–2 weeks",
     promise: "Twenty hours a week, back on your side of the ledger.",
     href: "/services/ai-automations",
   },
@@ -151,7 +151,7 @@ export const faqData = [
   },
   {
     q: "How fast can you ship something real?",
-    a: "An automation pilot goes live in two to four weeks. A full design and build runs six to ten weeks depending on scope and content readiness. You see working software every week, not status decks.",
+    a: "An automation pilot goes live in one to two weeks. A full design and build runs six to ten weeks depending on scope and content readiness. You see working software every week, not status decks.",
   },
   {
     q: "Do you work with our existing tools, or replace them?",

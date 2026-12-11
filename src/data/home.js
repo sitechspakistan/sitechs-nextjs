@@ -158,7 +158,7 @@ export const clientLogos = [
 export const workData = [
   { img: "/assets/images/work/creative-triplet.webp", title: "Creative Triplet", href: "/case-studies/creative-triplet", year: "2025", metric: "2 days → 11 min", result: "Agent-driven intake replaced a manual lead queue: enquiries are scored, routed and answered before a human opens the inbox.", chips: ["AI automation", "Website"] },
   { img: "/assets/images/work/hiller-media-group.jpg", title: "Hiller Media Group", href: "/case-studies/hiller-media-group", year: "2025", metric: "+38% enquiry conversion", result: "Creator-economy agency site rebuilt around one campaign CTA, with enquiry routing automated end to end.", chips: ["Website design", "Next.js"] },
-  { img: "/assets/images/work/vezuon-hr.jpg", title: "Vezuon HR", href: "/case-studies/vezyon-dashboard", year: "2024", metric: "21 staff, zero spreadsheets", result: "Attendance, applications and shift data pulled into one dashboard that fetches from the device log automatically.", chips: ["Dashboard", "Automation"] },
+  { img: "/assets/images/work/vezuon-hr.jpg", title: "Vezyon HR", href: "/case-studies/vezyon-dashboard", year: "2024", metric: "21 staff, zero spreadsheets", result: "Attendance, applications and shift data pulled into one dashboard that fetches from the device log automatically.", chips: ["Dashboard", "Automation"] },
   { img: "/assets/images/work/upfeeds.jpg", title: "UpFeeds", href: "/case-studies/upfeeds", year: "2024", metric: "1 hr/day per agent", result: "Keyword-driven job feeds with an in-browser tool that captures, filters and files opportunities as they appear.", chips: ["Extension", "Automation"] },
 ].map((w, i) => ({
   ...w,
@@ -224,7 +224,7 @@ export const upworkReviews = [
 
 export const faqData = [
   { q: "Where does AI automation actually fit in my business?", a: "Anywhere a person repeats a decision with rules behind it: qualifying leads, triaging tickets, reading documents, building reports. On the audit call we time-cost those steps and tell you which are worth automating — and which are not." },
-  { q: "How fast can you ship something real?", a: "An automation pilot goes live in two to four weeks. A full design and build runs six to ten weeks depending on scope and content readiness. You see working software every week, not status decks." },
+  { q: "How fast can you ship something real?", a: "An automation pilot goes live in one to two weeks. A full design and build runs six to ten weeks depending on scope and content readiness. You see working software every week, not status decks." },
   { q: "Do you work with startups or established companies?", a: "Both. Roughly half our work is founder-led teams under twenty people; the rest are established companies replacing manual back-office processes." },
   { q: "Can you take over an existing site or system?", a: "Yes. We audit what exists, keep what earns its place, and rebuild the rest — usually in Next.js, with your content migrated." },
   { q: "What happens after launch?", a: "Automations get monitoring, guardrails and a monthly tuning window. Sites get a support retainer or a clean documented handoff, whichever you prefer." },

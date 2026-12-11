@@ -59,7 +59,7 @@ export const pages = {
     path: "/services/ai-automations",
     title: "AI Automation Agency: AI Agents & Workflows | Sitechs",
     description:
-      "Custom AI agents, chatbots and CRM workflow automation built with n8n, Make and OpenAI. Cut repetitive work, with a pilot live in 2 to 4 weeks.",
+      "Custom AI agents, chatbots and CRM workflow automation built with n8n, Make and OpenAI. Cut repetitive work, with a pilot live in 1 to 2 weeks.",
   },
   websiteDesign: {
     path: "/services/website-design",
