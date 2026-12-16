@@ -81,7 +81,7 @@ export const pages = {
   },
   hire: {
     path: "/hire",
-    title: "Hire Dedicated Developers & AI Engineers | Sitechs",
+    title: "Hire Dedicated AI Engineers & Developers | Sitechs",
     description:
       "Staff augmentation for US, UK and European teams. Hire AI automation engineers, Next.js developers, UI/UX designers and Chrome extension developers.",
   },
