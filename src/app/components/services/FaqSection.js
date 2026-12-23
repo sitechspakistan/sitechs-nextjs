@@ -2,7 +2,8 @@ import FaqAccordion from "../shared/FaqAccordion";
 import JsonLd from "../JsonLd";
 import { faqSchema } from "../../../data/seo";
 
-export default function FaqSection({ eyebrowLabel, title, intro, faqData, defaultOpenIndex = 0 }) {
+// `children` appear under the intro, beside the questions.
+export default function FaqSection({ eyebrowLabel, title, intro, faqData, defaultOpenIndex = 0, children }) {
   return (
     <section id="faq" className="svc-faq-section">
       <JsonLd data={faqSchema(faqData)} />
@@ -13,6 +14,7 @@ export default function FaqSection({ eyebrowLabel, title, intro, faqData, defaul
           </div>
           <h2 className="svc-faq-title">{title}</h2>
           <p className="svc-faq-desc">{intro}</p>
+          {children}
         </div>
         <FaqAccordion items={faqData} defaultOpenIndex={defaultOpenIndex} />
       </div>

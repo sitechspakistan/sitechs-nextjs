@@ -16,7 +16,16 @@
 
 ## Hiring
 
-- [Hire Talent (staff augmentation)](https://www.sitechs.co/hire): AI automation engineers, Next.js developers, UI/UX designers and Chrome extension developers who join the client's team.
+- [Hire Talent (staff augmentation)](https://www.sitechs.co/hire): AI automation engineers, AI agent developers, n8n and Make specialists, Next.js, React, WordPress, Shopify, Laravel and Chrome extension developers, and UI/UX and brand designers. They join the client's team full-time, part-time, as a small team or per project. Small fixed-price jobs are also available.
+- [Hire web developers](https://www.sitechs.co/hire/web-developers): full-stack and front-end developers for websites, portals, dashboards, payments and unfinished AI-built apps.
+- [Hire website designers](https://www.sitechs.co/hire/web-designers): page planning, website redesigns, landing pages and mobile layouts in Figma.
+- [Hire WordPress developers](https://www.sitechs.co/hire/wordpress-developers): custom themes, Elementor, speed, security repairs and monthly care.
+- [Hire Shopify developers](https://www.sitechs.co/hire/shopify-developers): theme sections, product pages, store speed, app clean-up and automations.
+- [Hire Next.js and React developers](https://www.sitechs.co/hire/nextjs-developers): Next.js websites, SaaS features, migrations and Core Web Vitals work.
+- [Hire UI/UX designers](https://www.sitechs.co/hire/ui-ux-designers): user flows, prototypes, dashboards and design systems for apps.
+- [Hire AI automation engineers](https://www.sitechs.co/hire/ai-automation-engineers): AI agents, chatbots, document processing and reporting.
+- [Hire n8n developers](https://www.sitechs.co/hire/n8n-developers): new workflows, repairs, self-hosting and moves from Zapier or Make.
+- [Hire Chrome extension developers](https://www.sitechs.co/hire/chrome-extension-developers): Manifest V3 extensions, private or on the Web Store.
 
 ## Work
 

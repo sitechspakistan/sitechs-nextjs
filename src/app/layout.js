@@ -38,8 +38,15 @@ export const metadata = {
   title: pages.home.title,
   description: pages.home.description,
   applicationName: SITE_NAME,
+  // favicon.ico sits at the site root because some browsers and crawlers only
+  // look for it there. Google wants a square icon in a multiple of 48px.
   icons: {
-    icon: "/assets/images/favicon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/assets/images/favicon/icon.svg", type: "image/svg+xml" },
+      { url: "/assets/images/favicon/icon-96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: "/assets/images/favicon/apple-touch-icon.png",
   },
   robots: {
     index: true,

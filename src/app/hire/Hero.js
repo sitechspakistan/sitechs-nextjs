@@ -1,52 +1,33 @@
-"use client";
-
-import { useParallax } from "../hooks/useParallax";
-import useMagnetic from "../hooks/useMagnetic";
-import jumpToAnchor from "../components/jumpToAnchor";
-import TeamIllustration from "./TeamIllustration";
-import { upworkProfile } from "../../data/home";
-import Arrow from "../components/Arrow";
+import AnchorLink from "../components/AnchorLink";
+import HeroVideo from "./HeroVideo";
+import { heroPoints } from "../../data/hire";
 
 export default function Hero() {
-  const glowRef = useParallax(0.12);
-  const magnetic = useMagnetic();
-
   return (
-    <section className="hire-hero">
-      <div className="svc-hero__glow" ref={glowRef} />
+    <section id="hire-top" className="hire-hero">
       <div className="hire-hero__inner">
-        <div>
-          <div className="eyebrow">Hire talent · Staff augmentation</div>
-          <h1 className="hire-hero__title">
-            Extend your team, <span className="accent-italic">without the hiring cycle.</span>
-          </h1>
+        <div className="hire-hero__text">
+          <h1 className="hire-hero__title">Hire AI engineers, developers and designers for your team</h1>
           <p className="hire-hero__body">
-            Add developers, designers and automation engineers from Sitechs to your own team. They work in your tools
-            and on your priorities, for as long as you need them.
+            Need an AI automation engineer, a Next.js developer or a UI/UX designer? Tell us the work. We propose someone
+            who fits, you meet them, and they join your team full-time, part-time or for one project.
           </p>
           <div className="svc-hero__actions">
-            <a
-              href="#request"
-              className="btn btn--primary"
-              onClick={jumpToAnchor}
-              onMouseMove={magnetic.onMouseMove}
-              onMouseLeave={magnetic.onMouseLeave}
-            >
+            <AnchorLink href="#request" className="btn btn--primary">
               Tell us who you need
-            </a>
-            <a href="#roles" className="btn btn--outline" onClick={jumpToAnchor}>
+            </AnchorLink>
+            <AnchorLink href="#roles" className="btn btn--outline">
               See the roles
-            </a>
+            </AnchorLink>
           </div>
-          <a className="hire-hero__rating" href={upworkProfile.href} target="_blank" rel="noopener noreferrer">
-            <span aria-hidden="true">★★★★★</span>
-            <span>
-              {upworkProfile.rating} on Upwork from {upworkProfile.ratings} client ratings&nbsp;<Arrow />
-            </span>
-          </a>
+          <ul className="hire-hero__points">
+            {heroPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </div>
 
-        <TeamIllustration />
+        <HeroVideo />
       </div>
     </section>
   );

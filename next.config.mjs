@@ -23,6 +23,10 @@ const moved = {
 };
 
 const nextConfig = {
+  // Stock photos on /hire. Next.js resizes and caches them.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
   // Google crawls the font files and lists them as "not indexed". This tells it
   // they are not pages. Browsers still load them as usual.
   async headers() {

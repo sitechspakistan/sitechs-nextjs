@@ -81,9 +81,9 @@ export const pages = {
   },
   hire: {
     path: "/hire",
-    title: "Hire Dedicated AI Engineers & Developers | Sitechs",
+    title: "Hire Developers, Designers & AI Engineers | Sitechs",
     description:
-      "Staff augmentation for US, UK and European teams. Hire AI automation engineers, Next.js developers, UI/UX designers and Chrome extension developers.",
+      "Hire web developers, website designers and AI automation engineers who join your team full-time, part-time or for one project. Quote in writing first.",
   },
   caseStudies: {
     path: "/case-studies",
@@ -207,6 +207,23 @@ export const serviceSchema = (name, page, packages) => {
     }),
   };
 };
+
+// Staff augmentation, with every role on /hire listed under its group.
+export const hireSchema = (page, groups) => ({
+  ...serviceSchema("Staff augmentation", page),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Roles you can hire",
+    itemListElement: groups.map((group) => ({
+      "@type": "OfferCatalog",
+      name: group.title,
+      itemListElement: group.roles.map((role) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: role.title, description: role.summary },
+      })),
+    })),
+  },
+});
 
 // A listing page: `items` is [[name, path], ...] in the order shown.
 export const collectionSchema = (page, items) => ({

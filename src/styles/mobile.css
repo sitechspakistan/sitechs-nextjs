@@ -86,9 +86,6 @@
   body .blog-article__inner,
   body .blog-related,
   body .sap-form-section__inner,
-  body .hire-hero,
-  body .hire-section,
-  body .hire-request__inner,
   body .site-footer__grid,
   body .site-footer__bottom-wrap {
     padding-left: 20px;
@@ -100,12 +97,8 @@
   body .svc-hero,
   body .svc-index-hero,
   body .cp-hero,
-  body .cs-hero,
-  body .hire-hero {
+  body .cs-hero {
     padding-top: 22px;
-  }
-  body .hire-hero {
-    padding-bottom: 40px;
   }
 
   body .services-section,
@@ -139,12 +132,10 @@
   body .cs-content__inner,
   body .work-ba-section__inner,
   body .sap-form-section__inner,
-  body .hire-request__inner,
   body .blog-article__inner {
     padding-top: 44px;
     padding-bottom: 44px;
   }
-  body .hire-section,
   body .service-band__inner {
     padding-top: 40px;
     padding-bottom: 40px;
@@ -216,8 +207,7 @@
   body .plans-grid,
   body .pricing-grid,
   body .svc-work-grid,
-  body .next-service-grid,
-  body .hire-roles {
+  body .next-service-grid {
     display: flex;
     align-items: stretch;
     gap: 12px;
@@ -236,8 +226,7 @@
   body .plans-grid > *,
   body .pricing-grid > *,
   body .svc-work-grid > *,
-  body .next-service-grid > *,
-  body .hire-roles > * {
+  body .next-service-grid > * {
     flex: 0 0 84%;
     min-width: 0;
     scroll-snap-align: start;

@@ -3,7 +3,7 @@
 import { sendFormEmails } from "../../../lib/mail/send";
 import { tooManyRequests, line, block, validEmail, greetingName, fail } from "../../../lib/formGuard";
 import { serviceList, budgetList, nextSteps } from "../../../data/startProject";
-import { roles, hiringModels, hireSteps } from "../../../data/hire";
+import { roleOptions, hiringModels, startOptions, hireSteps } from "../../../data/hire";
 
 export async function POST(req) {
   const body = await req.json().catch(() => null);
@@ -13,11 +13,12 @@ export async function POST(req) {
   if (body.hp_check) return Response.json({ success: true });
 
   const hiring = body.type === "hire";
-  const options = hiring ? roles.map((role) => role.title) : serviceList;
+  const options = hiring ? roleOptions : serviceList;
   const models = hiring ? hiringModels : budgetList;
 
   const services = Array.isArray(body.services) ? options.filter((option) => body.services.includes(option)) : [];
   const budget = models.includes(body.budget) ? body.budget : "";
+  const start = startOptions.includes(body.start) ? body.start : "";
   const name = line(body.name, 100);
   const email = line(body.email, 200);
   const company = line(body.company);
@@ -42,6 +43,7 @@ export async function POST(req) {
           ...(hiring ? [] : [["Website", website || "Not provided"]]),
           [hiring ? "Roles" : "Services", services.join(", ")],
           [hiring ? "Hiring model" : "Budget", budget || "Not specified"],
+          ...(hiring ? [["Start", start || "Not specified"]] : []),
         ],
         messageLabel: hiring ? "What they will work on" : "Brief",
         message: brief,

@@ -1,39 +1,39 @@
 import Hero from "./Hero";
 import HireExperience from "./HireExperience";
-import { EngagementModels, Comparison } from "./Sections";
-import ProcessTimeline from "../components/services/ProcessTimeline";
+import HireMotion from "./HireMotion";
+import { AtAGlance, SmallJobs, WaysToHire, HowItWorks, ClientQuotes, AskUs } from "./Sections";
+import ClientLogos from "../components/home/ClientLogos";
 import FaqSection from "../components/services/FaqSection";
-import Testimonials from "../components/home/Testimonials";
-import { hireSteps, faqData } from "../../data/hire";
-import "../../styles/hire.css";
 import JsonLd from "../components/JsonLd";
-import { pageMeta, pages, breadcrumbSchema, serviceSchema } from "../../data/seo";
+import { roleGroups } from "../../data/hire";
+import { faqData } from "../../data/hireContent";
+import { pageMeta, pages, breadcrumbSchema, hireSchema } from "../../data/seo";
+import "../../styles/hire.css";
 
 export const metadata = pageMeta(pages.hire);
 
 export default function HirePage() {
   return (
-    <main className="svc-page">
+    <main className="svc-page hire-page">
       <JsonLd data={breadcrumbSchema([["Hire Talent", "/hire"]])} />
-      <JsonLd data={serviceSchema("Staff augmentation", pages.hire)} />
+      <JsonLd data={hireSchema(pages.hire, roleGroups)} />
+      <HireMotion />
       <Hero />
+      <ClientLogos />
+      <AtAGlance />
       <HireExperience>
-        <EngagementModels />
-        <ProcessTimeline
-          eyebrowLabel="How it works"
-          title="Four steps to"
-          accent="a bigger team."
-          intro="Simple on purpose. You meet the person and see the terms in writing before you commit."
-          steps={hireSteps}
-        />
-        <Comparison />
-        <Testimonials />
+        <SmallJobs />
+        <WaysToHire />
+        <HowItWorks />
+        <ClientQuotes />
         <FaqSection
           eyebrowLabel="FAQ"
-          title="Hiring questions."
-          intro="Anything not covered here, put it in the form and we will answer it directly."
+          title="Questions about hiring"
+          intro="If yours is not here, put it in the form and we will answer it directly."
           faqData={faqData}
-        />
+        >
+          <AskUs />
+        </FaqSection>
       </HireExperience>
     </main>
   );
