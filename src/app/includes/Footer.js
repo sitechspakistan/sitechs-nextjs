@@ -46,7 +46,7 @@ export default function Footer() {
             <Link href="/services">Services</Link>
             <Link href="/hire">Hire Talent</Link>
             <Link href="/#engage">Engagements</Link>
-            {/* Blog hidden for now: <Link href="/blog">Blog</Link> */}
+            <Link href="/blog">Blog</Link>
           </div>
         </div>
 

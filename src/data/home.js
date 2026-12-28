@@ -7,8 +7,7 @@ export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/website-care-plans", label: "Care Plans" },
   { href: "/hire", label: "Hire Talent" },
-  // Blog hidden for now — uncomment to bring it back (also Footer.js and sitemap.xml).
-  // { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export const industryPlaceholders = [

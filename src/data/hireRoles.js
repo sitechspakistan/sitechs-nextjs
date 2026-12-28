@@ -461,6 +461,7 @@ export const hireRoles = [
       {
         q: "How much does it cost to hire an n8n developer?",
         a: `A single workflow is ${aiPackages[0].price} as a fixed project, with 30 days of support. A repair is usually smaller and quoted after a look at the workflow. For regular work, you agree monthly hours.`,
+        more: { href: "/blog/n8n-pricing", label: "See what n8n itself costs" },
       },
       {
         q: "Is n8n better than Zapier or Make?",

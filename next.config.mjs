@@ -11,6 +11,7 @@ const moved = {
     "/services/ai-automation",
     "/services/automation-tools",
     "/ai-booking-agent",
+    "/blog/small-businesses-ai-automation-compete-big-brands",
   ],
   "/services/website-development": ["/web-development", "/services/web-development", "/services/app-development"],
   "/services/website-design": ["/services/ui-ux", "/logo-branding"],
@@ -23,7 +24,7 @@ const moved = {
 };
 
 const nextConfig = {
-  // Stock photos on /hire. Next.js resizes and caches them.
+  // Stock photos on /hire and the blog. Next.js resizes and caches them.
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },

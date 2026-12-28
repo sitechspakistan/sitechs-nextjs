@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import HireMotion from "../HireMotion";
+import RevealMotion from "../../components/RevealMotion";
 import RoleRequest from "../RoleRequest";
 import { AskUs } from "../Sections";
 import { RoleHero, About, Tasks, Work, Interview, ClientQuote, OtherRoles } from "./RoleSections";
@@ -31,7 +31,7 @@ export default async function RolePage({ params }) {
     <main className="svc-page hire-page">
       <JsonLd data={breadcrumbSchema([["Hire Talent", "/hire"], [label, meta.path]])} />
       <JsonLd data={serviceSchema(label, meta)} />
-      <HireMotion />
+      <RevealMotion />
       <RoleHero role={role} />
       <About role={role} />
       <Tasks role={role} />

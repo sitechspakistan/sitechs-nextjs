@@ -23,20 +23,23 @@ const AREAS_SERVED = [
   ["Country", "United Arab Emirates"],
 ].map(([type, name]) => ({ "@type": type, name }));
 
-export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+// The blog's RSS feed (src/app/blog/feed.xml/route.js).
+export const FEED_PATH = "/blog/feed.xml";
+
+export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL : path.startsWith("http") ? path : `${SITE_URL}${path}`);
 
 const DEFAULT_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Sitechs: AI automation and web development agency" };
 
 // Next.js replaces (not merges) `openGraph` between layouts and pages, so every
-// page builds the full set here.
-export function pageMeta({ title, description, path, image, type = "website", canonical }) {
-  const url = canonical || absoluteUrl(path);
+// page builds the full set here. `article` adds dates, author and section.
+export function pageMeta({ title, description, path, image, type = "website", article, feed }) {
+  const url = absoluteUrl(path);
   const images = [image || DEFAULT_IMAGE];
   return {
     title,
     description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, locale: "en_US", type, images },
+    alternates: { canonical: url, ...(feed && { types: { "application/rss+xml": absoluteUrl(feed) } }) },
+    openGraph: { title, description, url, siteName: SITE_NAME, locale: "en_US", type, images, ...article },
     twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
   };
 }
@@ -105,9 +108,9 @@ export const pages = {
   },
   blog: {
     path: "/blog",
-    title: "AI Automation & Web Development Blog | Sitechs",
+    title: "Blog: AI Automation, Websites & SEO Guides | Sitechs",
     description:
-      "Practical guides on AI automation, websites and software for business owners, from what we learn shipping real projects.",
+      "Plain guides to AI automation, websites, SEO and hiring developers. Costs, comparisons and lessons from real client projects.",
   },
 };
 
@@ -238,19 +241,39 @@ export const collectionSchema = (page, items) => ({
   },
 });
 
-export const articleSchema = ({ type = "Article", path, headline, description, image, section, datePublished }) => ({
+// `author` is an entry from data/blog.js. Without one, Sitechs is the author.
+const authorRef = (author) =>
+  author?.person
+    ? {
+        "@type": "Person",
+        name: author.name,
+        jobTitle: author.role,
+        url: absoluteUrl(`/blog/author/${author.slug}`),
+        ...(author.links && { sameAs: author.links }),
+        worksFor: { "@id": ORG_ID },
+      }
+    : organizationRef;
+
+export const articleSchema = ({ type = "Article", path, headline, description, image, section, datePublished, dateModified, author, words }) => ({
   "@context": "https://schema.org",
   "@type": type,
   headline,
   description,
   ...(image && { image: absoluteUrl(image) }),
   ...(section && { articleSection: section }),
-  ...(datePublished && { datePublished }),
+  ...(datePublished && { datePublished, dateModified: dateModified || datePublished }),
+  ...(words && { wordCount: words }),
   url: absoluteUrl(path),
   mainEntityOfPage: absoluteUrl(path),
   inLanguage: "en",
-  author: organizationRef,
+  author: authorRef(author),
   publisher: organizationRef,
+});
+
+export const profileSchema = (author) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { ...authorRef(author), description: author.bio, ...(author.photo && { image: absoluteUrl(author.photo) }) },
 });
 
 export const contactPageSchema = (page) => ({

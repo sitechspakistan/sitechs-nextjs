@@ -33,7 +33,7 @@ export default function Hero() {
             </p>
             <div className="svc-hero__actions">
               <a
-                href="#audit"
+                href="#contact"
                 className="btn btn--primary"
                 onMouseMove={magnetic.onMouseMove}
                 onMouseLeave={magnetic.onMouseLeave}

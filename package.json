@@ -7,10 +7,12 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "blog:check": "node scripts/check-blog.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",
+    "js-yaml": "^4.3.3",
     "lucide-react": "^1.34.0",
     "next": "15.5.9",
     "nodemailer": "^9.0.3",

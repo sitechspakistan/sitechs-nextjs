@@ -2315,3 +2315,30 @@
     animation: none;
   }
 }
+
+/* ---------- reveal on scroll (/hire and the blog) ---------- */
+
+/* RevealMotion.js sets these on elements that start below the screen. */
+[data-reveal="wait"] {
+  opacity: 0;
+}
+
+[data-reveal="in"] {
+  animation: revealRise 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes revealRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* ---------- links inside FAQ answers and the pricing intro ---------- */
+
+.faq-answer a,
+.pricing-intro a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -27,6 +27,11 @@
 - [Hire n8n developers](https://www.sitechs.co/hire/n8n-developers): new workflows, repairs, self-hosting and moves from Zapier or Make.
 - [Hire Chrome extension developers](https://www.sitechs.co/hire/chrome-extension-developers): Manifest V3 extensions, private or on the Web Store.
 
+## Blog
+
+- [Blog](https://www.sitechs.co/blog): guides to AI automation, websites, SEO and hiring developers.
+- [RSS feed of new articles](https://www.sitechs.co/blog/feed.xml)
+
 ## Work
 
 - [All case studies](https://www.sitechs.co/case-studies)

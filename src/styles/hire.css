@@ -944,22 +944,6 @@
 
 /* ----- motion ----- */
 
-/* HireMotion.js sets these on elements that start below the screen. */
-[data-reveal="wait"] {
-  opacity: 0;
-}
-
-[data-reveal="in"] {
-  animation: hireRise 700ms var(--hire-ease) var(--reveal-delay, 0ms) backwards;
-}
-
-@keyframes hireRise {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   /* The hero text slides but never fades, so it is readable from the first paint. */
   .hire-hero__text > * {

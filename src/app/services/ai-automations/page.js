@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "./Hero";
 import FeaturedCase from "./FeaturedCase";
 import SavingsCalculator from "./SavingsCalculator";
@@ -59,7 +60,13 @@ export default function AiAutomationsPage() {
       <PackagesPricing
         eyebrowLabel="Investment"
         title="Pricing that scales with you."
-        intro="A ballpark before we talk. Every project gets a custom quote after the free audit."
+        intro={
+          <>
+            A ballpark before we talk. Every project gets a custom quote after the free audit. Read{" "}
+            <Link href="/blog/ai-automation-cost">what AI automation costs</Link> or{" "}
+            <Link href="/blog/n8n-pricing">what n8n costs to run</Link>.
+          </>
+        }
         packages={packages}
       />
       <FaqSection
@@ -70,12 +77,10 @@ export default function AiAutomationsPage() {
       />
       <NextServiceCards items={nextUp} />
       <CtaBand
-        id="audit"
         badgeText="Free audit, 30 minutes, no deck"
         title="Tell us the task nobody wants to do."
         body="We will map where automation pays off first, what it would cost and what it would save — whether or not you hire us."
         primaryLabel="Get your free audit"
-        primaryHref="#audit"
       />
     </main>
   );

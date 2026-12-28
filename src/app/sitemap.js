@@ -1,14 +1,35 @@
 import caseStudies from "../data/caseStudies";
 import { hireRoles } from "../data/hireRoles";
 import { pages, absoluteUrl } from "../data/seo";
+import { getPosts, getTopics, getAuthors, pageCount, lastChanged } from "../lib/blog";
 
-// Served at /sitemap.xml. New case studies and hiring pages are picked up automatically.
+// Served at /sitemap.xml. New case studies, hiring pages and blog posts are
+// picked up automatically.
 export default function sitemap() {
-  const staticPaths = Object.entries(pages)
-    .filter(([key]) => key !== "blog") // blog is hidden for now
-    .map(([, page]) => page.path);
-  const casePaths = caseStudies.map((cs) => `/case-studies/${cs.slug}`);
-  const hirePaths = hireRoles.map((role) => `/hire/${role.slug}`);
+  const entry = (path, posts, extra) => ({
+    url: absoluteUrl(path),
+    ...(posts?.length && { lastModified: lastChanged(posts) }),
+    ...extra,
+  });
 
-  return [...staticPaths, ...hirePaths, ...casePaths].map((path) => ({ url: absoluteUrl(path) }));
+  const posts = getPosts();
+  const blog = posts.length
+    ? [
+        entry(pages.blog.path, posts),
+        ...Array.from({ length: pageCount() - 1 }, (_, i) => entry(`/blog/page/${i + 2}`)),
+        ...getTopics().map((topic) => entry(`/blog/topic/${topic.slug}`, posts.filter((p) => p.topic.slug === topic.slug))),
+        ...getAuthors().map((author) => entry(`/blog/author/${author.slug}`)),
+        // "&" must be escaped: Next.js writes image addresses into the XML as they are.
+        ...posts.map((post) => entry(post.path, [post], { images: [absoluteUrl(post.cover).replaceAll("&", "&amp;")] })),
+      ]
+    : [];
+
+  return [
+    ...Object.values(pages)
+      .filter((page) => page !== pages.blog)
+      .map((page) => entry(page.path)),
+    ...hireRoles.map((role) => entry(`/hire/${role.slug}`)),
+    ...caseStudies.map((cs) => entry(`/case-studies/${cs.slug}`)),
+    ...blog,
+  ];
 }

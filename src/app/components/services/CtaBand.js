@@ -5,7 +5,7 @@ import Link from "next/link";
 import useRevealOnScroll from "../../hooks/useRevealOnScroll";
 import useMagnetic from "../../hooks/useMagnetic";
 
-export default function CtaBand({ id = "contact", badgeText, title, body, primaryLabel, primaryHref = "#contact" }) {
+export default function CtaBand({ id = "contact", badgeText, title, body, primaryLabel, primaryHref = "/start-a-project" }) {
   const [ref, revealed] = useRevealOnScroll();
   const magnetic = useMagnetic();
   const [copied, setCopied] = useState(false);

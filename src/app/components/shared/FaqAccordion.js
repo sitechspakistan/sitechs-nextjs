@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
+// An item can have `more: { href, label }` for a link after its answer.
 export default function FaqAccordion({ items, defaultOpenIndex = -1 }) {
   const [open, setOpen] = useState(defaultOpenIndex);
 
@@ -22,6 +24,12 @@ export default function FaqAccordion({ items, defaultOpenIndex = -1 }) {
           {/* Always in the HTML so search and AI crawlers can read it; only hidden when closed. */}
           <p className="faq-answer" hidden={open !== i}>
             {f.a}
+            {f.more && (
+              <>
+                {" "}
+                <Link href={f.more.href}>{f.more.label}</Link>
+              </>
+            )}
           </p>
         </div>
       ))}

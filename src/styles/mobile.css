@@ -82,9 +82,6 @@
   body .work-featured,
   body .work-ba-section__inner,
   body .work-archive,
-  body .blog-index-section,
-  body .blog-article__inner,
-  body .blog-related,
   body .sap-form-section__inner,
   body .site-footer__grid,
   body .site-footer__bottom-wrap {
@@ -116,8 +113,7 @@
   body .shift-section,
   body .fit-section,
   body .work-featured,
-  body .cs-deliverables,
-  body .blog-related {
+  body .cs-deliverables {
     padding-top: 48px;
   }
 
@@ -131,8 +127,7 @@
   body .how-section__inner,
   body .cs-content__inner,
   body .work-ba-section__inner,
-  body .sap-form-section__inner,
-  body .blog-article__inner {
+  body .sap-form-section__inner {
     padding-top: 44px;
     padding-bottom: 44px;
   }

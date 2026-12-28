@@ -1,5 +1,5 @@
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { bricolage, instrumentSerif, jetbrainsMono } from "../fonts";
 import "./globals.css";
 import "../styles/header.css";
 import "../styles/footer.css";
@@ -12,25 +12,6 @@ import Footer from "./includes/Footer";
 import JsonLd from "./components/JsonLd";
 import PageTransition from "./components/PageTransition";
 import { SITE_URL, SITE_NAME, pages, organizationSchema } from "../data/seo";
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 // Each page sets its own title, description and canonical with pageMeta().
 export const metadata = {

@@ -1,6 +1,6 @@
 import Hero from "./Hero";
 import HireExperience from "./HireExperience";
-import HireMotion from "./HireMotion";
+import RevealMotion from "../components/RevealMotion";
 import { AtAGlance, SmallJobs, WaysToHire, HowItWorks, ClientQuotes, AskUs } from "./Sections";
 import ClientLogos from "../components/home/ClientLogos";
 import FaqSection from "../components/services/FaqSection";
@@ -17,7 +17,7 @@ export default function HirePage() {
     <main className="svc-page hire-page">
       <JsonLd data={breadcrumbSchema([["Hire Talent", "/hire"]])} />
       <JsonLd data={hireSchema(pages.hire, roleGroups)} />
-      <HireMotion />
+      <RevealMotion />
       <Hero />
       <ClientLogos />
       <AtAGlance />
