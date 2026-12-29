@@ -27,7 +27,7 @@ export default function sitemap() {
   return [
     ...Object.values(pages)
       .filter((page) => page !== pages.blog)
-      .map((page) => entry(page.path)),
+      .map((page) => entry(page.path, null, page.updated && { lastModified: page.updated })),
     ...hireRoles.map((role) => entry(`/hire/${role.slug}`)),
     ...caseStudies.map((cs) => entry(`/case-studies/${cs.slug}`)),
     ...blog,

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Field, Honeypot, isEmail, revealOnMount } from "../components/FormParts";
+import { Field, Honeypot, PrivacyNote, isEmail, revealOnMount } from "../components/FormParts";
 import { roleOptions, hiringModels, startOptions, hireSteps } from "../../data/hire";
-import { CONTACT_EMAIL } from "../../data/seo";
+import { CONTACT_EMAIL, WORKING_HOURS } from "../../data/seo";
 
 const emptyDetails = { start: startOptions[0], name: "", email: "", company: "", brief: "", hp_check: "" };
 const BRIEF_MIN = 12; // same minimum as the API route
@@ -120,6 +120,8 @@ export default function HireForm({ selected, setSelected, model, setModel }) {
         <p>
           Prefer email? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
+        <h3>Working hours</h3>
+        <p>{WORKING_HOURS}</p>
       </div>
 
       {sent ? (
@@ -191,6 +193,7 @@ export default function HireForm({ selected, setSelected, model, setModel }) {
           <p className="hire-form__status" role="alert">
             {sendError || (rolesError || Object.keys(errors).some((key) => key !== "roles") ? "Please check the marked fields." : "")}
           </p>
+          <PrivacyNote />
         </form>
       )}
     </>

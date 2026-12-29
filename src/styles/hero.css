@@ -1,0 +1,587 @@
+/* Home page hero (components/home/hero). Before the script runs, everything
+   here already looks like the first moment of the scene, so nothing jumps. */
+
+.hero {
+  --hero-header: 94px; /* the site header sits on top of the hero */
+  --hero-x: 34px;
+  margin-top: calc(var(--hero-header) * -1);
+}
+
+/* The header is see-through at the top of other pages, which start dark. */
+body:has(.hero) .site-header__shell {
+  background: #101013;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: clamp(32px, 4vw, 60px);
+  max-width: 1428px;
+  margin: 0 auto;
+  padding: 0 var(--hero-x);
+}
+
+/* ----- text and form ----- */
+
+.hero__copy {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  min-height: 700px;
+  padding: calc(var(--hero-header) + 6px) 0 24px;
+}
+
+.hero__eyebrow {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--c-plum);
+}
+
+.hero__title {
+  margin-top: 18px;
+  font-size: clamp(48px, min(5.9vw, 9.8svh), 84px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+.hero__lead {
+  margin-top: 22px;
+  max-width: 500px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: rgba(20, 19, 26, 0.78);
+  text-wrap: pretty;
+}
+
+.hero__proof {
+  margin-top: 18px;
+  font-size: 16px;
+  color: rgba(20, 19, 26, 0.76);
+}
+
+.hero__proof strong {
+  color: var(--c-light-fg);
+}
+
+.hero-form {
+  color-scheme: light;
+  max-width: 540px;
+  margin-top: 26px;
+}
+
+.hero-form label {
+  display: block;
+  padding-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hero-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-form input[name="contact"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 58px;
+  padding: 0 24px;
+  border: 1.5px solid var(--c-light-fg);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-light-fg);
+  font: inherit;
+  font-size: 17px;
+}
+
+.hero-form input[aria-invalid="true"] {
+  border-color: #a33a24;
+}
+
+.hero-form input:focus-visible,
+.hero-form button:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.hero-form button {
+  flex: 1 0 auto;
+  height: 58px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-plum);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.hero-form button:hover {
+  background: #382f6e;
+}
+
+.hero-form button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.hero-form__error {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #a33a24;
+}
+
+.hero-form .form-privacy {
+  margin-top: 12px;
+}
+
+.hero-form__done {
+  max-width: 500px;
+  margin-top: 26px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: #1d1b2c;
+  color: rgba(244, 242, 238, 0.84);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.hero-form__done p:first-child {
+  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--c-fg);
+}
+
+/* ----- the pinned scene ----- */
+
+/* svh, not vh: the size then stays the same when a phone hides its address bar. */
+.hero__run {
+  height: 420svh;
+}
+
+.hero__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: calc(var(--hero-header) + 10px) 0 24px;
+}
+
+.hero-stage {
+  --sheet: min(330px, 40%);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #1d1b2c;
+  color: var(--c-fg);
+}
+
+.hero-stage__captions {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  z-index: 30;
+  font-size: clamp(20px, 1.75vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-stage__captions p {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.hero-stage__captions p + p {
+  opacity: 0;
+}
+
+.hero-stage__hint {
+  position: absolute;
+  inset: auto 0 22px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ----- the website ----- */
+
+.hero-site,
+.hero-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.hero-site {
+  z-index: 10;
+  width: 82%;
+  max-width: 560px;
+  transform: translate(-50%, -50%) translateY(12px);
+}
+
+.hero-site__turn {
+  position: relative;
+  aspect-ratio: 300 / 204;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.hero-site__page {
+  --bar: #d3d0dc;
+  --lock: #6a6874;
+  --ink: #5c5a67;
+  --line: #93909f;
+  --box-1: #8f8b9e;
+  --box-2: #a19eb0;
+  --box-3: #8f8b9e;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #b9b6c4;
+  color: var(--ink);
+}
+
+.hero-site__page--live {
+  --bar: #dcd8e6;
+  --lock: #1f7a47;
+  --ink: var(--c-light-fg);
+  --line: #a6a2b4;
+  --box-1: var(--c-plum);
+  --box-2: var(--c-accent);
+  --box-3: #e3a857;
+  background: var(--c-card-bg);
+  clip-path: inset(100% 0 0 0);
+}
+
+.hero-site__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--bar);
+  color: var(--c-light-fg);
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.hero-site__bar svg {
+  color: var(--lock);
+}
+
+.hero-site__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+  padding: 5% 6% 6%;
+}
+
+.hero-site__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-site__nav i {
+  width: 32px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.hero-site__nav i:first-child {
+  width: 74px;
+  height: 13px;
+  margin-right: auto;
+  background: var(--ink);
+}
+
+.hero-site__body b {
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  transform-origin: 0 50%;
+}
+
+.hero-site__boxes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-site__boxes i {
+  border-radius: 10px;
+  background: var(--box-1);
+}
+
+.hero-site__boxes i:nth-child(2) {
+  background: var(--box-2);
+}
+
+.hero-site__boxes i:nth-child(3) {
+  background: var(--box-3);
+}
+
+/* The draft starts a little crooked (same numbers as in heroTimeline.js). */
+.hero-site__page:first-child b {
+  transform: translateY(-4px) rotate(3deg);
+}
+
+.hero-site__page:first-child .hero-site__boxes i:nth-child(1) {
+  transform: translateY(12px) rotate(-6deg);
+}
+
+.hero-site__page:first-child .hero-site__boxes i:nth-child(2) {
+  transform: translateY(4px) rotate(5deg);
+}
+
+.hero-site__page:first-child .hero-site__boxes i:nth-child(3) {
+  transform: translateY(16px) rotate(-4deg);
+}
+
+/* ----- the layers underneath ----- */
+
+.hero-layer {
+  opacity: 0;
+}
+
+.hero-layer svg {
+  display: block;
+  width: var(--sheet);
+  height: auto;
+  border-radius: 14px;
+  background: var(--face);
+  box-shadow:
+    -2px 2px 0 var(--edge),
+    -4px 4px 0 var(--edge),
+    -6px 6px 0 var(--edge),
+    -8px 8px 0 var(--edge);
+  transform: rotate(-45deg);
+}
+
+.hero-layer--code { --face: #f6f3ed; --edge: #b8b2a6; z-index: 9; }
+.hero-layer--server { --face: #4a3f8c; --edge: #2c2558; z-index: 8; }
+.hero-layer--mail { --face: #a39ce0; --edge: #6d65ad; z-index: 7; }
+.hero-layer--seo { --face: #ffffff; --edge: #b6b2c2; z-index: 6; }
+.hero-layer--care { --face: #6ed396; --edge: #3f9562; z-index: 5; }
+.hero-layer--ai { --face: #e3a857; --edge: #a87430; z-index: 4; }
+
+.hero-labels {
+  list-style: none;
+}
+
+.hero-labels li {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding-left: 38px;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.hero-labels li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 26px;
+  height: 2px;
+  background: var(--c-accent);
+}
+
+.hero-labels strong,
+.hero-labels span {
+  display: block;
+  line-height: 1.25;
+}
+
+.hero-labels strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hero-labels span {
+  font-size: 15px;
+  color: #c9c6d6;
+}
+
+.hero-stage--names-only .hero-labels span {
+  display: none;
+}
+
+/* ----- the cards at the end ----- */
+
+.hero-card {
+  position: absolute;
+  z-index: 20;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--c-light-fg);
+  font-size: 16px;
+  line-height: 1.35;
+  opacity: 0;
+  box-shadow: 0 10px 24px rgba(11, 11, 12, 0.28);
+}
+
+.hero-card span {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+  color: rgba(20, 19, 26, 0.74);
+}
+
+.hero-card strong {
+  font-weight: 600;
+}
+
+.hero-card--care {
+  top: 13%;
+  left: 4%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #6ed396;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero-card--search {
+  top: 10%;
+  right: 4%;
+  width: 230px;
+}
+
+.hero-card--search strong {
+  color: var(--c-plum);
+}
+
+.hero-card--mail {
+  bottom: 6%;
+  left: 4%;
+  width: 226px;
+  background: var(--c-card-bg);
+}
+
+.hero-card--chat {
+  right: 4%;
+  bottom: 6%;
+  width: 206px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--c-accent);
+  font-weight: 500;
+}
+
+/* Clear of the cookie bar on a first visit. */
+@media (min-width: 941px) {
+  .hero-stage__hint {
+    bottom: 66px;
+  }
+}
+
+/* ----- one column ----- */
+
+@media (max-width: 940px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__copy {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--hero-header) + 30px) 0 32px;
+  }
+
+  .hero__run {
+    height: 360svh;
+  }
+
+  .hero-labels li {
+    padding-left: 20px;
+  }
+
+  .hero-labels li::before {
+    width: 12px;
+  }
+
+  .hero-labels strong {
+    font-size: 16px;
+  }
+
+  .hero-card--search {
+    top: 21%;
+  }
+
+  .hero-card--chat {
+    bottom: 20%;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --hero-header: 74px;
+    --hero-x: 20px;
+  }
+
+  .hero__eyebrow {
+    font-size: 15px;
+  }
+
+  .hero__pin {
+    padding-top: calc(var(--hero-header) + 6px);
+    padding-bottom: 14px;
+  }
+
+  .hero-stage {
+    border-radius: 22px;
+  }
+
+  .hero-labels strong {
+    font-size: 15px;
+  }
+
+  .hero-stage__captions {
+    top: 18px;
+    left: 18px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage__hint svg {
+    animation: heroNudge 1.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__run {
+    height: 100svh;
+  }
+}
+
+@keyframes heroNudge {
+  50% {
+    transform: translateY(5px);
+  }
+}

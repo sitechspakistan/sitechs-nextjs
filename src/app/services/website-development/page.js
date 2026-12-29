@@ -8,6 +8,7 @@ import WorkSection from "../../components/services/WorkSection";
 import PackagesPricing from "../../components/services/PackagesPricing";
 import FaqSection from "../../components/services/FaqSection";
 import NextServiceCards from "../../components/services/NextServiceCards";
+import Reviews from "../../components/shared/Reviews";
 import CtaBand from "../../components/services/CtaBand";
 import {
   strip,
@@ -65,6 +66,7 @@ export default function WebsiteDevelopmentPage() {
         packages={packages}
         addon={addon}
       />
+      <Reviews lead="WordPress website" />
       <FaqSection
         eyebrowLabel="FAQ"
         title="Build questions."

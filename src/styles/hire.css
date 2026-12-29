@@ -408,14 +408,6 @@
   font-weight: 600;
 }
 
-.role-quote {
-  max-width: 1000px;
-}
-
-.role-quote figure {
-  margin: 0;
-}
-
 .role-links {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -740,49 +732,6 @@
   color: var(--hire-link);
 }
 
-/* ----- client quotes ----- */
-
-.hire-band--plum {
-  background: #2c2554;
-}
-
-.hire-quotes {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 48px 88px;
-  align-items: start;
-  margin-top: 48px;
-}
-
-.hire-quotes figure {
-  margin: 0;
-}
-
-.hire-quotes blockquote {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-.hire-quotes__lead blockquote {
-  font-size: clamp(23px, 2.7vw, 37px);
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-}
-
-.hire-quotes figcaption,
-.role-quote figcaption {
-  margin-top: 16px;
-  font-size: 15px;
-  color: var(--hire-soft);
-}
-
-.hire-quotes__side figure + figure {
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid var(--hire-line);
-}
-
 /* ----- request form ----- */
 
 .hire-request__inner {
@@ -982,22 +931,6 @@
         animation-range: cover 12% cover 45%;
       }
     }
-
-    .hire-quotes__lead {
-      view-timeline-name: --hire-quote;
-    }
-
-    .hire-quotes__lead span {
-      color: transparent;
-      background:
-        linear-gradient(var(--c-fg), var(--c-fg)) no-repeat 0 0 / 100% 100%,
-        linear-gradient(rgba(244, 242, 238, 0.36), rgba(244, 242, 238, 0.36));
-      -webkit-background-clip: text;
-      background-clip: text;
-      animation: hireRead linear both;
-      animation-timeline: --hire-quote;
-      animation-range: entry 70% cover 48%;
-    }
   }
 }
 
@@ -1025,15 +958,6 @@
 @keyframes hireFillAcross {
   from {
     transform: scaleX(0);
-  }
-}
-
-@keyframes hireRead {
-  from {
-    background-size: 0% 100%, 100% 100%;
-  }
-  to {
-    background-size: 100% 100%, 100% 100%;
   }
 }
 
@@ -1068,7 +992,6 @@
 @media (max-width: 900px) {
   .hire-hero__inner,
   .hire-split,
-  .hire-quotes,
   .hire-page .svc-faq-grid,
   .hire-request__inner {
     grid-template-columns: minmax(0, 1fr);

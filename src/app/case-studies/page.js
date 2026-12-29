@@ -3,6 +3,7 @@ import FeaturedCase from "./FeaturedCase";
 import BeforeAfterSection from "./BeforeAfterSection";
 import ArchiveSection from "./ArchiveSection";
 import Marquee from "../components/services/Marquee";
+import Reviews from "../components/shared/Reviews";
 import CtaBand from "../components/services/CtaBand";
 import { strip } from "../../data/work";
 import caseStudies from "../../data/caseStudies";
@@ -21,6 +22,7 @@ export default function WorkPage() {
       <FeaturedCase />
       <BeforeAfterSection />
       <ArchiveSection />
+      <Reviews />
       <CtaBand
         badgeText="Free, 30 minutes, no deck"
         title="Your project, next in this list."

@@ -1,5 +1,6 @@
 // Text for /hire that only the server needs. Roles and form options are in hire.js.
 import { roles } from "./hire";
+import { WORKING_HOURS } from "./seo";
 import { packages as aiPackages } from "./services/aiAutomations";
 import { packages as designPackages } from "./services/websiteDesign";
 import { packages as buildPackages } from "./services/websiteDevelopment";
@@ -9,6 +10,7 @@ export const facts = [
   { label: "Roles", value: "AI and automation, web development, WordPress, Chrome extensions, UI/UX and brand design" },
   { label: "Ways to hire", value: "Full-time, part-time, a small team, or a fixed project" },
   { label: "Where clients are", value: "United States, United Kingdom, Canada, Australia, Europe and the UAE" },
+  { label: "Working hours", value: WORKING_HOURS },
   { label: "Where work lives", value: "Your repositories, design files and project tools" },
   { label: "Price", value: "A written quote based on role, hours and length, before any work begins" },
 ];
@@ -93,25 +95,6 @@ export const comparison = {
   ],
 };
 
-// Real client feedback, word for word. Never add a quote a client did not write.
-export const testimonials = [
-  {
-    text: "Asif and his team were excellent! They helped us with a small POC using N8N and several AI Technologies connected together! They were very available and always friendly! We really enjoyed working with them and hope future opportunities arise to work together again.",
-    project: "AI bot integration",
-    year: "2025",
-  },
-  {
-    text: "Thank you so much for your excellent work!! Your team had great communication and no detail was missed! :)",
-    project: "WordPress website",
-    year: "2025",
-  },
-  {
-    text: "They are really good at what they do, pretty fast and on budget. Definitely will work with them again.",
-    project: "Landing page fixes",
-    year: "2023",
-  },
-];
-
 export const faqData = [
   {
     q: "What is staff augmentation?",
@@ -143,7 +126,7 @@ export const faqData = [
   },
   {
     q: "Will they work in my time zone?",
-    a: "Tell us the hours you need to overlap with your team. We confirm what is possible before you commit.",
+    a: `${WORKING_HOURS} Tell us the hours you need, and we confirm them before you commit.`,
   },
   {
     q: "Who manages the person I hire?",

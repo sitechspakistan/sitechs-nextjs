@@ -1534,6 +1534,35 @@
   margin-top: 22px;
 }
 
+.sap-sidebar__hours {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(20, 19, 26, 0.74);
+}
+
+.sap-sidebar__hours strong {
+  display: block;
+  color: var(--c-light-fg);
+}
+
+/* Under both contact forms (PrivacyNote in FormParts.js). */
+.form-privacy {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(20, 19, 26, 0.72);
+}
+
+.form-privacy a {
+  color: var(--c-plum);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sap-submit-row + .form-privacy {
+  margin-top: 18px;
+}
+
 .sap-sidebar__contact-value {
   font-size: clamp(20px, 2.2vw, 27px);
   font-weight: 600;

@@ -7,6 +7,7 @@ import WorkSection from "../../components/services/WorkSection";
 import PackagesPricing from "../../components/services/PackagesPricing";
 import FaqSection from "../../components/services/FaqSection";
 import NextServiceCards from "../../components/services/NextServiceCards";
+import Reviews from "../../components/shared/Reviews";
 import CtaBand from "../../components/services/CtaBand";
 import {
   strip,
@@ -61,6 +62,7 @@ export default function WebsiteDesignPage() {
         intro="Scope agreed in writing. If it grows we quote the change — never a surprise invoice."
         packages={packages}
       />
+      <Reviews lead="WordPress website" />
       <FaqSection
         eyebrowLabel="FAQ"
         title="Design questions."

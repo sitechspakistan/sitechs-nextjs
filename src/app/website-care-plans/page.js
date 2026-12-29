@@ -6,6 +6,7 @@ import HowItWorksSection from "./HowItWorksSection";
 import Marquee from "../components/services/Marquee";
 import PackagesPricing from "../components/services/PackagesPricing";
 import FaqSection from "../components/services/FaqSection";
+import Reviews from "../components/shared/Reviews";
 import CtaBand from "../components/services/CtaBand";
 import { strip, packages, faqData } from "../../data/carePlans";
 import JsonLd from "../components/JsonLd";
@@ -31,6 +32,7 @@ export default function WebsiteCarePlansPage() {
       />
       <FitSection />
       <HowItWorksSection />
+      <Reviews lead="WordPress website" />
       <FaqSection
         eyebrowLabel="FAQ"
         title="Care plan questions."

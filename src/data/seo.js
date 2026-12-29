@@ -4,6 +4,8 @@
 export const SITE_URL = "https://www.sitechs.co";
 export const SITE_NAME = "Sitechs";
 export const CONTACT_EMAIL = "info@sitechs.co";
+// Shown in the footer, on the contact page, in the forms and on every hiring page.
+export const WORKING_HOURS = "Full UK and Europe working day, Australian mornings, US overlap on request.";
 const ORG_ID = `${SITE_URL}/#organization`;
 
 export const SOCIAL_LINKS = [
@@ -111,6 +113,35 @@ export const pages = {
     title: "Blog: AI Automation, Websites & SEO Guides | Sitechs",
     description:
       "Plain guides to AI automation, websites, SEO and hiring developers. Costs, comparisons and lessons from real client projects.",
+  },
+  // Policy pages. The text is in src/content/legal; change `updated` when it changes.
+  privacy: {
+    path: "/privacy-policy",
+    heading: "Privacy policy",
+    title: "Privacy Policy | Sitechs",
+    description: "What information Sitechs collects through this website, why we use it, who handles it and how to see or delete yours.",
+    updated: "2026-12-30",
+  },
+  terms: {
+    path: "/terms",
+    heading: "Terms of service",
+    title: "Terms of Service | Sitechs",
+    description: "The terms for using sitechs.co, and how scope, price, ownership and responsibility are agreed for client work.",
+    updated: "2026-12-30",
+  },
+  cookies: {
+    path: "/cookie-policy",
+    heading: "Cookie policy",
+    title: "Cookie Policy | Sitechs",
+    description: "The few cookies sitechs.co uses, what each one does, how long it lasts and how to change your choice at any time.",
+    updated: "2026-12-30",
+  },
+  gdpr: {
+    path: "/gdpr",
+    heading: "GDPR and data protection",
+    title: "GDPR & Data Protection for Client Projects | Sitechs",
+    description: "How Sitechs handles personal data in AI automation and web projects: data processing agreements, AI models, transfers and breaches.",
+    updated: "2026-12-30",
   },
 };
 

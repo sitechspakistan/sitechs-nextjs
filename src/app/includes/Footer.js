@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Arrow from "../components/Arrow";
+import { CookieSettingsButton } from "../components/CookieConsent";
+import { WORKING_HOURS, pages } from "../../data/seo";
 
 const UPWORK_URL = "https://www.upwork.com/agencies/sitechs/";
 
@@ -61,6 +63,10 @@ export default function Footer() {
             <br />
             info@sitechs.co
           </div>
+          <p className="site-footer__hours">
+            <strong>Working hours</strong>
+            {WORKING_HOURS}
+          </p>
         </div>
 
         <div>
@@ -85,6 +91,14 @@ export default function Footer() {
       <div className="site-footer__bottom-wrap">
         <div className="site-footer__bottom">
           <span>© Sitechs 2026. All rights reserved.</span>
+          <nav className="site-footer__legal" aria-label="Policies">
+            {[pages.privacy, pages.terms, pages.cookies, pages.gdpr].map(({ path, heading }) => (
+              <Link href={path} key={path}>
+                {heading}
+              </Link>
+            ))}
+            <CookieSettingsButton />
+          </nav>
         </div>
       </div>
     </footer>

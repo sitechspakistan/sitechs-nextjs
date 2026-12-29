@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import RevealMotion from "../../components/RevealMotion";
 import RoleRequest from "../RoleRequest";
 import { AskUs } from "../Sections";
-import { RoleHero, About, Tasks, Work, Interview, ClientQuote, OtherRoles } from "./RoleSections";
+import { RoleHero, About, Tasks, Work, Interview, OtherRoles } from "./RoleSections";
+import Reviews from "../../components/shared/Reviews";
 import FaqSection from "../../components/services/FaqSection";
 import JsonLd from "../../components/JsonLd";
 import { hireRoles, findRole } from "../../../data/hireRoles";
@@ -37,7 +38,7 @@ export default async function RolePage({ params }) {
       <Tasks role={role} />
       <Work role={role} />
       <Interview role={role} />
-      {role.quote && <ClientQuote project={role.quote} />}
+      <Reviews lead={role.review} />
       <FaqSection
         eyebrowLabel="FAQ"
         title={`Hiring ${role.name}: common questions`}

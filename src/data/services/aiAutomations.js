@@ -168,6 +168,7 @@ export const faqData = [
   {
     q: "Where does our data go?",
     a: "Into your systems, and nowhere else by default. We run models through business-tier APIs with training disabled, and where policy requires it we deploy in your own cloud account so nothing leaves your tenancy.",
+    more: { href: "/gdpr", label: "How we protect personal data" },
   },
   {
     q: "What if the AI gets something wrong?",

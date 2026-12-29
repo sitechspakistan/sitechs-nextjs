@@ -77,6 +77,20 @@
   color: rgba(244, 242, 238, 0.58);
 }
 
+.site-footer__hours {
+  margin-top: 16px;
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(244, 242, 238, 0.64);
+}
+
+.site-footer__hours strong {
+  display: block;
+  font-weight: 600;
+  color: #f4f2ee;
+}
+
 .site-footer__bottom-wrap {
   max-width: 1360px;
   margin: 0 auto;
@@ -94,3 +108,117 @@
   color: rgba(244, 242, 238, 0.64);
 }
 
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.site-footer__legal a,
+.site-footer__legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.site-footer__legal a:hover,
+.site-footer__legal button:hover {
+  color: var(--c-accent);
+}
+
+/* ---------- cookie choice (CookieConsent.js) ---------- */
+
+.consent {
+  position: fixed;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  width: fit-content;
+  max-width: calc(100vw - 40px);
+  margin: 0 auto;
+  padding: 10px 10px 10px 24px;
+  border: 1px solid rgba(244, 242, 238, 0.18);
+  border-radius: 999px;
+  background: #17171c;
+  color: #f4f2ee;
+  box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.6);
+}
+
+.consent p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.consent p a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: none;
+}
+
+/* Both choices look the same on purpose: GDPR asks for an equal choice. */
+.consent__buttons button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f2ee;
+  color: #14131a;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.consent__buttons button:hover {
+  background: var(--c-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consent {
+    animation: consentIn 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes consentIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (max-width: 720px) {
+  .consent {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: block;
+    width: calc(100vw - 24px);
+    max-width: none;
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .consent__buttons {
+    margin-top: 14px;
+  }
+
+  .site-footer__legal a,
+  .site-footer__legal button {
+    padding: 6px 0;
+  }
+}

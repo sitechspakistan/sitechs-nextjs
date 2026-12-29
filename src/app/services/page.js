@@ -3,6 +3,7 @@ import ServiceBands from "./ServiceBands";
 import Marquee from "../components/services/Marquee";
 import ProcessTimeline from "../components/services/ProcessTimeline";
 import FaqSection from "../components/services/FaqSection";
+import Reviews from "../components/shared/Reviews";
 import CtaBand from "../components/services/CtaBand";
 import { strip, steps, faqData, bandData } from "../../data/services/index";
 import JsonLd from "../components/JsonLd";
@@ -25,6 +26,7 @@ export default function ServicesPage() {
         intro="Four weeks. No discovery theatre, no status decks — you see the real thing running every Friday, from week one."
         steps={steps}
       />
+      <Reviews />
       <FaqSection
         eyebrowLabel="FAQ"
         title="Before you ask."

@@ -3,7 +3,7 @@ import JsonLd from "../JsonLd";
 import { faqSchema } from "../../../data/seo";
 
 // `children` appear under the intro, beside the questions.
-export default function FaqSection({ eyebrowLabel, title, intro, faqData, defaultOpenIndex = 0, children }) {
+export default function FaqSection({ eyebrowLabel, title, intro, faqData, children }) {
   return (
     <section id="faq" className="svc-faq-section">
       <JsonLd data={faqSchema(faqData)} />
@@ -16,7 +16,7 @@ export default function FaqSection({ eyebrowLabel, title, intro, faqData, defaul
           <p className="svc-faq-desc">{intro}</p>
           {children}
         </div>
-        <FaqAccordion items={faqData} defaultOpenIndex={defaultOpenIndex} />
+        <FaqAccordion items={faqData} />
       </div>
     </section>
   );

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import useMagnetic from "../hooks/useMagnetic";
 import { serviceList, budgetList } from "../../data/startProject";
-import { Question, Field, Honeypot, isEmail, revealOnMount } from "../components/FormParts";
+import { Question, Field, Honeypot, PrivacyNote, isEmail, revealOnMount } from "../components/FormParts";
 import Arrow from "../components/Arrow";
 
 const emptyForm = {
@@ -245,6 +245,7 @@ export default function StartProjectForm() {
           {status}
         </span>
       </div>
+      <PrivacyNote />
     </form>
   );
 }

@@ -1,5 +1,10 @@
 // Building blocks shared by the enquiry forms. Styles: .sap-* in content-pages.css.
+import Link from "next/link";
+
 export const isEmail = (value) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value.trim());
+
+export const isPhone = (value) =>
+  /^\+?[\d\s().-]{7,30}$/.test(value.trim()) && /^\d{7,15}$/.test(value.replace(/\D/g, ""));
 
 export function Question({ n, done, id, title, hint, children }) {
   return (
@@ -61,3 +66,11 @@ export function Honeypot({ value, onChange }) {
 // Used as a ref on the success panel: the form is much taller than the panel
 // that replaces it, so without this the message ends up off screen.
 export const revealOnMount = (el) => el?.scrollIntoView({ block: "center", behavior: "smooth" });
+
+export function PrivacyNote() {
+  return (
+    <p className="form-privacy">
+      We use these details only to answer you. See our <Link href="/privacy-policy">privacy policy</Link>.
+    </p>
+  );
+}

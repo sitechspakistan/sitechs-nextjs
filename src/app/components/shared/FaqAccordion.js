@@ -1,28 +1,19 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 
+// Every answer starts open, so visitors, search engines and AI tools can all
+// read it. A click on a question closes it. No JavaScript needed.
 // An item can have `more: { href, label }` for a link after its answer.
-export default function FaqAccordion({ items, defaultOpenIndex = -1 }) {
-  const [open, setOpen] = useState(defaultOpenIndex);
-
+export default function FaqAccordion({ items }) {
   return (
     <div className="faq-list">
       {items.map((f, i) => (
-        <div className="faq-item" key={f.q}>
-          <button
-            type="button"
-            className="faq-question"
-            onClick={() => setOpen((v) => (v === i ? -1 : i))}
-            aria-expanded={open === i}
-          >
+        <details className="faq-item" key={f.q} open>
+          <summary className="faq-question">
             <span className="faq-q-num">{String(i + 1).padStart(2, "0")}</span>
-            <span className="faq-q-text">{f.q}</span>
-            <span className="faq-sign">{open === i ? "−" : "+"}</span>
-          </button>
-          {/* Always in the HTML so search and AI crawlers can read it; only hidden when closed. */}
-          <p className="faq-answer" hidden={open !== i}>
+            <h3 className="faq-q-text">{f.q}</h3>
+            <span className="faq-sign" aria-hidden="true" />
+          </summary>
+          <p className="faq-answer">
             {f.a}
             {f.more && (
               <>
@@ -31,7 +22,7 @@ export default function FaqAccordion({ items, defaultOpenIndex = -1 }) {
               </>
             )}
           </p>
-        </div>
+        </details>
       ))}
     </div>
   );

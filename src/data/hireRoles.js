@@ -5,7 +5,7 @@
 // title swapped compete in Google and can count as spam.
 //   select  the roles ticked in the form (titles from hire.js)
 //   work    case study slugs, with a line on why each one is relevant
-//   quote   the `project` of a real testimonial in hireContent.js (optional)
+//   review  the `project` of the review in reviews.js to show large (optional)
 import { photo } from "./hire";
 import { packages as aiPackages } from "./services/aiAutomations";
 import { packages as designPackages } from "./services/websiteDesign";
@@ -54,7 +54,7 @@ export const hireRoles = [
       { slug: "vezyon-dashboard", text: "A Laravel portal for attendance, shifts and leave, connected to the client's biometric system." },
       { slug: "upfeeds", text: "A web portal that watches for new jobs and sends desktop alerts when one matches." },
     ],
-    quote: "Landing page fixes",
+    review: "Landing page fixes",
     faq: [
       {
         q: "How much does it cost to hire a web developer?",
@@ -169,7 +169,7 @@ export const hireRoles = [
       { slug: "hiller-media-group", text: "A WordPress redesign with a clearer layout, faster loading and simple content editing." },
       { slug: "yfi-website", text: "A WordPress community site with a resource hub, stories and volunteer sign-up." },
     ],
-    quote: "WordPress website",
+    review: "WordPress website",
     faq: [
       {
         q: "How much does it cost to hire a WordPress developer?",
@@ -398,7 +398,7 @@ export const hireRoles = [
       { slug: "ai-calling-agent-service-agency", text: "An agent that calls leads from a spreadsheet, answers pricing questions and books the service." },
       { slug: "whatsapp-crm-bot", text: "A WhatsApp agent that lets customers create invoices and check tickets without logging in." },
     ],
-    quote: "AI bot integration",
+    review: "AI bot integration",
     faq: [
       {
         q: "How much does it cost to hire an AI automation engineer?",
@@ -456,7 +456,7 @@ export const hireRoles = [
       { slug: "ai-email-automation", text: "A follow-up workflow that reads a Google Sheet, finds missed customers and sends reminders." },
       { slug: "ai-calling-agent-service-agency", text: "A calling flow that updates each lead, creates the booking and emails a confirmation." },
     ],
-    quote: "AI bot integration",
+    review: "AI bot integration",
     faq: [
       {
         q: "How much does it cost to hire an n8n developer?",

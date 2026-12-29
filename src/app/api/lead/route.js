@@ -1,39 +1,37 @@
-// Handles the short "automation idea" form (used by the previous home hero).
+// Handles the one-field form in the home page hero: an email or a phone number.
 import { sendFormEmails } from "../../../lib/mail/send";
-import { tooManyRequests, line, block, validEmail, greetingName, fail } from "../../../lib/formGuard";
+import { tooManyRequests, line, validEmail, validPhone, fail } from "../../../lib/formGuard";
 import { nextSteps } from "../../../data/startProject";
 
 export async function POST(req) {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return fail("Something went wrong. Please try again.");
+
+  // Hidden field that only bots fill in: pretend it worked and send nothing.
   if (body.hp_check) return Response.json({ success: true });
 
-  const name = line(body.name, 100);
-  const email = line(body.email, 200);
-  const industry = line(body.industry);
-  const idea = block(body.idea, 2000);
+  const contact = line(body.contact, 200);
+  const email = validEmail(contact) ? contact : "";
+  const phone = !email && validPhone(contact) ? contact : "";
 
-  if (!name || !validEmail(email)) return fail("Invalid name or email.");
+  if (!email && !phone) return fail("Please enter a full email address, or a phone number with its country code.");
   if (tooManyRequests(req)) return fail("Too many messages in a short time. Please try again in a few minutes.", 429);
 
   try {
     await sendFormEmails({
-      sender: { name, email },
+      sender: { email },
       internal: {
-        kind: "New automation lead",
-        name,
+        kind: "New website lead",
         email,
-        fields: [
-          ["Industry", industry || "Not specified"],
-          ["Idea type", body.ideaType === "own" ? "Their own" : "Suggested"],
-        ],
-        messageLabel: "Idea",
-        message: idea || "Not specified",
+        phone,
+        fields: [["Form", "Home page hero"]],
+        messageLabel: "What they asked for",
+        message: "“Set this up for me”: they may already have a website and want the parts underneath it (code, hosting, email, SEO, maintenance or AI).",
       },
       reply: {
-        greeting: greetingName(name),
-        subject: "Thanks for contacting Sitechs: we have your automation idea",
-        received: "your automation idea",
+        greeting: "there",
+        subject: "Thanks for contacting Sitechs: we have your request",
+        received: "your request",
         steps: nextSteps,
         link: { href: "/case-studies", label: "See our work" },
       },
@@ -41,6 +39,6 @@ export async function POST(req) {
     return Response.json({ success: true });
   } catch (error) {
     console.error("Lead email failed:", error.message);
-    return fail("Could not send your request. Please try again.", 500);
+    return fail("Could not send your request. Please try again, or email info@sitechs.co.", 500);
   }
 }

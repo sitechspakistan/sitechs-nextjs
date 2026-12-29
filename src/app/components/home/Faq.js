@@ -17,7 +17,7 @@ export default function Faq() {
             Still unsure where automation fits? Ask on the call — we will tell you if it does not.
           </p>
         </div>
-        <FaqAccordion items={faqData} defaultOpenIndex={-1} />
+        <FaqAccordion items={faqData} />
       </div>
     </section>
   );

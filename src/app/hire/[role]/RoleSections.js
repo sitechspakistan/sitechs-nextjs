@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import AnchorLink from "../../components/AnchorLink";
-import { Quote } from "../Sections";
 import { heroPoints } from "../../../data/hire";
-import { testimonials } from "../../../data/hireContent";
 import { hireRoles } from "../../../data/hireRoles";
+import { WORKING_HOURS } from "../../../data/seo";
 import caseStudies from "../../../data/caseStudies";
 import { altFor } from "../../../data/imageAlt";
 
@@ -63,7 +62,7 @@ export function About({ role }) {
         <p className="hire-lead">{role.answer}</p>
       </div>
       <dl className="hire-facts">
-        {role.facts.map((fact) => (
+        {[...role.facts, { label: "Working hours", value: WORKING_HOURS }].map((fact) => (
           <div key={fact.label} data-reveal="">
             <dt>{fact.label}</dt>
             <dd>{fact.value}</dd>
@@ -138,16 +137,6 @@ export function Interview({ role }) {
             ))}
           </tbody>
         </table>
-      </div>
-    </section>
-  );
-}
-
-export function ClientQuote({ project }) {
-  return (
-    <section className="hire-band hire-band--plum">
-      <div className="hire-section role-quote">
-        <Quote item={testimonials.find((item) => item.project === project)} className="hire-quotes__lead" />
       </div>
     </section>
   );

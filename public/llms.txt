@@ -4,6 +4,7 @@
 
 - Work is scoped and priced in writing, with weekly working demos.
 - Contact: info@sitechs.co
+- Working hours: full UK and Europe working day, Australian mornings, US overlap on request. Replies within one working day.
 - To enquire about a project: https://www.sitechs.co/start-a-project
 
 ## Services
@@ -43,6 +44,13 @@
 - [Hiller Media Group](https://www.sitechs.co/case-studies/hiller-media-group): WordPress website redesign.
 - [Vezyon dashboard](https://www.sitechs.co/case-studies/vezyon-dashboard): HR and attendance portal.
 - [Upfeeds](https://www.sitechs.co/case-studies/upfeeds): real-time Upwork job alert portal.
+
+## Policies
+
+- [Privacy policy](https://www.sitechs.co/privacy-policy)
+- [Terms of service](https://www.sitechs.co/terms)
+- [Cookie policy](https://www.sitechs.co/cookie-policy)
+- [GDPR and data protection](https://www.sitechs.co/gdpr): data processing agreements, AI models and international transfers.
 
 ## Optional
 

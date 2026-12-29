@@ -46,11 +46,20 @@ ${footer}
 
 /**
  * The copy Sitechs receives.
- * @param {{ kind: string, name: string, email: string, fields: [string, string][],
+ * `name` can be left out, and `phone` can take the place of `email`.
+ * @param {{ kind: string, name?: string, email: string, phone?: string, fields: [string, string][],
  *           messageLabel: string, message: string }} data
  */
-export function internalEmail({ kind, name, email, fields, messageLabel, message }) {
-  const rows = [["Name", name], ["Email", email], ...fields];
+export function internalEmail({ kind, name, email, phone, fields, messageLabel, message }) {
+  const rows = [["Name", name], ["Email", email], ["WhatsApp or phone", phone], ...fields].filter(([, value]) => value);
+  const contact = email || phone;
+  const who = name || contact;
+  // WhatsApp links need the country code; without it, offer a normal call.
+  const reply = email
+    ? button(`mailto:${email}`, `Reply to ${who}`)
+    : phone.startsWith("+")
+      ? button(`https://wa.me/${phone.replace(/\D/g, "")}`, "Message on WhatsApp")
+      : button(`tel:${phone.replace(/\D/g, "")}`, `Call ${phone}`);
   const received = new Date().toUTCString();
 
   const body = `
@@ -66,15 +75,15 @@ ${rows
 ${label(messageLabel)}
 <p style="margin:10px 0 0;font-size:15px;line-height:1.65;word-break:break-word;">${escLines(message)}</p>
 </div>
-${button(`mailto:${email}`, `Reply to ${name}`)}`;
+${reply}`;
 
   return {
-    subject: `${kind}: ${name}`,
+    subject: `${kind}: ${who}`,
     html: layout({
-      preview: `${name} (${email}) sent a ${kind.toLowerCase()}.`,
+      preview: `${kind} from ${name ? `${name} (${contact})` : contact}.`,
       heading: kind,
       body,
-      footer: `Sent from the form on sitechs.co on ${esc(received)}. Replying to this email goes to ${esc(email)}.`,
+      footer: `Sent from the form on sitechs.co on ${esc(received)}.${email ? ` Replying to this email goes to ${esc(email)}.` : ""}`,
     }),
     text: [
       kind,

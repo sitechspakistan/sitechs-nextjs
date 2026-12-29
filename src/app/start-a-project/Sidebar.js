@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import { nextSteps, trust } from "../../data/startProject";
+import { WORKING_HOURS } from "../../data/seo";
 
 export default function Sidebar() {
   const [ref, revealed] = useRevealOnScroll();
@@ -29,6 +30,10 @@ export default function Sidebar() {
         <div className="sap-sidebar__contact-value">+92 342 3543100</div>
         <div className="sap-sidebar__contact-label sap-sidebar__contact-label--muted">Phone &amp; WhatsApp</div>
       </div>
+      <p className="sap-sidebar__hours">
+        <strong>Working hours</strong>
+        {WORKING_HOURS}
+      </p>
 
       <div className="sap-sidebar__rule" />
 

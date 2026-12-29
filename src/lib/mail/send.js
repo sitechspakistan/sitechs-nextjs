@@ -37,7 +37,8 @@ function config() {
  * @param {object} submission
  * @param {object} submission.internal  what the team receives (see internalEmail)
  * @param {object} submission.reply     what the sender receives (see autoReplyEmail)
- * @param {{ name: string, email: string }} submission.sender  already validated
+ * @param {{ name?: string, email: string }} submission.sender  already validated.
+ *   `email` is empty when they left a phone number, so no auto-reply is sent.
  */
 export async function sendFormEmails({ internal, reply, sender }) {
   const { transport, from, to, autoReply } = config();
@@ -47,11 +48,11 @@ export async function sendFormEmails({ internal, reply, sender }) {
   await mailer.sendMail({
     from,
     to,
-    replyTo: { name: sender.name, address: sender.email },
+    ...(sender.email && { replyTo: { name: sender.name || "", address: sender.email } }),
     ...internalEmail(internal),
   });
 
-  if (!autoReply) return;
+  if (!autoReply || !sender.email) return;
   try {
     await mailer.sendMail({
       from,

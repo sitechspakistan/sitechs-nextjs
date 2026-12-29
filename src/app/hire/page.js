@@ -1,8 +1,9 @@
 import Hero from "./Hero";
 import HireExperience from "./HireExperience";
 import RevealMotion from "../components/RevealMotion";
-import { AtAGlance, SmallJobs, WaysToHire, HowItWorks, ClientQuotes, AskUs } from "./Sections";
+import { AtAGlance, SmallJobs, WaysToHire, HowItWorks, AskUs } from "./Sections";
 import ClientLogos from "../components/home/ClientLogos";
+import Reviews from "../components/shared/Reviews";
 import FaqSection from "../components/services/FaqSection";
 import JsonLd from "../components/JsonLd";
 import { roleGroups } from "../../data/hire";
@@ -25,7 +26,7 @@ export default function HirePage() {
         <SmallJobs />
         <WaysToHire />
         <HowItWorks />
-        <ClientQuotes />
+        <Reviews />
         <FaqSection
           eyebrowLabel="FAQ"
           title="Questions about hiring"

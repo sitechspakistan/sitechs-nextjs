@@ -160,6 +160,7 @@ export const faqData = [
   {
     q: "Is our data safe with AI in the loop?",
     a: "We scope data access to what the task needs, keep records in your own infrastructure where possible, and put a human approval step on anything customer-facing or financial until you trust the output.",
+    more: { href: "/gdpr", label: "How we protect personal data" },
   },
   {
     q: "What happens after launch?",

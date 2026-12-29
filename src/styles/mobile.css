@@ -1,6 +1,6 @@
 /* Phone layout. Every rule sits inside a max-width query, so desktop is untouched.
    Selectors start with `body` so they win over the page stylesheets whatever order
-   those load in. The home hero keeps its own phone rules in hero-chaos.css. */
+   those load in. The home hero keeps its own phone rules in hero.css. */
 
 @media (max-width: 767px) {
   /* ---------- touch feel ---------- */
@@ -40,9 +40,6 @@
     backdrop-filter: none;
     transform: none;
   }
-  body .ch-hero {
-    --ch-header-h: 72px;
-  }
 
   /* ---------- side gutters ---------- */
 
@@ -53,7 +50,6 @@
   body .stats-section,
   body .process-section,
   body .plans-section__inner,
-  body .testimonials-section__inner,
   body .faq-section,
   body .closing-cta__inner,
   body .svc-hero,
@@ -119,7 +115,6 @@
 
   body .work-section__inner,
   body .plans-section__inner,
-  body .testimonials-section__inner,
   body .problem-section__inner,
   body .svc-process__inner,
   body .svc-cta__inner,
@@ -158,14 +153,12 @@
 
   body .work-header,
   body .plans-header,
-  body .testimonials-header,
   body .pricing-header {
     gap: 14px;
   }
   body .work-grid,
   body .plans-grid,
   body .pricing-grid,
-  body .tm-grid,
   body .process-grid,
   body .included-grid,
   body .use-cases-grid,
@@ -198,7 +191,6 @@
   /* ---------- card lists become swipe rows ---------- */
 
   body .work-grid,
-  body .tm-grid,
   body .plans-grid,
   body .pricing-grid,
   body .svc-work-grid,
@@ -217,7 +209,6 @@
     scrollbar-width: none;
   }
   body .work-grid > *,
-  body .tm-grid > *,
   body .plans-grid > *,
   body .pricing-grid > *,
   body .svc-work-grid > *,
@@ -231,8 +222,7 @@
   body .plans-grid .reveal,
   body .pricing-grid .reveal,
   body .svc-work-grid .reveal,
-  body .next-service-grid .reveal,
-  body .tm-grid .tm-card {
+  body .next-service-grid .reveal {
     transform: none;
   }
   body .work-card__drift {

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import useCountUp from "../hooks/useCountUp";
 import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import ServiceArt from "../components/ServiceArt";
 import { bandData } from "../../data/services/index";
@@ -33,7 +32,6 @@ function Showcase({ band, order }) {
 }
 
 function Band({ band, index }) {
-  const [countRef, count] = useCountUp(band.count);
   const [revealRef, revealed] = useRevealOnScroll();
   const flip = index % 2 === 1;
 
@@ -50,9 +48,7 @@ function Band({ band, index }) {
         <div ref={revealRef} className={`service-band__grid reveal${revealed ? " is-visible" : ""}`}>
           <div className="service-band__card" style={{ order: flip ? 2 : 1 }}>
             <div className="service-band__count-row">
-              <span ref={countRef} className="service-band__count">
-                {count}+
-              </span>
+              <span className="service-band__count">{`${band.count}+`}</span>
               <span className="service-band__count-arrow">
                 <Arrow />
               </span>

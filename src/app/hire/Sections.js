@@ -3,8 +3,8 @@ import Link from "next/link";
 import AnchorLink from "../components/AnchorLink";
 import ChooseModel from "./ChooseModel";
 import { engagementModels, hireSteps, faqPhoto } from "../../data/hire";
-import { facts, smallJobs, comparison, testimonials } from "../../data/hireContent";
-import { CONTACT_EMAIL } from "../../data/seo";
+import { facts, smallJobs, comparison } from "../../data/hireContent";
+import { CONTACT_EMAIL, WORKING_HOURS } from "../../data/seo";
 
 // A plain definition and the key facts, near the top for readers and AI search.
 export function AtAGlance() {
@@ -127,38 +127,6 @@ export function HowItWorks() {
   );
 }
 
-export function Quote({ item, className }) {
-  return (
-    <figure className={className} data-reveal="">
-      <blockquote>
-        <span>{item.text}</span>
-      </blockquote>
-      <figcaption>
-        Client, {item.project}, {item.year}
-      </figcaption>
-    </figure>
-  );
-}
-
-export function ClientQuotes() {
-  const [lead, ...others] = testimonials;
-  return (
-    <section className="hire-band hire-band--plum">
-      <div className="hire-section">
-        <h2 className="hire-title hire-title--small" data-reveal="">What clients say about working with us</h2>
-        <div className="hire-quotes">
-          <Quote item={lead} className="hire-quotes__lead" />
-          <div className="hire-quotes__side">
-            {others.map((item) => (
-              <Quote item={item} key={item.project} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // Sits under the FAQ heading, beside the questions.
 export function AskUs() {
   return (
@@ -167,6 +135,7 @@ export function AskUs() {
       <div>
         <h3>Still have a question?</h3>
         <p>Ask us directly. A person replies within one working day.</p>
+        <p>{WORKING_HOURS}</p>
         <AnchorLink href="#request" className="btn btn--primary">
           Send us a message
         </AnchorLink>

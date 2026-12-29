@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { bricolage, instrumentSerif, jetbrainsMono } from "../fonts";
 import "./globals.css";
 import "../styles/header.css";
@@ -9,6 +8,7 @@ import "../styles/content-pages.css";
 import "../styles/mobile.css";
 import Header from "./includes/Header";
 import Footer from "./includes/Footer";
+import CookieConsent from "./components/CookieConsent";
 import JsonLd from "./components/JsonLd";
 import PageTransition from "./components/PageTransition";
 import { SITE_URL, SITE_NAME, pages, organizationSchema } from "../data/seo";
@@ -44,24 +44,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-HTX30J3VNZ"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-HTX30J3VNZ');
-          `}
-        </Script>
-
         <JsonLd data={organizationSchema} />
         <Header />
         <PageTransition>{children}</PageTransition>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

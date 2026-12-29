@@ -27,6 +27,9 @@ export const block = (value, max = 5000) => (typeof value === "string" ? value.t
 export const validEmail = (value) =>
   value.length <= 200 && /^[^\s@,;:<>()[\]"\\]+@[^\s@,;:<>()[\]"\\]+\.[^\s@,;:<>()[\]"\\]+$/.test(value);
 
+// A phone or WhatsApp number, with or without spaces, dashes and brackets.
+export const validPhone = (value) => /^\+?[\d\s().-]{7,30}$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""));
+
 // First name for "Hi ...". Anything that is not plainly a name (a link, an
 // advert) is dropped, since the auto-reply goes to an unverified address.
 export function greetingName(name) {

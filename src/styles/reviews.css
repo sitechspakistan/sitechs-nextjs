@@ -1,0 +1,181 @@
+/* Client reviews (components/shared/Reviews.js): one large, the rest beside it. */
+
+.svc-page .reviews {
+  margin-top: 80px;
+}
+
+.hire-page .reviews,
+.work-archive + .reviews {
+  margin-top: 0;
+}
+
+.reviews__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 80px 34px 84px;
+}
+
+.reviews__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+}
+
+.reviews h2 {
+  max-width: 16ch;
+  font-size: clamp(30px, 4.2vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.reviews__rating {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  color: rgba(20, 19, 26, 0.74);
+}
+
+.reviews__rating strong {
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--c-light-fg);
+}
+
+.reviews__stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.reviews__stars svg {
+  width: 19px;
+  height: 19px;
+  fill: var(--c-plum);
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.reviews__grid figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 30px 32px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.reviews__grid figure:first-child {
+  grid-row: span 2;
+  gap: 56px;
+  padding: 48px;
+  background: #2c2554;
+  color: var(--c-fg);
+}
+
+.reviews__grid blockquote {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.reviews__grid figure:first-child blockquote {
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.reviews__grid figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  font-size: 15px;
+}
+
+.reviews__grid figcaption span {
+  color: rgba(20, 19, 26, 0.7);
+}
+
+.reviews__grid figure:first-child figcaption span {
+  color: rgba(244, 242, 238, 0.76);
+}
+
+/* Tied to the scroll position by the browser itself, without JavaScript.
+   Browsers that do not support it show the finished state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reviews__grid figure:not(:first-child) {
+      animation: reviewRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .reviews__grid figure:first-child {
+      view-timeline-name: --review;
+    }
+
+    .reviews__grid figure:first-child blockquote span {
+      color: transparent;
+      background:
+        linear-gradient(var(--c-fg), var(--c-fg)) no-repeat 0 0 / 100% 100%,
+        linear-gradient(rgba(244, 242, 238, 0.4), rgba(244, 242, 238, 0.4));
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: reviewRead linear both;
+      animation-timeline: --review;
+      animation-range: entry 60% cover 48%;
+    }
+  }
+}
+
+@keyframes reviewRise {
+  from {
+    transform: translateY(48px);
+  }
+}
+
+@keyframes reviewRead {
+  from {
+    background-size: 0% 100%, 100% 100%;
+  }
+  to {
+    background-size: 100% 100%, 100% 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  .svc-page:not(.hire-page) > .reviews:not(.work-archive + .reviews) {
+    margin-top: 48px;
+  }
+
+  .reviews__inner {
+    padding: 48px 20px 52px;
+  }
+
+  .reviews__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .reviews__grid figure,
+  .reviews__grid figure:first-child {
+    gap: 24px;
+    padding: 26px 24px;
+  }
+
+  .reviews__rating strong {
+    font-size: 48px;
+  }
+}
