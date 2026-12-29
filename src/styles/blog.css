@@ -793,7 +793,7 @@
   }
 
   .post__cover img {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border-radius: 14px;
   }
 

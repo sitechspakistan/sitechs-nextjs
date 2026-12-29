@@ -13,7 +13,7 @@ takeaways:
   - "Your real bill also includes hosting, AI usage and the time to build and maintain workflows, which usually costs more than the plan itself."
 ---
 
-n8n is one of the cheapest automation tools you can pick, because it charges per workflow run, not per step or per user. But the price on the plan card is only one of four costs. As an [AI automation agency](/services/ai-automations) that builds n8n workflows every week, we see all four on real invoices. This guide breaks down each one, so you can budget before you build.
+n8n is one of the cheapest automation tools you can pick, because it charges per workflow run, not per step or per user. But the price on the plan card is only one of four costs. As an [AI automation agency](/services/ai-automations) that builds n8n workflows every week, we see all four on real invoices. This guide breaks down each one, so you can budget before you build. If you are still choosing what to automate, start with our list of [AI automations that pay off first for small businesses](/blog/ai-for-small-business).
 
 We checked the prices below on [n8n's pricing page](https://n8n.io/pricing) on December 29, 2026.
 

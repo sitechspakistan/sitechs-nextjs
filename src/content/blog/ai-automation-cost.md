@@ -65,7 +65,7 @@ If your own result is longer than a year, pick a different task. If it is a few 
 
 ## How to keep the cost down
 
-Start with one task. Choose something that happens every day, follows the same steps, and annoys the person who does it. You will learn more from one small system in use than from a long plan.
+Start with one task. Our guide to [AI for small business](/blog/ai-for-small-business) ranks seven by payback time. Choose something that happens every day, follows the same steps, and annoys the person who does it. You will learn more from one small system in use than from a long plan.
 
 Keep the tools you have. Automation should fit around your CRM and inbox. Replacing them is a bigger project with a slower return.
 
