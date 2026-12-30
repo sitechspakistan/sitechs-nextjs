@@ -8,7 +8,7 @@ import "../../../../styles/hero.css";
 // crew turning a rough AI draft into a live website.
 export default function Hero() {
   return (
-    <section className="hero theme-light" id="hero" aria-labelledby="hero-title">
+    <section className="hero" id="hero" aria-labelledby="hero-title">
       <div className="hero__inner">
         <div className="hero__copy">
           <p className="hero__eyebrow">AI automation &amp; development agency since 2022</p>

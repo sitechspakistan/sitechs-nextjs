@@ -4,12 +4,10 @@
 .hero {
   --hero-header: 94px; /* the site header sits on top of the hero */
   --hero-x: 34px;
+  --hero-bg: #1d1b2c; /* the text and the scene share one background */
   margin-top: calc(var(--hero-header) * -1);
-}
-
-/* The header is see-through at the top of other pages, which start dark. */
-body:has(.hero) .site-header__shell {
-  background: #101013;
+  background: var(--hero-bg);
+  color: var(--c-fg);
 }
 
 .hero__inner {
@@ -34,7 +32,7 @@ body:has(.hero) .site-header__shell {
 .hero__eyebrow {
   font-size: 16px;
   font-weight: 600;
-  color: var(--c-plum);
+  color: var(--c-accent);
 }
 
 .hero__title {
@@ -50,18 +48,18 @@ body:has(.hero) .site-header__shell {
   max-width: 500px;
   font-size: clamp(17px, 1.4vw, 20px);
   line-height: 1.5;
-  color: rgba(20, 19, 26, 0.78);
+  color: rgba(244, 242, 238, 0.8);
   text-wrap: pretty;
 }
 
 .hero__proof {
   margin-top: 18px;
   font-size: 16px;
-  color: rgba(20, 19, 26, 0.76);
+  color: rgba(244, 242, 238, 0.76);
 }
 
 .hero__proof strong {
-  color: var(--c-light-fg);
+  color: var(--c-fg);
 }
 
 .hero-form {
@@ -88,7 +86,7 @@ body:has(.hero) .site-header__shell {
   min-width: 0;
   height: 58px;
   padding: 0 24px;
-  border: 1.5px solid var(--c-light-fg);
+  border: 2px solid transparent;
   border-radius: 999px;
   background: #fff;
   color: var(--c-light-fg);
@@ -97,7 +95,7 @@ body:has(.hero) .site-header__shell {
 }
 
 .hero-form input[aria-invalid="true"] {
-  border-color: #a33a24;
+  border-color: #f08a6b;
 }
 
 .hero-form input:focus-visible,
@@ -112,8 +110,8 @@ body:has(.hero) .site-header__shell {
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
-  background: var(--c-plum);
-  color: #fff;
+  background: var(--c-accent);
+  color: var(--c-light-fg);
   font: inherit;
   font-size: 17px;
   font-weight: 600;
@@ -122,7 +120,7 @@ body:has(.hero) .site-header__shell {
 }
 
 .hero-form button:hover {
-  background: #382f6e;
+  background: #b9b3ec;
 }
 
 .hero-form button:disabled {
@@ -133,11 +131,16 @@ body:has(.hero) .site-header__shell {
 .hero-form__error {
   margin-top: 10px;
   font-size: 15px;
-  color: #a33a24;
+  color: #ffb39c;
 }
 
 .hero-form .form-privacy {
   margin-top: 12px;
+  color: rgba(244, 242, 238, 0.72);
+}
+
+.hero-form .form-privacy a {
+  color: var(--c-accent);
 }
 
 .hero-form__done {
@@ -145,7 +148,7 @@ body:has(.hero) .site-header__shell {
   margin-top: 26px;
   padding: 22px 26px;
   border-radius: 18px;
-  background: #1d1b2c;
+  background: #2e2a45;
   color: rgba(244, 242, 238, 0.84);
   font-size: 17px;
   line-height: 1.5;
@@ -167,9 +170,23 @@ body:has(.hero) .site-header__shell {
   position: relative;
   container-type: size;
   overflow: hidden;
-  border-radius: 28px;
-  background: #1d1b2c;
-  color: var(--c-fg);
+}
+
+/* The scene has no visible frame, so robots fade in and out at its sides. */
+.hero-stage::before,
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 15;
+  width: 26px;
+  background: linear-gradient(90deg, var(--hero-bg), transparent);
+  pointer-events: none;
+}
+
+.hero-stage::after {
+  inset: 0 0 0 auto;
+  transform: scaleX(-1);
 }
 
 .hero-scene {
@@ -233,7 +250,7 @@ body:has(.hero) .site-header__shell {
   position: absolute;
   inset: auto 0 0;
   height: calc(var(--ground) + 12px);
-  background: #29263e;
+  background: linear-gradient(90deg, transparent, #2b2841 14%, #2b2841 86%, transparent);
 }
 
 /* The two legs of the screen. */
@@ -526,7 +543,6 @@ body:has(.hero) .site-header__shell {
 
   .hero-stage {
     height: 650px; /* fits a phone screen below the header */
-    border-radius: 22px;
   }
 
   .hero-captions {
