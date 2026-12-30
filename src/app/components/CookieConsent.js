@@ -37,10 +37,14 @@ export default function CookieConsent() {
   useEffect(() => {
     const saved = savedChoice();
     setChoice(saved);
-    setOpen(!saved);
     const show = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, show);
-    return () => window.removeEventListener(OPEN_EVENT, show);
+    // The question waits for the first scroll, so it never covers the top of a page.
+    if (!saved) window.addEventListener("scroll", show, { once: true, passive: true });
+    return () => {
+      window.removeEventListener(OPEN_EVENT, show);
+      window.removeEventListener("scroll", show);
+    };
   }, []);
 
   const choose = (next) => {

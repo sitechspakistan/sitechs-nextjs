@@ -1,11 +1,11 @@
 import HeroForm from "./HeroForm";
-import HeroMotion from "./HeroMotion";
-import HeroStage from "./HeroStage";
+import TeamPlayer from "./TeamPlayer";
+import TeamScene from "./TeamScene";
 import { rating } from "../../../../data/reviews";
 import "../../../../styles/hero.css";
 
-// Home page hero. The text stays in place while the scene beside it plays with
-// the scroll: the visitor's website lifts off and shows the work underneath.
+// Home page hero: the offer and form, beside a looping scene of the Sitechs
+// crew turning a rough AI draft into a live website.
 export default function Hero() {
   return (
     <section className="hero theme-light" id="hero" aria-labelledby="hero-title">
@@ -24,9 +24,9 @@ export default function Hero() {
             <strong>{rating.score}</strong> average from {rating.count} client ratings, <strong>235</strong> products shipped
           </p>
         </div>
-        <HeroMotion>
-          <HeroStage />
-        </HeroMotion>
+        <TeamPlayer>
+          <TeamScene />
+        </TeamPlayer>
       </div>
     </section>
   );
